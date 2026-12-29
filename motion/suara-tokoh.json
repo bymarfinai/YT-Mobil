@@ -1,7 +1,7 @@
 {
- "_": "Suara tiap tokoh (motion/tools/dialog-gratis.py). Versi 5, 29 Des 2026: Supertonic (dipilih user), semua dibaca berseru dan lebih cepat, Tony pindah dari suara 9 ke 7. Versi 4 (Tony dan Lou dibuat tenang) dinilai user lemas. Suara bawaan, tanpa campuran dan tanpa geser nada. BELUM disetujui user.",
- "RICO": {"mesin": "supertonic", "suara": 5, "laju": 1.35, "seru": 3, "sela": 0.18, "_": "pembawa acara heboh: paling tinggi dan paling naik-turun"},
- "LOU": {"mesin": "supertonic", "suara": 6, "laju": 1.12, "seru": 1, "sela": 0.25, "_": "kepala montir: paling berat, tegas"},
- "DEX": {"mesin": "supertonic", "suara": 8, "laju": 1.45, "seru": 3, "sela": 0.15, "_": "montir muda: paling cepat"},
- "TONY": {"mesin": "supertonic", "suara": 7, "laju": 1.3, "seru": 3, "sela": 0.22, "_": "tamu EP001: ngotot, bersemangat"}
+ "_": "Suara tiap tokoh (motion/tools/dialog-gratis.py). Versi 6, 29 Des 2026: ElevenLabs eleven_v4, dipilih user untuk dicoba sesudah dibandingkan dengan Supertonic (versi 5, sekarang di `cadangan`). Titik dibaca sebagai seru, kata penting huruf besar, antar kalimat [long pause]; arahan ikut dihitung kredit. BELUM disetujui user. Akun masih paket gratis: aturan pemakaian komersial dan penyebutan nama ElevenLabs harus dicek sebelum video terbit.",
+ "RICO": {"mesin": "elevenlabs", "suara": "TX3LPaxmHKxFdv7VOQHJ", "nama": "Liam", "arahan": "[excited] [shouting]", "_": "pembawa acara heboh: paling tinggi dan paling naik-turun", "cadangan": {"mesin": "supertonic", "suara": 5, "laju": 1.35, "seru": 3, "sela": 0.18}},
+ "LOU": {"mesin": "elevenlabs", "suara": "nPczCjzI2devNBz1zQrb", "nama": "Brian", "arahan": "[gruff] + [annoyed] / [firmly] / [alarmed] / [sarcastic]", "_": "kepala montir: paling berat, tegas", "cadangan": {"mesin": "supertonic", "suara": 6, "laju": 1.12, "seru": 1, "sela": 0.25}},
+ "DEX": {"mesin": "elevenlabs", "suara": "SOYHLrjzK2X1ezoPC6cr", "nama": "Harry", "arahan": "[ecstatic] [shouting] / [mischievously] [excited]", "_": "montir muda: paling cepat", "cadangan": {"mesin": "supertonic", "suara": 8, "laju": 1.45, "seru": 3, "sela": 0.15}},
+ "TONY": {"mesin": "elevenlabs", "suara": "iP95p4xoKVk53GoZ742B", "nama": "Chris", "arahan": "[excited] / [desperate] / [proud] / [determined]", "_": "tamu EP001: ngotot, bersemangat", "cadangan": {"mesin": "supertonic", "suara": 7, "laju": 1.3, "seru": 3, "sela": 0.22}}
 }

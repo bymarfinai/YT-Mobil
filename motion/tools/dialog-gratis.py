@@ -11,6 +11,8 @@ Baca   episodes/<EP>/dialog.txt   satu baris = satu kalimat: `<detik rencana> SI
          mesin = "supertonic": suara = nomor suara bawaan (pria: 5–9). Hasilnya acak dan kadang menelan kata, jadi tiap kalimat dibuat berkali-kali,
            hanya yang semua katanya terdengar (Whisper) dan bisa dicocokkan waktunya yang dipakai; dari situ seru = yang naik-turunnya termasuk teratas, selain itu yang tengah.
            sela = jeda terpanjang di dalam kalimat (detik). seru = 1 atau 3: jumlah tanda seru yang dibacakan (3 lebih naik-turun tapi molor, imbangi dengan laju). Suara 9 bawaannya lembek walau disuruh berseru; 5 paling hidup.
+         mesin = "elevenlabs": tidak dibuat di sini (kredit, izin user). Dibaca dari episodes/<EP>/rekaman/<nn>-<SIAPA>.mp3, satu berkas per kalimat,
+           nn = urutan di dialog.txt mulai 00. Berkasnya belum ada = memakai setelan `cadangan` tokoh itu dan dicetak.
          tanpa mesin = Kokoro: suara = satu nama ("am_eric") atau campuran {"am_liam": .7, "bm_fable": .3}; nada = geser nada dalam semitone (−4..+4, durasi tetap);
          seru = true: titik di akhir kalimat dibaca sebagai tanda seru (hanya cara baca; subtitle dan words.json tetap ejaan naskah).
 Tulis  episodes/<EP>/voice.mp3     semua kalimat di tempatnya, sela diisi hening; volume disamakan dengan vo-gratis.py (patokan 042)
@@ -86,6 +88,8 @@ def rapat(x, maks):   # hening di dalam kalimat dipendekkan jadi paling lama mak
         if n <= maks * 100: out.append(x[i * h:(i + 1) * h])
     return np.concatenate(out)
 
+def dekode(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, dtype=np.float32)
+
 def nada(x):   # (nada tengah, naik-turun) dalam Hz
     x = resample_poly(x, 160, 441); n = 640; r = np.sqrt(np.mean(x ** 2)); f = []
     for i in range(0, len(x) - n, 160):
@@ -128,13 +132,16 @@ trek, kata, gil, ujung = [], [], [], 0.
 SIM = f'output/suara/{o.ep}'; os.makedirs(SIM, exist_ok=True); ulang = set(filter(None, o.ulang.split(','))); P = ThreadPoolExecutor(min(4, os.cpu_count() or 1))
 for n, (mulai, siapa, teks) in enumerate(B):
     s = ST[siapa]; F = f'{SIM}/{n:02d}-{siapa}.wav'
-    if ulang and siapa not in ulang: x = sf.read(F, dtype='float32')[0]; W = jajar(x, teks); hz = nada(x); ada = 0
+    R = f'{D}/rekaman/{n:02d}-{siapa}.mp3'
+    if s.get('mesin') == 'elevenlabs' and not os.path.exists(R): print(f'  {siapa}: {R} belum ada, sementara memakai cadangan'); s = s['cadangan']
+    if s.get('mesin') == 'elevenlabs': x = rapikan(dekode(R)); W = jajar(x, teks); hz = nada(x); ada = 0
+    elif ulang and siapa not in ulang: x = sf.read(F, dtype='float32')[0]; W = jajar(x, teks); hz = nada(x); ada = 0
     else: x, W, hz, ada = supertonic(s, teks, P) if s.get('mesin') == 'supertonic' else buat_kokoro(s, teks); sf.write(F, x, SR, subtype='FLOAT')
     t0 = max(mulai, ujung + o.jarak if gil else mulai); d = len(x) / SR
     if t0 > mulai + .01: print(f'  geser {siapa} "{teks[:30]}": rencana {mulai:.2f} → {t0:.2f} (kalimat sebelumnya belum selesai)')
     trek.append((t0, x)); kata += [[w, round(t0 + p, 3), round(t0 + q, 3)] for w, p, q in W]
     gil.append({'siapa': siapa.lower(), 'mulai': round(t0, 3), 'selesai': round(t0 + d, 3), 'teks': teks}); ujung = t0 + d
-    print(f'{t0:6.2f}–{t0 + d:6.2f}  {siapa:<5} {hz[0]:3.0f} Hz ±{hz[1]:3.0f}  {f"{ada} lengkap" if ada else "lama"}  {teks}')
+    print(f'{t0:6.2f}–{t0 + d:6.2f}  {siapa:<5} {hz[0]:3.0f} Hz ±{hz[1]:3.0f}  {f"{ada} lengkap" if ada else "jadi"}  {teks}')
 y = np.zeros(int((ujung + .3) * SR), dtype=np.float32)
 for t0, x in trek: i = int(t0 * SR); y[i:i + len(x)] += x
 with tempfile.TemporaryDirectory() as t:

@@ -52,7 +52,7 @@ Alat dipasang di luar repo: `~/alat-aset` (Sculta `sculta-3d@0.5.1` dan pembungk
 Disalin dari jalur motion YT-Perang (29 Des 2026), aturannya di `motion/PANDUAN.md`: **tahap 1** rencana sampai bentuk kasar (rencana, cek library, ukur ruang, tulis semua adegan, potret dan cek tembus, simpan), potong memori, **tahap 2** detail sampai pratinjau (detail, potret besar, suara efek, gerbang GAGAL/LEMAH, pratinjau artefak privat). Butuh skill motion-format milik user (dipasang di container, tidak pernah di repo).
 
 - **Nomor video** = episode dua angka + Part: EP001 Part 1 = `011`, Part 2 = `012`, Part 3 = `013`.
-- **Suara**: dialog Supertonic gratis, satu suara per tokoh (`motion/suara-tokoh.json`), `motion/tools/dialog-gratis.py` → `voice.mp3`, `words.json`, `giliran.json`. Dibuat sebelum sesi video.
+- **Suara**: dialog ElevenLabs (kredit, izin user; cadangan Supertonic gratis), satu suara per tokoh (`motion/suara-tokoh.json`), `motion/tools/dialog-gratis.py` → `voice.mp3`, `words.json`, `giliran.json`. Dibuat sebelum sesi video.
 - Contoh adegan garasi + empat tokoh: `motion/episodes/uji-garasi/`.
 
 ## 5. Tokoh
@@ -63,7 +63,7 @@ Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony`. **Disetujui pemi
 
 | Episode | Naskah | Aset | Video |
 |---|---|---|---|
-| 001 The Pizza Car | Draf revisi 2 | Sebagian: `qa/eps001/ASET-001.md`; menunggu penilaian user | 011 (P1): suara Supertonic jadi, menunggu penilaian user, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
+| 001 The Pizza Car | Draf revisi 2 | Sebagian: `qa/eps001/ASET-001.md`; menunggu penilaian user | 011 (P1): suara ElevenLabs jadi kecuali Dex, menunggu penilaian user, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
 
 ## 7. Susunan folder
 
