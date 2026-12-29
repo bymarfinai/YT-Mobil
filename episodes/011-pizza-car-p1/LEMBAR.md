@@ -21,7 +21,7 @@ Semua bahan video ini mulai dari sini. Aturannya di `motion/PANDUAN.md`. Cara us
   - versi 2 (Rico campuran eric + fenrir digeser +2 semitone, Lou −1,5, Dex +2): Lou 88, Tony 119, Dex 139, Rico 175 Hz; user bilang suara Rico kaya robot.
   - versi 3 (suara bawaan tanpa campuran dan tanpa geser: eric, onyx, fenrir, michael): belum didengar user; Lou 91, Tony 119, Dex 155, Rico 155 Hz, jadi Rico dan Dex mirip lagi.
 - Aset EP001 yang sudah ada (garasi, roda, mobil rongsok dan merah) masih menunggu penilaian user.
-- Aset Part 1 yang belum ada: jok balap, oven batu gas, karpet jamuran, struk kuning, surat peringatan, kartu A/B (lapisan layar). Dibuat di sesi aset (`docs/PANDUAN-ASET.md`), bukan di sesi video.
+- Aset benda Part 1 sudah ada dan disetujui user (29 Des 2026, 10 kunci, `tools/forma/kit-pizza-p1.mjs`). Belum dicoba: Tony duduk di `jok-balap` (puncak jok ± 4 cm di bawah plafon), montir memegang `karpet-jamuran` dan mendorong `troli-oven`. Kartu A/B = lapisan layar, dibuat di sesi video.
 
 ## Catatan khusus
 - Jam: Hari 1, 08:00 → MIDNIGHT; uang $3,000 → $1,400, tiap turun berlabel (`CLEANUP −$100`, jok balap −$600, oven −$900). `1 HOUR LEFT` di 23:00.
