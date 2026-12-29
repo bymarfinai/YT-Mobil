@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#d6c7a6"><canvas id="c" width="1500" height="560"></canvas>
+<script src="/engine/three.iife.min.js"></script><script src="/engine/three-gltf.iife.min.js"></script><script src="/engine/gerak-lapis.js"></script><script src="/engine/chars.js"></script><script src="/engine/muka-tripo.js"></script><script src="/engine/ragam-tripo.js"></script><script src="/engine/orang-tripo.js"></script><script src="/engine/orang-tambahan.js"></script><script src="/engine/tokoh-acara.js"></script>
+<script type="module">
+const T=THREE,GL=YTGerakLapis,j=async u=>(await fetch(u)).json();
+const R0=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R0.toneMapping=T.ACESFilmicToneMapping;R0.shadowMap.enabled=true;
+const S=new T.Scene();S.background=new T.Color('#d6c7a6');S.add(new T.HemisphereLight('#f4efe6','#8a7a62',1.8));const su=new T.DirectionalLight('#fff1d8',2.6);su.position.set(3,6,5);su.castShadow=true;S.add(su);
+const lt=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:'#cdbd98'}));lt.rotation.x=-Math.PI/2;lt.receiveShadow=true;S.add(lt);
+const cam=new T.PerspectiveCamera(17,1500/560,.1,100);cam.position.set(0,1.05,7.2);cam.lookAt(0,.86,0);
+const RANGKAT=await j('/assets/gerak/rangka-tripo.json'),peta=await j('/assets/tokoh/infantri-tripo.muka.json');
+const buf=await (await fetch('/assets/tokoh/infantri-tripo.glb')).arrayBuffer();
+const muat=()=>new Promise((r,x)=>new T.GLTFLoader().parse(buf.slice(0),'',r,x));
+const Q=new URLSearchParams(location.search),ISI=JSON.parse(Q.get('isi')),SUDUT=+(Q.get('sudut')||0),FASE=+(Q.get('fase')||.55);
+const san=x=>T.PropertyBinding.sanitizeNodeName(x),log=[];
+for(const [i,[rg,kl]] of ISI.entries()){
+ const g=await muat(),M=GL.tokoh(T,g.scene);S.add(M);M.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.castShadow=true;o.material.side=T.DoubleSide}});
+ const V=YTRagamTripo.terap(T,M,rg),R=GL.rig(T,M,{tinggi:V.tinggi}),AL=GL.alihkan(R,GL.sumber(T,RANGKAT));
+ V.pasang(R,peta);if(V.turun)M.position.y=-V.turun;try{YTMukaTripo.pasang(T,R,peta,{gaya:'bulat'})}catch(e){log.push('muka '+e.message)}
+ const p=await j('/assets/gerak/tripo/'+kl+'.json'),b=await new Response(new Blob([Uint8Array.from(atob(p.d),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),N=p.n,B=p.tulang.length,q=new Int16Array(b,0,B*N*4),h=new Float32Array(b.slice(B*N*8)),tm=Float32Array.from({length:N},(_,i)=>i/p.fps);
+ let q4=p.tulang.map((_,b)=>{const v=new Float32Array(N*4);for(let k=0;k<4;k++){let x=0;for(let t=0;t<N;t++){x=(x+q[b*N*4+k*N+t])<<16>>16;v[t*4+k]=x/32767}}for(let t=0;t<N;t++){const o=t*4,l=Math.hypot(v[o],v[o+1],v[o+2],v[o+3]);for(let k=0;k<4;k++)v[o+k]/=l}return v});
+ let tl=p.tulang,hh=h,qq=q4;if(!AL.sama){const r=AL.klip(p.tulang,N,(f,b)=>q4[b].subarray(f*4,f*4+4),h);tl=r.tulang.map(x=>R.B[x].name);qq=r.tulang.map(x=>r.q[x]);hh=r.pinggul}
+ const tr=tl.map((nm,b)=>new T.QuaternionKeyframeTrack(san(nm)+'.quaternion',tm,qq[b]));tr.push(new T.VectorKeyframeTrack(san(R.B.Hips.name)+'.position',tm,hh));
+ const MX=new T.AnimationMixer(M),a=MX.clipAction(new T.AnimationClip(kl,(N-1)/p.fps,tr));a.play();MX.setTime((N-1)/p.fps*FASE);
+ const W=new T.Group();S.remove(M);W.add(M);W.position.x=(i-(ISI.length-1)/2)*1.05;W.rotation.y=SUDUT;S.add(W);
+ log.push(rg+' + '+kl+' ok');}
+R0.render(S,cam);window.__selesai=log;
+</script>

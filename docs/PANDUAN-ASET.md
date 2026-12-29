@@ -1,0 +1,101 @@
+# Panduan bikin aset Bolt by Midnight
+
+Jalurnya sama dengan YT-Perang: **standar alutsista kelas A** (`tools/forma/ALUTSISTA.md`, `tools/forma/PANDUAN-ASET.md`). Dua berkas itu disalin utuh dan tetap jadi rujukan detail. Berkas ini ringkasan untuk repo ini, plus yang berbeda.
+
+## 1. Pasang alat (sekali per mesin, di luar repo)
+
+Program kompilasi dan Blender **tidak boleh masuk repo**. Pasang di `/opt/alat`:
+
+```bash
+mkdir -p /opt/alat && cd /opt/alat && npm install sculta-3d@0.6.0
+```
+
+```bash
+printf '#!/bin/sh\nexec node /opt/alat/node_modules/sculta-3d/bin/sculta.mjs "$@"\n' > /opt/alat/sculta && chmod +x /opt/alat/sculta
+```
+
+```bash
+pip install bpy==5.3.1 numpy scipy pillow
+```
+
+```bash
+npm install
+```
+
+`npm install` di akar repo memasang Playwright untuk potret dan pratinjau.
+
+## 2. Benda dan kendaraan (`tools/forma/`)
+
+Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**, z = atas, meter, tapak di z = 0.
+
+| Langkah | Perintah | Catatan |
+|---|---|---|
+| 1. Tulis generator | `tools/forma/kit-*.mjs` | Satu fungsi per aset. Mobil sipil: `kit-mobil-sipil.mjs` |
+| 2. Hasilkan sumber | `node tools/forma/kit-mobil-sipil.mjs [kunci]` | → `assets/forma/src/<kunci>.forma`. Jangan edit `.forma` langsung |
+| 3. Kompilasi | `FORMA=/opt/alat/sculta node tools/forma-build.mjs <kunci>` | → `assets/forma/<kunci>.glb` (belum bertekstur) |
+| 4. Cek kedip | `node tools/forma/cek-kedip.mjs <kunci>` | Harus < 0,5%. Jalankan **sebelum** tekstur |
+| 5. Tanam tekstur | `KELUAR=<folder sementara> python3 tools/forma/tanam-tekstur.py <kunci>` | Cat, aus, debu, normal map. ±15 detik per mobil |
+| 6. Urutkan simpul | `python3 tools/forma/massal/urut.py assets/forma <folder sementara> <kunci>` | Lalu salin GLB dari folder sementara ke `assets/forma/` |
+| 7. Cek melar | `python3 tools/forma/cek-melar.py <kunci>` | Harus < 1% |
+| 8. Potret | `node tools/forma/potret.mjs out.jpg --lihat d34,b34,samping,depan,belakang,rendah --kotak 700 --lajur 3 <kunci>` | Tambah `--pose kap:x:-1.1,pintual:y:-1.2` untuk bagian terbuka |
+| 9. Bersihkan | `rm -rf qa/forma` | Hasil sampingan build, jangan di-commit |
+
+**Kompilasi ulang menghapus tekstur.** Setiap kali generator diubah, ulangi langkah 2 sampai 7.
+
+### Syarat kelas A (sama dengan alutsista)
+
+- Ukuran dari mobil nyata dan ditulis di kepala generator (panjang, lebar, tinggi, jarak sumbu, jejak roda, ukuran ban).
+- Badan dari `Badan` (siluet samping ∩ penampang ∩ denah), bukan tumpukan kotak.
+- Kaca bening (`Kaca` … `.pasang`), kabin berisi: jok, setir, dasbor, karpet, plafon.
+- Kolong berisi: rangka, gandar, knalpot, tangki, suspensi.
+- Bagian bergerak bernama `r_<id>_*` dengan `K.poros(...)`: roda `r_fl/fr/rl/rr`, pintu, kap, bagasi.
+- Bagian yang akan ditukar di episode diberi nama awalan tetap, supaya bisa disembunyikan dan diganti saat render: `jok_sopir_*`, `mesin_*`, `r_<roda>_dop`.
+- Tanpa merek, lambang, angka, atau tulisan di geometri. Tulisan (misalnya di pintu) dipasang sebagai lapisan hias di engine.
+- Tekstur lewat `# lukis: {...}` di baris kedua `.forma` (`keluarga`, `lumpur`, `bagian`: `aus`, `belang`).
+
+### Mobil Tony (EP001)
+
+| Kunci | Isi |
+|---|---|
+| `mobil-sedan-87-butut` | Sedan besar empat pintu 1987, cat merah pudar, aus dan berdebu, krom kusam (Part 1–2) |
+| `mobil-sedan-87-merah` | Bentuk sama, cat merah baru mengilap (Part 3) |
+
+Acuan: sedan besar Amerika 1986–1990, tanpa merek. 5,38 × 1,92 × 1,43 m, jarak sumbu 2,95 m, ban 205/75 R15. Kap, bagasi, dan empat pintu bisa dibuka; mesin enam silinder sebaris; jok sofa depan terbelah dua. Gambar: [`qa/pustaka/mobil-tony.jpg`](../qa/pustaka/mobil-tony.jpg).
+
+Hasil uji: cek kedip 0,15% dan 0,13%, cek melar 0,0%, 23.038 segitiga, ±1,3 MB setelah tekstur (jip YT-Perang: 1,1 MB).
+
+## 3. Tokoh (`engine/`)
+
+Semua tokoh dibangun dari satu cetakan Tripo ber-rig (`assets/tokoh/infantri-tripo.glb`), jadi semua 181 gerak bisa dipakai siapa saja.
+
+1. Tulis resep di `engine/tokoh-acara.js`. Isi resep: lihat kepala `engine/orang-tripo.js` (rambut, topi, kumis, kacamata, atasan, pola, bentuk kepala, wajah, raut).
+2. Pratinjau: `node tools/tokoh/pratinjau.cjs out.png '[["rico","bicara_tangan"],["lou","fold_arms"]]' 0` (angka ketiga = sudut kamera, `-0.6` = ¾).
+3. Untuk tokoh sipil, tulis `sabuk: false, kantong: false` (kalau tidak, sabuk dan kantong peluru tentara ikut muncul) dan `celanaPanjang: true` (menutup sepatu bot).
+
+| Kunci | Tokoh | Ciri |
+|---|---|---|
+| `rico` | Rico, pembawa acara | Kemeja bowling ungu-kuning, kacamata hitam, rambut disisir ke belakang, kumis tipis, sepatu putih |
+| `lou` | Big Lou, kepala montir | Badan besar, botak tengah beruban, janggut pendek, kacamata baca, kemeja flanel kotak-kotak |
+| `dex` | Dex, montir muda | Kurus, mohawk dengan ikat kepala biru, overall oranye |
+| `tony` | Tony, tamu EP001 | Kemeja merah lengan pendek, celana hitam |
+
+Gambar: [`qa/pustaka/tokoh-acara.jpg`](../qa/pustaka/tokoh-acara.jpg).
+
+Tokoh baru di luar cetakan (model Tripo baru) memakai kredit Tripo: **tanya pemilik repo dulu**. Alatnya ada di `tools/tripo/` (`cek-tokoh.mjs`, `galeri-tripo.mjs`, `uji-gerak.cjs`).
+
+## 4. Gerak (`assets/gerak/`)
+
+- `tripo/`: semua 181 gerak Tripo (sama dengan YT-Perang).
+- `v3/`: 17 gerak dasar (jalan, lari, lihat sekeliling) untuk galeri.
+- `senjata.json`: 62 gerak bersenjata; tidak dipakai acara ini, disalin supaya galeri lengkap.
+
+Galeri semua gerak: `node tools/tripo/galeri-tripo.mjs`, lalu buka `dist/gerak-tripo.html`.
+
+## 5. Perubahan pada alat salinan
+
+| Berkas | Perubahan |
+|---|---|
+| `tools/forma/ringkas-glb.mjs` | `stok-perang.mjs` tidak disalin, jadi impornya dibuat opsional |
+| `tools/forma/stok-alutsista.mjs` | Ikut mendaftarkan `kit-mobil-*.mjs`, supaya `potret.mjs` mengenali mobil sipil |
+
+Pesan "stok-perang dilewati" saat menjalankan `potret.mjs` itu wajar.

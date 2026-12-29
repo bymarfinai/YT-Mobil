@@ -12,14 +12,19 @@ EPISODES.md             ← daftar episode dan statusnya
 docs/
   KONSEP-ACARA.md       ← aturan acara: nama, tokoh tetap, formula PULSE, jam, cahaya, uang, aset tetap
   PUSTAKA.md            ← daftar aset siap pakai (salinan dari YT-Perang), cara pakai, yang belum ada
+  PANDUAN-ASET.md       ← cara bikin aset baru: mobil kelas A, benda, tokoh; pasang alat
 assets/
-  forma/                ← 30 benda 3D (.glb) + sumber .forma: mobil, mesin, perabot bengkel, alat
+  forma/                ← 32 benda 3D (.glb) + sumber .forma: mobil Tony, mesin, perabot bengkel, alat
   tokoh/                ← cetakan tokoh ber-rig dan peta mukanya
-  gerak/tripo/          ← 64 klip gerak
+  gerak/                ← 181 gerak Tripo, 17 gerak dasar, gerak bersenjata
   bunyi/                ← bank suara orang (dikaburkan) untuk pustaka bunyi
-engine/                 ← Three.js + kode tokoh (rig, muka, resep pakaian, barang di tangan)
-motion/kit/             ← pustaka bunyi sintetis (Python)
-qa/pustaka/             ← gambar katalog benda dan hasil uji tokoh/mobil
+engine/                 ← Three.js + kode tokoh (rig, muka, resep pakaian, barang di tangan); tokoh-acara.js = Rico, Lou, Dex, Tony
+motion/kit/             ← pustaka bunyi sintetis (Python) + forma.js (bahan 3D di engine)
+tools/
+  forma/                ← generator benda dan mobil, kompilasi, tanam tekstur, cek, potret
+  tripo/                ← alat tokoh dan gerak Tripo (galeri, cek rig, uji gerak)
+  tokoh/                ← pratinjau tokoh acara
+qa/pustaka/             ← gambar katalog benda, mobil Tony, tokoh acara
 episodes/
   001-pizza-car/
     naskah.md           ← naskah Part 1–3, aset khusus episode, catatan

@@ -3,3 +3,5 @@ __pycache__/
 *.wav
 *.mp4
 out/
+dist/
+node_modules/

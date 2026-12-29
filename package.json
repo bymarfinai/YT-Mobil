@@ -1,0 +1,12 @@
+{
+  "name": "bolt-by-midnight",
+  "private": true,
+  "type": "module",
+  "description": "Bolt by Midnight: aset 3D, tokoh, gerak, dan bunyi (pustaka dari YT-Perang)",
+  "dependencies": {
+    "playwright": "1.49.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
