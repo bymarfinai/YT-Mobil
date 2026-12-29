@@ -81,6 +81,8 @@ Semua tokoh dibangun dari satu cetakan Tripo ber-rig (`assets/tokoh/infantri-tri
 
 Gambar: [`qa/pustaka/tokoh-acara.jpg`](../qa/pustaka/tokoh-acara.jpg).
 
+**Status: disetujui pemilik repo (29 Des 2026).** Jangan ubah tampilan keempat tokoh ini tanpa izin. Variasi untuk satu adegan (misalnya baju kotor atau barang di tangan) diatur saat render, resepnya tetap.
+
 Tokoh baru di luar cetakan (model Tripo baru) memakai kredit Tripo: **tanya pemilik repo dulu**. Alatnya ada di `tools/tripo/` (`cek-tokoh.mjs`, `galeri-tripo.mjs`, `uji-gerak.cjs`).
 
 ## 4. Gerak (`assets/gerak/`)

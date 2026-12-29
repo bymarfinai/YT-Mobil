@@ -57,7 +57,7 @@ Satu cetakan ber-rig (`assets/tokoh/infantri-tripo.glb`), lalu pakaian, rambut, 
 
 **Urutan memuat:** `three` → `three-gltf` → `gerak-lapis` → `chars` → `muka-tripo` → `ragam-tripo` → `orang-tripo` → `orang-tambahan` → `tokoh-acara` → `barang-tangan`.
 
-**Tokoh acara** (`engine/tokoh-acara.js`, dipanggil dengan `YTRagamTripo.terap(THREE, M, 'rico')`):
+**Tokoh acara** (`engine/tokoh-acara.js`, dipanggil dengan `YTRagamTripo.terap(THREE, M, 'rico')`). Disetujui pemilik repo 29 Des 2026; jangan ubah tampilannya tanpa izin:
 
 | Kunci | Tokoh | Ciri |
 |---|---|---|

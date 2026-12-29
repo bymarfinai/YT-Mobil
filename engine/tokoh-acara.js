@@ -2,6 +2,7 @@
    Cara isi resep: lihat kepala engine/orang-tripo.js (LACI: gaya rambut, topi, kumis, kacamata, atasan, lengan, pola, bentuk kepala, wajah, raut).
    Muat SESUDAH ragam-tripo.js, orang-tripo.js, dan orang-tambahan.js; berkas ini menambah resep ke YTRagamTripo.RESEP.
      const M = YTGerakLapis.tokoh(THREE, gltf.scene), V = YTRagamTripo.terap(THREE, M, 'rico');
+   Rico, Lou, Dex, Tony: DISETUJUI pemilik repo 29 Des 2026. Jangan ubah tampilannya tanpa izin; variasi per adegan diatur saat render.
    Tanpa logo, lambang, atau tulisan di baju. Wajah lewat engine/muka-tripo.js (gaya 'bulat'). */
 (function (root) {
   const TOKOH = {
