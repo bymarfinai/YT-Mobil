@@ -1,0 +1,28 @@
+garasi-bengkel
+mobil-sedan-87-butut
+roda-undian @1024
+jam-dinding-selam-43 @1024
+perabot-papan-tulis @512
+perabot-meja-bengkel-kayu @512
+barang-rak @512
+perabot-rak-besi @512
+perabot-meja-kantor @512
+barang-drum-merah @512
+barang-drum @512
+barang-kardus @512
+barang-tangga @512
+isi-mesin-datar @512
+jok-balap
+oven-batu-gas
+troli-oven @1024
+karpet-jamuran @1024
+penyedot-debu @512
+isi-aki @512
+perabot-sofa @1024
+genggam-struk-kuning
+genggam-surat-peringatan
+genggam-kunci-pas
+genggam-jepit-aki-merah
+genggam-jepit-aki-hitam
+genggam-cangkir @512
+genggam-papan-jepit @512

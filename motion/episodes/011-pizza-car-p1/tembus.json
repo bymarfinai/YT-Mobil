@@ -1,0 +1,38 @@
+[
+ {
+  "kunci": "ayo|dada|orang |tripo:idle",
+  "no": 5,
+  "adegan": "ayo",
+  "bagian": "dada",
+  "benda": "badan orang lain",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "bersih|lengan atas|aset < karpet-jamuran|tripo:walk",
+  "no": 8,
+  "adegan": "bersih",
+  "bagian": "lengan atas",
+  "benda": "aset < karpet-jamuran",
+  "gerak": "tripo:walk",
+  "besar": false
+ },
+ {
+  "kunci": "bersih|lengan bawah|aset < karpet-jamuran|tripo:walk",
+  "no": 8,
+  "adegan": "bersih",
+  "bagian": "lengan bawah",
+  "benda": "aset < karpet-jamuran",
+  "gerak": "tripo:walk",
+  "besar": false
+ },
+ {
+  "kunci": "kabel|lengan bawah|aset < mobil-p1|tripo:idle",
+  "no": 14,
+  "adegan": "kabel",
+  "bagian": "lengan bawah",
+  "benda": "aset < mobil-p1",
+  "gerak": "tripo:idle",
+  "besar": true
+ }
+]

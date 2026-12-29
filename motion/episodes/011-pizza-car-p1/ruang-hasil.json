@@ -1,0 +1,173 @@
+{
+ "skala": 1,
+ "sidik": "86c4f87b7781d92c61153527f70e5147cb582d684088aa2fcbf340770714bcdb",
+ "adegan": [
+  {
+   "ad": "2 roda",
+   "orang": "rico",
+   "gerak": "diam",
+   "ok": true,
+   "x": 1.13,
+   "y": 0,
+   "z": -1.906,
+   "ry": -2.026,
+   "turun": 0,
+   "tekuk": 0.2,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.028741797525931964
+   }
+  },
+  {
+   "ad": "5 kap",
+   "orang": "rico",
+   "gerak": "diam",
+   "ok": true,
+   "x": -1.86,
+   "y": 0,
+   "z": 1.8,
+   "ry": -1.571,
+   "turun": 0.033,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kaki": 0,
+    "kanan": 0.010885174216521465,
+    "kiri": 0.007235423838348298
+   }
+  },
+  {
+   "ad": "7 struk",
+   "orang": "tony",
+   "gerak": "diam",
+   "ok": true,
+   "x": -4.35,
+   "y": 0,
+   "z": 0.34,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0
+   }
+  },
+  {
+   "ad": "8 sedot",
+   "orang": "montir2",
+   "gerak": "diam",
+   "ok": true,
+   "x": -1.576,
+   "y": 0,
+   "z": -0.145,
+   "ry": -1.396,
+   "turun": 0.007,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kaki": 0,
+    "kanan": 0.005597922728097157
+   }
+  },
+  {
+   "ad": "13 a",
+   "orang": "montir1",
+   "gerak": "dorong",
+   "ok": true,
+   "x": 0.26,
+   "y": 0,
+   "z": 1.05,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.0012500907379845994
+   }
+  },
+  {
+   "ad": "13 a",
+   "orang": "montir2",
+   "gerak": "dorong",
+   "ok": true,
+   "x": -0.3,
+   "y": 0,
+   "z": 1.05,
+   "ry": 3.142,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.001625333954028918
+   }
+  },
+  {
+   "ad": "14 aki",
+   "orang": "dex",
+   "gerak": "diam",
+   "ok": true,
+   "x": -1.895,
+   "y": 0,
+   "z": 2.35,
+   "ry": -1.571,
+   "turun": 0,
+   "tekuk": 0.376,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.009578726999434725
+   }
+  },
+  {
+   "ad": "10 jok",
+   "orang": "tony",
+   "gerak": "duduk",
+   "ok": true,
+   "x": -3.407,
+   "y": 0.215,
+   "z": 0.066,
+   "ry": -0.001,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  },
+  {
+   "ad": "1 kap",
+   "orang": "tony",
+   "gerak": "diam",
+   "ok": true,
+   "x": -1.685,
+   "y": 0,
+   "z": 1.55,
+   "ry": 0.349,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.007032162114136542
+   }
+  },
+  {
+   "ad": "9 jok",
+   "orang": "tony",
+   "gerak": "diam",
+   "ok": true,
+   "x": 0.1,
+   "y": 0,
+   "z": -0.75,
+   "ry": 0,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0
+   }
+  }
+ ]
+}

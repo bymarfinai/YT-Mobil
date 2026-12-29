@@ -1,0 +1,451 @@
+{
+ "orang": {
+  "tony": {
+   "tinggi": 1.74
+  },
+  "rico": {
+   "tinggi": 1.76
+  },
+  "lou": {
+   "tinggi": 1.82
+  },
+  "dex": {
+   "tinggi": 1.74
+  },
+  "montir1": {
+   "tinggi": 1.72
+  },
+  "montir2": {
+   "tinggi": 1.76
+  },
+  "montir3": {
+   "tinggi": 1.78
+  }
+ },
+ "adegan": [
+  {
+   "ad": "2 roda",
+   "orang": "rico",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "roda-undian",
+     "x": 0.1,
+     "z": -2.2
+    }
+   ],
+   "dekat": [
+    1.2,
+    -1.906
+   ],
+   "hadap": -100,
+   "putar": 20,
+   "kanan": {
+    "titik": [
+     1.18,
+     1.75,
+     -2.07
+    ],
+    "sumbu": [
+     0,
+     0,
+     1
+    ],
+    "tebal": 0.02
+   },
+   "lantai": 0,
+   "geser": 0.07
+  },
+  {
+   "ad": "5 kap",
+   "orang": "rico",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-butut",
+     "x": -3,
+     "z": 0.2
+    }
+   ],
+   "dekat": [
+    -1.86,
+    1.8
+   ],
+   "hadap": -90,
+   "putar": 20,
+   "kanan": {
+    "titik": [
+     -2.26,
+     0.89,
+     1.6
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "lantai": 0,
+   "kiri": {
+    "titik": [
+     -2.26,
+     0.89,
+     1.95
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "geser": 0.07
+  },
+  {
+   "ad": "7 struk",
+   "orang": "tony",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-butut",
+     "x": -3,
+     "z": 0.2
+    }
+   ],
+   "tanpa": [
+    "r_pintual",
+    "jok_sopir"
+   ],
+   "dekat": [
+    -4.35,
+    0.34
+   ],
+   "hadap": 90,
+   "kanan": {
+    "titik": [
+     -3.96,
+     0.98,
+     0.42
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.008
+   },
+   "turun": 0.36,
+   "lantai": 0,
+   "geser": 0.07,
+   "putar": 20
+  },
+  {
+   "ad": "8 sedot",
+   "orang": "montir2",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "output/mf/011-pizza-car-p1/mobil-belah.glb",
+     "x": -3,
+     "z": 0.2
+    },
+    {
+     "kunci": "penyedot-debu",
+     "x": -1.22,
+     "z": 0.2,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "r_pintuar"
+   ],
+   "dekat": [
+    -1.576,
+    -0.145
+   ],
+   "hadap": -80,
+   "putar": 20,
+   "kanan": {
+    "titik": [
+     -1.736,
+     0.839,
+     0.2
+    ],
+    "sumbu": [
+     1,
+     0.55,
+     0
+    ],
+    "tebal": 0.02
+   },
+   "lantai": 0,
+   "geser": 0.07
+  },
+  {
+   "ad": "13 a",
+   "orang": "montir1",
+   "gerak": "dorong",
+   "tempat": [
+    {
+     "kunci": "troli-oven",
+     "x": 0,
+     "z": 0
+    }
+   ],
+   "dekat": [
+    0.26,
+    1.05
+   ],
+   "hadap": 180,
+   "putar": 12,
+   "kanan": {
+    "titik": [
+     0.4,
+     0.855,
+     0.58
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     0.12,
+     0.855,
+     0.58
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "lantai": 0,
+   "geser": 0.07
+  },
+  {
+   "ad": "13 a",
+   "orang": "montir2",
+   "gerak": "dorong",
+   "tempat": [
+    {
+     "kunci": "troli-oven",
+     "x": 0,
+     "z": 0
+    }
+   ],
+   "dekat": [
+    -0.3,
+    1.05
+   ],
+   "hadap": 180,
+   "putar": 12,
+   "kanan": {
+    "titik": [
+     -0.12,
+     0.855,
+     0.58
+    ],
+    "sumbu": [
+     -1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "kiri": {
+    "titik": [
+     -0.4,
+     0.855,
+     0.58
+    ],
+    "sumbu": [
+     1,
+     0,
+     0
+    ],
+    "tebal": 0.018
+   },
+   "lantai": 0,
+   "geser": 0.07
+  },
+  {
+   "ad": "14 aki",
+   "orang": "dex",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-butut",
+     "x": -3,
+     "z": 0.2
+    }
+   ],
+   "tanpa": [
+    "r_kap"
+   ],
+   "dekat": [
+    -1.895,
+    2.35
+   ],
+   "hadap": -90,
+   "kanan": {
+    "titik": [
+     -2.38,
+     0.79,
+     2.3
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "tebal": 0.016
+   },
+   "lantai": 0,
+   "putar": 20,
+   "geser": 0.07
+  },
+  {
+   "ad": "10 jok",
+   "orang": "tony",
+   "gerak": "duduk",
+   "tempat": [
+    {
+     "kunci": "output/mf/011-pizza-car-p1/mobil-belah.glb",
+     "x": -3,
+     "z": 0.2
+    },
+    {
+     "kunci": "jok-balap",
+     "x": -3.41,
+     "y": 0.42,
+     "z": 0.1
+    }
+   ],
+   "tanpa": [
+    "jok_sopir",
+    "r_sabuk",
+    "kotak_pizza"
+   ],
+   "dekat": [
+    -3.41,
+    0.1
+   ],
+   "hadap": 0,
+   "lantai": 0.215,
+   "turun": 0,
+   "geser": 0.09,
+   "putar": 4,
+   "detik": [
+    0,
+    1.5
+   ],
+   "kanan": {
+    "titik": [
+     -3.6,
+     0.98,
+     0.54
+    ],
+    "sumbu": [
+     0,
+     0.92,
+     -0.4
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     -3.22,
+     0.98,
+     0.54
+    ],
+    "sumbu": [
+     0,
+     0.92,
+     -0.4
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "1 kap",
+   "orang": "tony",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-butut",
+     "x": -3,
+     "z": 0.2
+    }
+   ],
+   "lantai": 0,
+   "dekat": [
+    -1.685,
+    1.55
+   ],
+   "hadap": 20,
+   "putar": 20,
+   "kanan": {
+    "titik": [
+     -2.24,
+     0.89,
+     1.6
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "geser": 0.07
+  },
+  {
+   "ad": "9 jok",
+   "orang": "tony",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "jok-balap",
+     "x": 0,
+     "y": 0.22,
+     "z": 0
+    }
+   ],
+   "lantai": 0,
+   "dekat": [
+    0.1,
+    -0.75
+   ],
+   "hadap": 0,
+   "kanan": {
+    "titik": [
+     -0.16,
+     1.135,
+     -0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "kiri": {
+    "titik": [
+     0.16,
+     1.135,
+     -0.4
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "geser": 0.07,
+   "putar": 20
+  }
+ ]
+}
