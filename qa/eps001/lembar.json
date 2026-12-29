@@ -1,0 +1,134 @@
+{
+ "judul": "001 · The Pizza Car: bahan 3D",
+ "lajur": 3,
+ "isi": [
+  {
+   "nama": "Garasi dari luar",
+   "tag": "BARU",
+   "kunci": "garasi-bengkel",
+   "opsi": [
+    "--lihat",
+    "d34",
+    "--pose",
+    "pintua:x:1.57"
+   ]
+  },
+  {
+   "nama": "Di dalam garasi (isi = benda stok)",
+   "tag": "BARU",
+   "kunci": "garasi-bengkel",
+   "lebar": 2,
+   "opsi": [
+    "--susun",
+    "tools/forma/susun-garasi.json",
+    "--kamera",
+    "2.6,1.9,4.7,-1.6,1.1,-1.8,78"
+   ]
+  },
+  {
+   "nama": "Mobil Tony, rongsok (Part 1–2)",
+   "tag": "BARU",
+   "kunci": "mobil-sedan-87-butut",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ]
+  },
+  {
+   "nama": "Rongsok, kap/pintu/bagasi dibuka",
+   "tag": "BARU",
+   "kunci": "mobil-sedan-87-butut",
+   "opsi": [
+    "--lihat",
+    "b34",
+    "--pose",
+    "kap:x:-1.1,bagasi:x:1.2,pintual:y:-1.2,pintubl:y:-1.2"
+   ]
+  },
+  {
+   "nama": "Mobil Tony, cat merah baru (Part 3)",
+   "tag": "BARU",
+   "kunci": "mobil-sedan-87-merah",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ]
+  },
+  {
+   "nama": "Roda undian",
+   "tag": "BARU",
+   "kunci": "roda-undian",
+   "opsi": [
+    "--kamera",
+    "0,1.65,7.2,0,1.6,0"
+   ]
+  },
+  {
+   "nama": "Roda bonus (juring hitam = jebakan)",
+   "tag": "BARU",
+   "kunci": "roda-bonus",
+   "opsi": [
+    "--kamera",
+    "0,1.35,6,0,1.32,0"
+   ]
+  },
+  {
+   "nama": "Jam besar dinding",
+   "tag": "STOK",
+   "kunci": "jam-dinding-selam-43",
+   "opsi": [
+    "--lihat",
+    "depan"
+   ]
+  },
+  {
+   "nama": "Papan rencana",
+   "tag": "STOK",
+   "kunci": "perabot-papan-tulis"
+  },
+  {
+   "nama": "Katrol mesin (Part 2)",
+   "tag": "STOK",
+   "kunci": "barang-derek-gantri-industri"
+  },
+  {
+   "nama": "Mesin lama yang rontok",
+   "tag": "STOK",
+   "kunci": "isi-mesin-bensin4"
+  },
+  {
+   "nama": "V8 rongsokan",
+   "tag": "STOK",
+   "kunci": "isi-mesin-datar"
+  },
+  {
+   "nama": "Jok lama (Part 1)",
+   "tag": "STOK",
+   "kunci": "kursi-van"
+  },
+  {
+   "nama": "Aki",
+   "tag": "STOK",
+   "kunci": "isi-aki"
+  },
+  {
+   "nama": "Cat merah (Part 3)",
+   "tag": "STOK",
+   "kunci": "kaleng-cat-42"
+  },
+  {
+   "nama": "Meja bengkel",
+   "tag": "STOK",
+   "kunci": "perabot-meja-bengkel-kayu"
+  },
+  {
+   "nama": "Kunci pas (jatuh, Part 1)",
+   "tag": "STOK",
+   "kunci": "genggam-kunci-inggris",
+   "opsi": [
+    "--kamera",
+    "0.55,0.3,0.75,0,0.16,0"
+   ]
+  }
+ ]
+}

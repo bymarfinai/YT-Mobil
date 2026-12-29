@@ -6,22 +6,21 @@
 //   Dinding: depan (−y, dua pintu angkat), belakang (+y, dinding kerja), kiri (−x, deretan jendela tinggi: sumber cahaya pagi→malam),
 //   kanan (+x, pintu orang). Dinding dan atap = part r_dindingdepan, r_dindingbelakang, r_dindingkiri, r_dindingkanan, r_atap, supaya kamera bisa
 //   menyembunyikan satu sisi: formaBuka(aktor, ['atap', 'dindingdepan', 'pintua', 'pintub']) (daftar bawaan = DATA.buka). Lampu neon: neon_<i>_tabung (skyglass) → nyalakan di engine untuk malam (19:00–MIDNIGHT).
-//   Lajur kiri (x −3) = tempat mobil tamu; lajur kanan (x +3) = lift dua tiang (angkat_*). Tempat penting (mobil, lift, jam, papan rencana, roda undian, meja Lou, kamera) di DATA.tempat, koordinat engine.
+//   Lajur kiri (x −3) = tempat mobil tamu; lajur kanan (x +3) = lift dua tiang (angkat_*). Titik adegan (mobil, lift, berdiri, kamera) di DATA.titik, sumbu ENGINE.
 //   PART (sumbu ENGINE): r_pintua (pintu angkat kiri), r_pintub (kanan): sumbu x, 0 = tertutup, 1,57 = terangkat ke dalam, di bawah plafon.
 //                        r_pintuorang: pintu samping, sumbu y (tegak), 0..1,4 = terbuka ke dalam.
 // RODA UNDIAN (roda-undian): roda acara TV tegak Ø 2,2 m di kaki A, 16 juring. RODA BONUS (roda-bonus): Ø 1,6 m, 12 juring, satu juring hitam = jebakan.
 //   PART: r_putar (roda, sumbu z ENGINE = poros roda, + = searah jarum jam dilihat dari depan), r_penunjuk (lidah penunjuk, sumbu z, ±0,35).
 //
-// Pakai: node tools/forma/kit-mobil-bengkel.mjs [kunci…] → FORMA=<sculta> node tools/forma-build.mjs <kunci> → tanam-tekstur.py (lihat PANDUAN-ASET.md)
-import fs from 'node:fs';
+// Pakai: node tools/forma/kit-mobil-bengkel.mjs [kunci…] → ~/alat-aset/forma eval --strict --scene … satu kunci → tanam-tekstur.py (lihat AGENTS.md dan docs/PANDUAN-ASET.md)
+import { pabrikCerita, tulisCerita, gab as gabung } from './alat-cerita.mjs';
 import { kotak, silinder, bola, pipa, prismaX, prismaY, prismaZ, bubutY, deret, DUA, f, M, hex, CAT, KROM, HITAM, BESI, BENING, KARET } from './alat-perang.mjs';
-import { buat, daftarkan, gabung } from './kit-alut-roda.mjs';
 
-export const ASET = {};
-export const DATA = {};
-const LUKIS = {};
-const aset = buat(DATA, ASET);
+export const DATA = {}, ASET = {};
+const buat = pabrikCerita(ASET, DATA);
 const SET = 'Set tetap acara';
+/** poros bagian bergerak: koordinat Sculta → ENGINE (x, z, −y), gerak = [sumbu ENGINE, dari, sampai] */
+const poros = (K, id, x, y, z, gerak) => { K.poros[id] = [x, z, -y]; K.gerak[id] = gerak; };
 
 /* ---------- bahan ---------- */
 const BETON = M('concrete', hex('#8f8c86'), .85);
@@ -80,7 +79,7 @@ function garasi(K) {
   // ---------- pintu angkat depan (satu daun, berengsel di atas, naik ke bawah plafon) ----------
   G.pintu.forEach(([x, w, h], i) => {
     const id = i ? 'pintub' : 'pintua', yd = y0 - T / 2 + .02, n = `r_${id}`;
-    K.poros(id, x, yd, h - .1, ['x', 0, 1.57]);
+    poros(K, id, x, yd, h - .1, ['x', 0, 1.57]);
     K.add(`${n}_daun`, kotak(w - .06, .05, h - .1, x, yd, (h - .1) / 2), CAT_PINTU);
     K.add(`${n}_rusuk`, gabung(deret(.35, h - .45, 6).map(z => kotak(w - .1, .03, .07, x, yd - .035, z))), CAT_PINTU);
     K.add(`${n}_kaca`, gabung(deret(-w / 2 + .45, w / 2 - .45, 4).map(xx => kotak(.5, .055, .3, x + xx, yd, h - .62))), BENING);
@@ -93,7 +92,7 @@ function garasi(K) {
   });
 
   // ---------- pintu orang (dinding kanan) ----------
-  K.poros('pintuorang', x1 + .02, yPo - .48, 1.05, ['y', 0, 1.4]);
+  poros(K, 'pintuorang', x1 + .02, yPo - .48, 1.05, ['y', 0, 1.4]);
   K.add('r_pintuorang_daun', kotak(.05, .94, 2.05, x1 + .02, yPo, 1.03), M('paint', hex('#4f6b5a'), .6, .2));
   K.add('r_pintuorang_kaca', kotak(.06, .5, .4, x1 + .02, yPo, 1.62), BENING);
   K.add('r_pintuorang_gagang', `${silinder(.025, .12, x1 - .04, yPo + .36, 1.0, 'x', 10)} | add(${bola(.035, .035, .035, x1 - .1, yPo + .36, 1.0)})`, KROM);
@@ -147,21 +146,24 @@ function garasi(K) {
   // ---------- tiang pengaman kuning di dekat pintu ----------
   K.ulang('tiang_pengaman', `${silinder(.09, 1.0, 0, 0, .5, 'z', 16)} | add(${bola(.09, .09, .05, 0, 0, 1.0)})`, [[-5.2, y0 + .45, 0], [0, y0 + .45, 0], [5.2, y0 + .45, 0]], BAJA_KUNING);
 
-  // ---------- tempat penting untuk adegan (DATA.tempat, koordinat ENGINE [x, y atas, z]) ----------
-  const E = ([x, y, z]) => [x, z, -y].map(v => +v.toFixed(3));
-  K.D.tempat = Object.fromEntries(Object.entries({
-    mobil: [[-3, .3, 0]], lift: [[xL, yL, 0]], jam: [[0, y1 - .05, 3.6]], papanRencana: [[-1.8, y1 - .3, 0]],
-    rodaUndian: [[-1.2, -2.6, 0]], mejaLou: [[4.4, 3.6, 0]], kamera: [[0, -4.2, 1.6]],
-  }).map(([k, v]) => [k, v.map(E)]));
+  // ---------- titik adegan (sumbu ENGINE: x kanan, y atas, z ke pintu garasi; ry 0 = menghadap pintu) ----------
+  K.titik.mobil = [[-3, 0, -.3, 0, 'mobil tamu di lajur kiri, moncong ke pintu']];
+  K.titik.lift = [[xL, 0, -yL, 0, 'tengah lift (lajur kanan)']];
+  K.titik.roda = [[.1, 0, -2.2, 0, 'letak roda undian (sama dengan susun-garasi.json)']];
+  K.titik.meja = [[4.5, 0, -2.2, Math.PI / 2, 'meja Lou']];
+  K.titik.jam = [[0, 3.6, -(y1 - .05), 0, 'jam dinding (menghitung ke MIDNIGHT)']];
+  K.titik.berdiri = [[-3, 0, 3.2, Math.PI, 'depan mobil (pembuka)'], [-4.6, 0, -.3, Math.PI / 2, 'samping kiri mobil'], [-1.4, 0, -.3, -Math.PI / 2, 'samping kanan mobil'],
+    [-4.6, 0, -3.5, Math.PI, 'depan papan rencana'], [1.4, 0, -2, -Math.PI / 2, 'pemutar roda undian'], [3.7, 0, -2.2, Math.PI / 2, 'depan meja Lou'], [xL, 0, -yL + 1.4, Math.PI, 'di bawah lift']];
+  K.titik.kamera = [[0, 1.6, 4.2, -1.5, 1, -1], [4.5, 3.6, 3.8, -2, .8, -1], [2, 1.7, -4.2, -2, 1, 1.5]];
 }
 
-aset('garasi-bengkel', { nama: 'Garasi bengkel Bolt by Midnight (dua lajur)', kelompok: SET, buka: ['atap', 'dindingdepan', 'pintua', 'pintub'], acuan: 'bengkel mobil kecil dua lajur', ukuran: [12.5, 10.5, 5.08] }, K => garasi(K));
 // dinding atas dicat rapi dan lantai epoksi abu (set acara TV), bukan plester luntur dan beton berpori gaya bangunan perang
-LUKIS['garasi-bengkel'] = { besar: true, bagian: {
+buat('garasi-bengkel', { nama: 'Garasi bengkel Bolt by Midnight (dua lajur)', kelompok: SET, buka: ['atap', 'dindingdepan', 'pintua', 'pintub'], acuan: 'bengkel mobil kecil dua lajur (ukuran perkiraan)', ukuran: [12.5, 10.5, 5.08], halus: 20, kotor: .35,
+  lukis: { besar: true, lepas: 'pintu|dinding|atap', bagian: {
   lantai: { pola: 'cat', aus: .35 },
   ...Object.fromEntries(['depan', 'belakang', 'kiri', 'kanan'].map(d => [`r_dinding${d}_plester`, { pola: 'cat', aus: .12 }])),
   r_atap_plafondinding: { pola: 'cat', aus: .1 },
-} };
+} } }, K => garasi(K));
 
 /* =====================================================================================================
    RODA UNDIAN & RODA BONUS (bentuk acara TV)
@@ -174,7 +176,7 @@ const juring = (a0, a1, r0, r1, n = 8) => {
 
 function rodaAcara(K, { R = 1.1, n = 16, warna, zc = 1.75, kaki = 'A', jebakan = -1 }) {
   const y = 0, tb = .08;
-  K.poros('putar', 0, y, zc, ['z', 0, 6.283]);
+  poros(K, 'putar', 0, y, zc, ['z', 0, 6.283]);
   // juring berwarna bergantian; jebakan = hitam doff
   for (let i = 0; i < n; i++) {
     const a0 = (i / n) * 2 * Math.PI + Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI + Math.PI / 2;
@@ -188,10 +190,14 @@ function rodaAcara(K, { R = 1.1, n = 16, warna, zc = 1.75, kaki = 'A', jebakan =
   K.add('r_putar_lampu', gabung(Array.from({ length: 2 * n }, (_, i) => { const a = ((i + .5) / (2 * n)) * 2 * Math.PI + Math.PI / 2; return bola(.03, .03, .03, 1.03 * R * Math.cos(a), y - tb / 2 - .02, zc + 1.03 * R * Math.sin(a)); })), M('skyglass', hex('#ffe9a8'), .2));
   K.add('r_putar_pusat', bubutY([[0, -tb / 2 - .1], [.08 * R, -tb / 2 - .1], [.17 * R, -tb / 2 - .03], [.2 * R, -tb / 2], [.2 * R, tb / 2], [0, tb / 2]], 0, y, zc, 40), KROM);
   // lidah penunjuk di atas roda (menjentik pasak)
-  K.poros('penunjuk', 0, y - tb / 2 - .12, zc + R + .2, ['z', -.35, .35]);
+  poros(K, 'penunjuk', 0, y - tb / 2 - .12, zc + R + .2, ['z', -.35, .35]);
   K.add('r_penunjuk_lidah', `${prismaY([[-.07, zc + R + .2], [.07, zc + R + .2], [0, zc + R - .1]], y - tb / 2 - .14, y - tb / 2 - .1)}`, M('paint', hex('#e0262a'), .4, .2));
   K.add('r_penunjuk_engsel', silinder(.03, .08, 0, y - tb / 2 - .12, zc + R + .2, 'y', 12), KROM);
   K.add('penunjuk_dudukan', `${kotak(.12, .12, .3, 0, y - .02, zc + R + .28, .01)} | add(${kotak(.06, .12, .06, 0, y - tb / 2 - .08, zc + R + .2)})`, M('paint', hex('#1d2a4a'), .4, .3));
+  // titik adegan (sumbu ENGINE; muka roda menghadap +z)
+  K.titik.berdiri = [[+(R + .45).toFixed(2), 0, .45, -Math.PI / 2, 'pemutar roda (di kanan roda)']];
+  K.titik.pegang = [[+(R * .985).toFixed(3), zc, +(tb / 2 + .045).toFixed(3), 0, 'pasak jam 3 untuk memutar']];
+  K.titik.kamera = [[0, zc, +(3.4 + R).toFixed(2), 0, zc, 0], [+(R + 1.6).toFixed(2), zc + .3, 2.4, 0, zc, 0]];
   // poros dan kaki
   K.add('as', silinder(.05, .4, 0, y + .2, zc, 'y', 16), BESI);
   if (kaki === 'A') {
@@ -205,22 +211,9 @@ function rodaAcara(K, { R = 1.1, n = 16, warna, zc = 1.75, kaki = 'A', jebakan =
 }
 
 const WARNA_UNDIAN = ['#e2312b', '#f2b51c', '#2f7fd0', '#36a852', '#f07a22', '#7d3fb0', '#e8e3d6', '#1fa3a8'];
-aset('roda-undian', { nama: 'Roda undian (anggaran)', kelompok: SET, acuan: 'roda putar acara TV', ukuran: [2.4, 1.2, 3.12] }, K => rodaAcara(K, { R: 1.1, n: 16, warna: WARNA_UNDIAN, zc: 1.75 }));
-LUKIS['roda-undian'] = { besar: true, px: 1024, lumpur: 0 };   // properti studio: tanpa debu jalan
+buat('roda-undian', { nama: 'Roda undian (anggaran)', kelompok: SET, acuan: 'roda putar acara TV (ukuran perkiraan)', ukuran: [2.4, 1.2, 3.12], halus: 20, kotor: .35, lukis: { besar: true, px: 1024, lumpur: 0, lepas: 'putar|penunjuk' } }, K => rodaAcara(K, { R: 1.1, n: 16, warna: WARNA_UNDIAN, zc: 1.75 }));
 const WARNA_BONUS = ['#d8b24a', '#1d1d22', '#f1efe8', '#b3261e'];
-aset('roda-bonus', { nama: 'Roda bonus (satu juring jebakan hitam)', kelompok: SET, acuan: 'roda putar acara TV', ukuran: [1.75, 1.3, 2.6] }, K => rodaAcara(K, { R: .8, n: 12, warna: WARNA_BONUS.filter(c => c !== '#1d1d22'), zc: 1.55, kaki: 'tiang', jebakan: 7 }));
-LUKIS['roda-bonus'] = { besar: true, px: 1024, lumpur: 0 };
+buat('roda-bonus', { nama: 'Roda bonus (satu juring jebakan hitam)', kelompok: SET, acuan: 'roda putar acara TV (ukuran perkiraan)', ukuran: [1.75, 1.3, 2.6], halus: 20, kotor: .35, lukis: { besar: true, px: 1024, lumpur: 0, lepas: 'putar|penunjuk' } }, K => rodaAcara(K, { R: .8, n: 12, warna: WARNA_BONUS.filter(c => c !== '#1d1d22'), zc: 1.55, kaki: 'tiang', jebakan: 7 }));
 
-/* ---------- tulis ---------- */
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const OUT = 'assets/forma/src', minta = process.argv.slice(2);
-  fs.mkdirSync(OUT, { recursive: true });
-  let n = 0;
-  for (const [kunci, fn] of Object.entries(ASET)) {
-    if (minta.length && !minta.includes(kunci)) continue;
-    const kepala = `# Kit set Bolt by Midnight — "${kunci}" (dibuat oleh tools/forma/kit-mobil-bengkel.mjs; edit generatornya, bukan file ini)\n# lukis: ${JSON.stringify(LUKIS[kunci] || {})}\n`;
-    fs.writeFileSync(`${OUT}/${kunci}.forma`, kepala + fn().join('\n') + '\n');
-    n++;
-  }
-  console.log('✔', n, 'aset →', OUT);
-} else daftarkan(ASET);
+// properti studio: tanpa debu jalan (lumpur 0)
+if (import.meta.url === `file://${process.argv[1]}`) tulisCerita('kit-mobil-bengkel.mjs', ASET);

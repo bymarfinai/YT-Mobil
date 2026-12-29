@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 const DIR = new URL('./', import.meta.url);
 export const ASAL = {}, DATA = {};
-for (const k of fs.readdirSync(DIR).filter(n => /^kit-(alut|mobil)-.*\.mjs$/.test(n)).sort()) {
+for (const k of fs.readdirSync(DIR).filter(n => /^kit-alut-.*\.mjs$/.test(n)).sort()) {
   try {
     const m = await import(new URL(k, DIR));
     for (const [kunci, d] of Object.entries(m.DATA || {})) { if (kunci.endsWith('-dalam')) continue; DATA[kunci] = d; ASAL[kunci] = k; }   // berkas isi ikut luarnya, bukan benda sendiri

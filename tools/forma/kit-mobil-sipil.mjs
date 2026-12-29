@@ -98,6 +98,11 @@ function sedan(K, C, { krom = KROM } = {}) {
     },
   });
   J.pasang(krom, { bingkai: .026, menonjol: .008 });
+  // lubang bingkai dibuat 4 mm lebih sempit dari lubang badan: dinding lubang keduanya tidak lagi berimpit (dulu berkedip dilihat dari atas)
+  J.isi.forEach((q, i) => {
+    const b = K.isi.find(e => e.nama === `${q.part ? `r_${q.part}_` : ''}kaca_bingkai${i}`);
+    if (b) b.bentuk = b.bentuk.replace(`cut(${J.bentuk(q)})`, `cut(${J.bentuk(q, -.004)})`);
+  });
 
   // ---------- engsel & poros bagian bergerak ----------
   K.poros('kap', 0, -.98, .87, ['x', -1.1, 0]);
@@ -222,6 +227,11 @@ function sedan(K, C, { krom = KROM } = {}) {
   K.duduk(.41, .1, .63, 'penumpang depan', 0, .23);
   K.duduk(-.3, 1.18, .63, 'penumpang belakang kiri', 0, .23);
   K.duduk(.3, 1.18, .63, 'penumpang belakang kanan', 0, .23);
+  K.berdiri(-1.35, -.1, 0, 'samping pintu sopir', Math.PI / 2);
+  K.berdiri(1.35, -.1, 0, 'samping pintu penumpang', -Math.PI / 2);
+  K.berdiri(0, -3.25, 0, 'depan kap (montir)', Math.PI);
+  K.berdiri(0, 3.35, 0, 'belakang bagasi', 0);
+  K.D.titik.kamera = [[-3.6, 1.5, 4.6, 0, .7, 0], [-3.2, 1.2, .2, 0, .9, 0], [2.8, 1.7, -4.4, 0, .7, 0]];   // sumbu ENGINE: [kamera x,y,z, sasaran x,y,z]
   K.add('bagasi_karpet', kotak(1.56, .56, .015, 0, 2.28, .458, .005), KARPET);
   K.add('rak_belakang', kotak(1.2, .2, .02, 0, 1.47, .93, .005), KARPET);
   return H;
@@ -280,7 +290,7 @@ aset('mobil-sedan-87-butut', { nama: 'Sedan besar 1987, cat pudar', kelompok: SE
 });
 // penyok [x, y, z, jari-jari x, y, z, dalam] dalam meter, koordinat Sculta: spatbor depan kiri, buritan kanan, sudut bagasi kanan
 const PENYOK = [[-.96, -2.08, .67, .1, .36, .13, .05], [.96, 2.24, .64, .1, .28, .12, .04], [.55, 2.45, .93, .22, .16, .07, .025]];
-LUKIS['mobil-sedan-87-butut'] = { keluarga: 'darat', lumpur: .5, bagian: {
+LUKIS['mobil-sedan-87-butut'] = { keluarga: 'darat', lumpur: .5, lepas: 1, bagian: {
   ...Object.fromEntries(['lambung', 'r_kap_lambung', 'r_bagasi_lambung', 'r_pintual_lambung', 'r_pintuar_lambung', 'r_pintubr_lambung'].map(n => [n, { pola: 'rongsok', karat: .8, kelupas: .7, penyok: PENYOK }])),
   r_pintubl_lambung: { pola: 'rongsok', karat: .5, kelupas: .2, dempul: 1 },
   ...Object.fromEntries(['bemper_depan', 'bemper_belakang', 'gril_bingkai', 'r_fl_dop', 'r_fr_dop', 'r_rr_dop'].map(n => [n, { karat: .55 }])),
@@ -290,7 +300,7 @@ LUKIS['mobil-sedan-87-butut'] = { keluarga: 'darat', lumpur: .5, bagian: {
 aset('mobil-sedan-87-merah', { nama: 'Sedan besar 1987, cat merah baru', kelompok: SEDAN, acuan: 'sedan besar Amerika empat pintu 1986–1990', tahun: 1987, ukuran: [1.92, 5.38, 1.43], halus: 30 }, K => {
   sedan(K, CAT('#a3141c', .3, .3));
 });
-LUKIS['mobil-sedan-87-merah'] = { keluarga: 'darat', lumpur: .04, bagian: Object.fromEntries(['lambung', 'r_kap_lambung', 'r_bagasi_lambung', 'r_pintual_lambung', 'r_pintuar_lambung', 'r_pintubl_lambung', 'r_pintubr_lambung'].map(n => [n, { aus: .02, belang: .08 }])) };
+LUKIS['mobil-sedan-87-merah'] = { keluarga: 'darat', lumpur: .04, lepas: 1, bagian: Object.fromEntries(['lambung', 'r_kap_lambung', 'r_bagasi_lambung', 'r_pintual_lambung', 'r_pintuar_lambung', 'r_pintubl_lambung', 'r_pintubr_lambung'].map(n => [n, { aus: .02, belang: .08 }])) };
 
 /* ---------- tulis ---------- */
 if (import.meta.url === `file://${process.argv[1]}`) {

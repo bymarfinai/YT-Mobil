@@ -1,17 +1,17 @@
 # Panduan bikin aset Bolt by Midnight
 
-Jalurnya sama dengan YT-Perang: **standar alutsista kelas A** (`tools/forma/ALUTSISTA.md`, `tools/forma/PANDUAN-ASET.md`). Dua berkas itu disalin utuh dan tetap jadi rujukan detail. Berkas ini ringkasan untuk repo ini, plus yang berbeda.
+Jalurnya sama dengan YT-Perang: **standar alutsista kelas A** (`tools/forma/ALUTSISTA.md`, `tools/forma/PANDUAN-ASET.md`) dan alur aset per episode (`AGENTS.md` §3). Dua berkas YT-Perang itu disalin utuh dan tetap jadi rujukan detail. Berkas ini ringkasan untuk repo ini, plus yang berbeda.
 
 ## 1. Pasang alat (sekali per mesin, di luar repo)
 
-Program kompilasi dan Blender **tidak boleh masuk repo**. Pasang di `/opt/alat`:
+Program kompilasi dan Blender **tidak boleh masuk repo**. Pasang di `~/alat-aset`, versi sama dengan YT-Perang (0.5.1; dicoba 29 Des 2026: 0.6.0 memberi geometri yang sama persis, hanya label versinya beda):
 
 ```bash
-mkdir -p /opt/alat && cd /opt/alat && npm install sculta-3d@0.6.0
+mkdir -p ~/alat-aset && cd ~/alat-aset && npm init -y && npm install sculta-3d@0.5.1
 ```
 
 ```bash
-printf '#!/bin/sh\nexec node /opt/alat/node_modules/sculta-3d/bin/sculta.mjs "$@"\n' > /opt/alat/sculta && chmod +x /opt/alat/sculta
+printf '#!/bin/sh\nexec node %s/node_modules/sculta-3d/bin/sculta.mjs "$@"\n' ~/alat-aset > ~/alat-aset/forma && chmod +x ~/alat-aset/forma
 ```
 
 ```bash
@@ -30,15 +30,16 @@ Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**,
 
 | Langkah | Perintah | Catatan |
 |---|---|---|
-| 1. Tulis generator | `tools/forma/kit-*.mjs` | Satu fungsi per aset. Mobil sipil: `kit-mobil-sipil.mjs` |
-| 2. Hasilkan sumber | `node tools/forma/kit-mobil-sipil.mjs [kunci]` | → `assets/forma/src/<kunci>.forma`. Jangan edit `.forma` langsung |
-| 3. Kompilasi | `FORMA=/opt/alat/sculta node tools/forma-build.mjs <kunci>` | → `assets/forma/<kunci>.glb` (belum bertekstur) |
-| 4. Cek kedip | `node tools/forma/cek-kedip.mjs <kunci>` | Harus < 0,5%. Jalankan **sebelum** tekstur |
-| 5. Tanam tekstur | `KELUAR=<folder sementara> python3 tools/forma/tanam-tekstur.py <kunci>` | Cat, aus, debu, normal map. ±15 detik per mobil |
-| 6. Urutkan simpul | `python3 tools/forma/massal/urut.py assets/forma <folder sementara> <kunci>` | Lalu salin GLB dari folder sementara ke `assets/forma/` |
-| 7. Cek melar | `python3 tools/forma/cek-melar.py <kunci>` | Harus < 1% |
-| 8. Potret | `node tools/forma/potret.mjs out.jpg --lihat d34,b34,samping,depan,belakang,rendah --kotak 700 --lajur 3 <kunci>` | Tambah `--pose kap:x:-1.1,pintual:y:-1.2` untuk bagian terbuka |
-| 9. Bersihkan | `rm -rf qa/forma` | Hasil sampingan build, jangan di-commit |
+| 1. Tulis generator | `tools/forma/kit-*.mjs` | Satu kit per episode, `pabrikCerita()` + `tulisCerita()` (`alat-cerita.mjs`), daftarkan di `KIT` pada `stok-cerita.mjs`. Mobil: `kit-mobil-sipil.mjs` (jalur kendaraan `buat()` dari `kit-alut-roda.mjs`) |
+| 2. Hasilkan sumber | `node tools/forma/kit-<nama>.mjs` | → `assets/forma/src/<kunci>.forma`. Jangan edit `.forma` langsung. Jalankan tanpa kunci supaya nomor bentuk sementara selalu sama |
+| 3. Kompilasi satu kunci | `~/alat-aset/forma eval --strict --scene --out assets/forma/<k>.glb --render qa/forma/<k>.png assets/forma/src/<k>.forma` | **Jangan pakai `tools/forma-build.mjs`**: ia mencocokkan sepotong nama, aset lain bisa ikut terkompilasi dan kehilangan tekstur |
+| 4. Cek kedip | `node tools/forma/cek-kedip.mjs <k>` (`--siapa 8` = bagian mana) | Wajib < 0,5%, target ≤ 0,1%. Jalankan **sebelum** tekstur |
+| 5. Potret polos | `node tools/forma/potret.mjs out.jpg --orang 0 --lihat d34,b34,samping,atas <k>` | Plus kamera adegan (`--kamera`) dan bagian terbuka (`--pose`). Betulkan bentuk dulu |
+| 6. Tanam tekstur | `KELUAR=<folder sementara> INTI=1 python3 tools/forma/tanam-tekstur.py <k>` | Satu kunci per proses, paling banyak 3 bersamaan, di latar belakang |
+| 7. Urutkan simpul | `python3 tools/forma/massal/urut.py assets/forma <folder sementara> <k…>` | Lalu salin GLB dari folder sementara ke `assets/forma/` |
+| 8. Cek melar | `python3 tools/forma/cek-melar.py <k>` | Harus < 1% |
+| 9. Lembar episode | `python3 tools/forma/lembar-episode.py qa/eps<nnn>/lembar.json qa/eps<nnn>/lembar.jpg` | Tanda BARU/STOK; lihat tiap gambar. Catatan di `qa/eps<nnn>/ASET-<nnn>.md` |
+| 10. Bersihkan | `rm -rf qa/forma` | Hasil sampingan kompilasi, jangan di-commit |
 
 **Kompilasi ulang menghapus tekstur.** Setiap kali generator diubah, ulangi langkah 2 sampai 7.
 
@@ -56,6 +57,9 @@ Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**,
 - Bagian yang akan ditukar di episode diberi nama awalan tetap, supaya bisa disembunyikan dan diganti saat render: `jok_sopir_*`, `mesin_*`, `r_<roda>_dop`.
 - Tanpa merek, lambang, angka, atau tulisan di geometri. Tulisan (misalnya di pintu) dipasang sebagai lapisan hias di engine.
 - Tekstur lewat `# lukis: {...}` di baris kedua `.forma` (`keluarga`, `lumpur`, `bagian`: `aus`, `belang`).
+- **Bagian bergerak masuk `lepas`** di baris `# lukis` (`1` = semua `r_`, atau regex id seperti `'pintu|dinding|atap'`). Tanpa itu bayangan posisi tertutup tercetak di tekstur dan kelihatan saat dibuka.
+- Titik adegan di `K.titik` (sumbu engine): `duduk`, `berdiri`, `pegang`, `kamera` (`[x, y, z, sasaran x, y, z]`), dan titik lain yang perlu (mis. `mobil`, `lift`).
+- Bingkai yang menempel di lubang badan (kaca, lampu) jangan berbagi dinding lubang yang sama persis: buat lubang bingkai sedikit lebih sempit (mobil Tony: 4 mm). Dinding lubang yang berimpit berkedip.
 
 ### Mobil Tony (EP001)
 
@@ -66,9 +70,9 @@ Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**,
 
 Acuan: sedan besar Amerika 1986–1990, tanpa merek. 5,38 × 1,92 × 1,43 m, jarak sumbu 2,95 m, ban 205/75 R15. Kap, bagasi, dan empat pintu bisa dibuka; mesin enam silinder sebaris; jok sofa depan terbelah dua. Gambar: [`qa/pustaka/mobil-tony.jpg`](../qa/pustaka/mobil-tony.jpg).
 
-Badan membulat (`bulat: .13`). Hasil uji: cek kedip 0,11% dan 0,14%, cek melar 0,0%, 36.210 segitiga, ±1,7 MB setelah tekstur (jip YT-Perang: 1,1 MB). Ukuran badan terukur: atap 1,428 m, lebar 1,901 m, panjang 5,22 m tanpa bemper (rancangan 1,437 / 1,924 / 5,235).
+Badan membulat (`bulat: .13`). Hasil uji awal: cek kedip 0,11% dan 0,14% (29 Des 2026 turun ke 0,01% sesudah lubang bingkai kaca disempitkan 4 mm), cek melar 0,0%, 36.210 segitiga, ±1,7 MB setelah tekstur (jip YT-Perang: 1,1 MB). Ukuran badan terukur: atap 1,428 m, lebar 1,901 m, panjang 5,22 m tanpa bemper (rancangan 1,437 / 1,924 / 5,235).
 
-Versi rongsok dibuat oleh `rongsokkan(K, H)` sesudah `sedan()`: bentuk badan dan nama simpul sama dengan versi merah, jadi adegan bisa menukar keduanya. Penyok sengaja di tekstur (`penyok` di baris `# lukis`), karena `smooth_cut` pada kulit badan membulat merobek kulitnya. Lakban jangan menyilang (bisa terbaca huruf). Gambar: [`qa/pustaka/mobil-tony-rongsok.jpg`](../qa/pustaka/mobil-tony-rongsok.jpg). Cek kedip 0,23%, cek melar 0,0%, 36.770 segitiga, 1,85 MB.
+Versi rongsok dibuat oleh `rongsokkan(K, H)` sesudah `sedan()`: bentuk badan dan nama simpul sama dengan versi merah, jadi adegan bisa menukar keduanya. Penyok sengaja di tekstur (`penyok` di baris `# lukis`), karena `smooth_cut` pada kulit badan membulat merobek kulitnya. Lakban jangan menyilang (bisa terbaca huruf). Gambar: [`qa/pustaka/mobil-tony-rongsok.jpg`](../qa/pustaka/mobil-tony-rongsok.jpg). Cek kedip awal 0,23%, sekarang 0,01%; cek melar 0,0%, 36.770 segitiga, 1,85 MB.
 
 ### Set garasi (`tools/forma/kit-mobil-bengkel.mjs`)
 
@@ -78,6 +82,7 @@ Versi rongsok dibuat oleh `rongsokkan(K, H)` sesudah `sedan()`: bentuk badan dan
 | `roda-undian`, `roda-bonus` | Roda acara TV; juring berwarna, sekat krom, pasak, bola lampu keliling, lidah penunjuk |
 
 Aturan yang dipakai:
+- Kit ini memakai `pabrikCerita()`; poros lewat `poros(K, id, x, y, z, gerak)` (koordinat Sculta → engine). Titik adegan (`mobil`, `lift`, `roda`, `meja`, `jam`, `berdiri`, `kamera`) di `DATA.titik`, sama dengan `susun-garasi.json`.
 - Bagian yang perlu disembunyikan kamera dibuat sebagai part (`r_dindingdepan_*`, `r_atap_*`), karena `formaBuka` hanya bisa menyembunyikan part.
 - Jangan memakai `bubutY` untuk cincin: profil putar mengisi piringan sampai ke tengah. Pakai silinder dikurangi silinder.
 - Plester dan beton bawaan tanam-tekstur bergaya bangunan perang (luntur, berpori). Untuk set acara pakai `"pola": "cat"` per bagian di baris `# lukis`.
@@ -120,7 +125,9 @@ Galeri semua gerak: `node tools/tripo/galeri-tripo.mjs`, lalu buka `dist/gerak-t
 | Berkas | Perubahan |
 |---|---|
 | `tools/forma/ringkas-glb.mjs` | `stok-perang.mjs` tidak disalin, jadi impornya dibuat opsional |
-| `tools/forma/stok-alutsista.mjs` | Ikut mendaftarkan `kit-mobil-*.mjs`, supaya `potret.mjs` mengenali mobil sipil |
+| `tools/forma/stok-alutsista.mjs` | Sama persis dengan YT-Perang lagi (29 Des 2026). Mobil sipil dan set acara terdaftar di `stok-cerita.mjs` |
+| `tools/forma/stok-cerita.mjs` | Daftar `KIT` diganti dengan kit YT-Mobil (`000` set tetap, `001` Pizza Car) |
+| `tools/forma/alat-cerita.mjs` | `kit-alut-baling.mjs` (pesawat) tidak disalin; kelas bawaan `Pesawat` ditulis di berkas ini, isinya sama persis. Kepala `.forma` bertulisan "Kit cerita YT-Mobil" |
 | `tools/forma/kit-alut-roda.mjs` | `Badan` dapat pilihan `bulat` (default 0 = sama persis dengan YT-Perang) |
 | `tools/forma/tanam-tekstur.py` | Pola baru `rongsok` (cat mobil tua: kusam, terkelupas sampai dempul, karat bawah, penyok di peta normal). Pola lain tidak berubah |
 
