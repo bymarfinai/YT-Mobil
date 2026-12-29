@@ -1,25 +1,30 @@
 #!/usr/bin/env python3
-"""Suara dialog gratis untuk Bolt by Midnight (Kokoro, jalan di mesin sendiri, tanpa kredit): tiap tokoh suaranya sendiri.
+"""Suara dialog gratis untuk Bolt by Midnight (Supertonic atau Kokoro, jalan di mesin sendiri, tanpa kredit): tiap tokoh suaranya sendiri.
 Pengganti vo-gratis.py + sejajar-vo.py untuk acara berdialog (YT-Perang memakai satu narator).
-Siapkan sekali, DI LUAR repo:  motion/tools/siap-alat.sh --narator  lalu  ~/kokoro/v/bin/pip install pocketsphinx  (ffmpeg wajib ada)
-Pakai (dari root repo):  ~/kokoro/v/bin/python motion/tools/dialog-gratis.py <EP> [--model ~/kokoro] [--jarak .35]
+Siapkan sekali, DI LUAR repo:  motion/tools/siap-suara.sh  (ffmpeg wajib ada)
+Pakai (dari root repo):  ~/kokoro/v/bin/python motion/tools/dialog-gratis.py <EP> [--model ~/kokoro] [--jarak .35] [--ulang RICO,DEX]
+         --ulang: hanya kalimat tokoh itu yang dibuat baru; yang lain memakai potongan terakhir di output/suara/<EP>/ (tidak di repo).
 Baca   episodes/<EP>/dialog.txt   satu baris = satu kalimat: `<detik rencana> SIAPA: kalimat`  (baris berawalan # dilewati)
          detik rencana diambil dari kolom "Bagian · detik" naskah; kalau kalimat sebelumnya belum selesai, kalimat ini digeser mundur
          (sekurang-kurangnya --jarak detik sesudahnya) dan pergeserannya dicetak. Naskah tidak diubah alat ini.
        motion/suara-tokoh.json   SIAPA → {suara, laju, nada?, seru?, ucap?: {kata: IPA}}; tokoh yang tidak ada di sana = berhenti.
-         suara = satu nama ("am_eric") atau campuran {"am_liam": .7, "bm_fable": .3}; nada = geser nada dalam semitone (−4..+4, durasi tetap);
+         mesin = "supertonic": suara = nomor suara bawaan (pria: 5–9). Hasilnya acak dan kadang menelan kata, jadi tiap kalimat dibuat berkali-kali,
+           hanya yang semua katanya terdengar (Whisper) dan bisa dicocokkan waktunya yang dipakai; dari situ seru = yang paling naik-turun, selain itu yang tengah.
+         tanpa mesin = Kokoro: suara = satu nama ("am_eric") atau campuran {"am_liam": .7, "bm_fable": .3}; nada = geser nada dalam semitone (−4..+4, durasi tetap);
          seru = true: titik di akhir kalimat dibaca sebagai tanda seru (hanya cara baca; subtitle dan words.json tetap ejaan naskah).
 Tulis  episodes/<EP>/voice.mp3     semua kalimat di tempatnya, sela diisi hening; volume disamakan dengan vo-gratis.py (patokan 042)
        episodes/<EP>/words.json    [[kata, mulai, selesai], …] untuk kata-ep.py (subtitle); waktu kata dicocokkan per kalimat (pocketsphinx)
        episodes/<EP>/giliran.json  [{siapa, mulai, selesai, teks}, …]: siapa bicara kapan (mulut `lirik: 1`, kamera ke pembicara)
        episodes/<EP>/narasi.txt    semua kalimat berurutan, satu paragraf per kalimat (dibaca alat lain yang mengharapkan narator)
 Kata yang tidak dikenal pocketsphinx dicetak; beri cara bacanya: --fonem "kata=F AA N EH M" (boleh berulang)."""
-import argparse, json, os, re, subprocess, tempfile
+import argparse, glob, json, os, re, subprocess, tempfile, threading
+from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
+from scipy.signal import resample_poly
 from pocketsphinx import Decoder
 a = argparse.ArgumentParser(); a.add_argument('ep'); a.add_argument('--model', default='~/kokoro'); a.add_argument('--jarak', type=float, default=.35)
-a.add_argument('--fonem', action='append', default=[]); o = a.parse_args()
+a.add_argument('--ulang', default=''); a.add_argument('--sherpa', default='~/sherpa'); a.add_argument('--fonem', action='append', default=[]); o = a.parse_args()
 D = f'episodes/{o.ep}'; ST = json.load(open('motion/suara-tokoh.json', encoding='utf8'))
 B = []
 for n, l in enumerate(open(f'{D}/dialog.txt', encoding='utf8'), 1):
@@ -28,7 +33,11 @@ for n, l in enumerate(open(f'{D}/dialog.txt', encoding='utf8'), 1):
     m = re.match(r'([\d.]+)\s+([A-Z][A-Z ]*?):\s*(.+)$', l); assert m, f'dialog.txt baris {n}: bentuknya "<detik> SIAPA: kalimat"'
     assert m[2] in ST, f'dialog.txt baris {n}: {m[2]} belum ada di motion/suara-tokoh.json'
     B.append((float(m[1]), m[2], m[3].strip()))
-k = Kokoro(f'{os.path.expanduser(o.model)}/kokoro-v1.0.onnx', f'{os.path.expanduser(o.model)}/voices-v1.0.bin'); SR = 24000
+SR = 44100; M = os.path.expanduser(o.model); SH = os.path.expanduser(o.sherpa)
+@cache
+def kokoro():
+    from kokoro_onnx import Kokoro
+    return Kokoro(f'{M}/kokoro-v1.0.onnx', f'{M}/voices-v1.0.bin')
 dec = Decoder(samprate=16000, loglevel='FATAL', beam=1e-80, wbeam=1e-60, pbeam=1e-80)
 for f in o.fonem:
     w, p = f.split('=', 1)
@@ -53,20 +62,70 @@ def jajar(x, teks):   # waktu tiap kata satu kalimat (detik dari awal potongan)
     if [s[0] for s in seg] != [q for _, q in pas]: raise SystemExit(f'tidak cocok di "{teks}": {len(seg)} kata terdengar, {len(pas)} kata di naskah')
     return [[w, s[1], s[2]] for (w, _), s in zip(pas, seg)]
 
-trek, kata, gil, ujung = [], [], [], 0.
-for mulai, siapa, teks in B:
-    s = ST[siapa]; baca = re.sub(r'\.(?=\s|$)', '!', teks) if s.get('seru') else teks; f = k.tokenizer.phonemize(baca, 'en-us')
+ANGKA = set('zero one two three four five six seven eight nine ten twenty thirty forty fifty hundred thousand dollar dollars'.split())   # Whisper menulisnya sebagai angka
+isi = lambda t: [w for w in map(norm, re.sub(r'[-–,.!?]', ' ', t).split()) if w and w not in ANGKA]
+L = threading.local()
+def alat():   # satu Supertonic + satu Whisper per pekerja
+    if not hasattr(L, 't'):
+        import sherpa_onnx as so
+        d = glob.glob(f'{SH}/supertonic/*/tts.json')[0][:-8]; c = so.OfflineTtsConfig(); c.model.num_threads = 1
+        c.model.supertonic = so.OfflineTtsSupertonicModelConfig(*[d + n for n in ('duration_predictor.int8.onnx', 'text_encoder.int8.onnx', 'vector_estimator.int8.onnx', 'vocoder.int8.onnx', 'tts.json', 'unicode_indexer.bin', 'voice.bin')])
+        w = glob.glob(f'{SH}/whisper/*/base.en-tokens.txt')[0][:-10]; L.t = so.OfflineTts(c); L.so = so
+        L.w = so.OfflineRecognizer.from_whisper(encoder=w + 'encoder.int8.onnx', decoder=w + 'decoder.int8.onnx', tokens=w + 'tokens.txt', num_threads=1)
+    return L
+
+def rapikan(x):   # buang hening di ujung, samakan keras tiap kalimat
+    i = np.where(np.abs(x) > .02 * np.abs(x).max())[0]; x = x[max(0, i[0] - SR // 50):i[-1] + SR // 10].astype(np.float32)
+    h = SR // 200; x[:h] *= np.linspace(0, 1, h); x[-h * 4:] *= np.linspace(1, 0, h * 4); return x * .1 / np.sqrt(np.mean(x[np.abs(x) > .02 * np.abs(x).max()] ** 2))
+
+def nada(x):   # (nada tengah, naik-turun) dalam Hz
+    x = resample_poly(x, 160, 441); n = 640; r = np.sqrt(np.mean(x ** 2)); f = []
+    for i in range(0, len(x) - n, 160):
+        w = x[i:i + n]
+        if np.sqrt(np.mean(w ** 2)) < r * .4: continue
+        c = np.correlate(w * np.hanning(n), w * np.hanning(n), 'full')[n - 1:]; c = c / (c[0] + 1e-9) / (1 - np.arange(n) / n * .9); q = 40 + np.argmax(c[40:230])
+        if c[q] > .5: f.append(16000 / q)
+    return (np.median(f), np.percentile(f, 90) - np.percentile(f, 10)) if f else (0, 0)
+
+kunci = threading.Lock()
+def ambil(s, teks):   # satu percobaan Supertonic; None kalau ada kata yang hilang
+    a = alat(); g = a.so.GenerationConfig(); g.sid = s['suara']; g.speed = s.get('laju', 1.0); g.num_steps = 16; g.extra = {'lang': 'en'}
+    r = a.t.generate(re.sub(r'(?<!\.)\.(?=\s|$)', '!', teks) if s.get('seru') else teks, g); assert r.sample_rate == SR; x = rapikan(np.array(r.samples, dtype=np.float32))
+    z = np.zeros(8000, dtype=np.float32); q = a.w.create_stream(); q.accept_waveform(16000, np.concatenate([z, resample_poly(x, 160, 441).astype(np.float32), z])); a.w.decode_stream(q)
+    if isi(q.result.text) != isi(teks): return None
+    try:
+        with kunci: W = jajar(x, teks)
+    except (SystemExit, RuntimeError): return None
+    return x, W, nada(x)
+
+def supertonic(s, teks, P):   # kumpulkan 5 yang lengkap (paling banyak 48 percobaan), pilih satu
+    ok = []
+    for _ in range(6):
+        ok += [r for r in P.map(lambda _: ambil(s, teks), range(8)) if r]
+        if len(ok) >= 5: break
+    if not ok: raise SystemExit(f'Supertonic selalu menelan kata di "{teks}"')
+    ok.sort(key=lambda r: r[2][1]); return ok[-1 if s.get('seru') else len(ok) // 2] + (len(ok),)
+
+def buat_kokoro(s, teks):
+    k = kokoro(); baca = re.sub(r'\.(?=\s|$)', '!', teks) if s.get('seru') else teks; f = k.tokenizer.phonemize(baca, 'en-us')
     for w, ipa in (s.get('ucap') or {}).items():
         if w in teks: lama = k.tokenizer.phonemize(w, 'en-us').strip(); assert lama in f, f'{w}: {lama} tidak ada di {f}'; f = f.replace(lama, ipa)
     v = s['suara'] if isinstance(s['suara'], str) else sum(k.get_voice_style(n) * b for n, b in s['suara'].items()) / sum(s['suara'].values())
-    x, sr = k.create(f, voice=v, speed=s.get('laju', 1.0), lang='en-us', is_phonemes=True); assert sr == SR
+    x, sr = k.create(f, voice=v, speed=s.get('laju', 1.0), lang='en-us', is_phonemes=True); x = resample_poly(x, SR // 300, sr // 300).astype(np.float32)
     if s.get('nada'): x = geser(x, s['nada'])
-    x = np.trim_zeros(x)
+    x = rapikan(x); return x, jajar(x, teks), nada(x), 1
+
+trek, kata, gil, ujung = [], [], [], 0.
+SIM = f'output/suara/{o.ep}'; os.makedirs(SIM, exist_ok=True); ulang = set(filter(None, o.ulang.split(','))); P = ThreadPoolExecutor(min(4, os.cpu_count() or 1))
+for n, (mulai, siapa, teks) in enumerate(B):
+    s = ST[siapa]; F = f'{SIM}/{n:02d}-{siapa}.wav'
+    if ulang and siapa not in ulang: x = sf.read(F, dtype='float32')[0]; W = jajar(x, teks); hz = nada(x); ada = 0
+    else: x, W, hz, ada = supertonic(s, teks, P) if s.get('mesin') == 'supertonic' else buat_kokoro(s, teks); sf.write(F, x, SR, subtype='FLOAT')
     t0 = max(mulai, ujung + o.jarak if gil else mulai); d = len(x) / SR
     if t0 > mulai + .01: print(f'  geser {siapa} "{teks[:30]}": rencana {mulai:.2f} → {t0:.2f} (kalimat sebelumnya belum selesai)')
-    trek.append((t0, x)); W = jajar(x, teks); kata += [[w, round(t0 + p, 3), round(t0 + q, 3)] for w, p, q in W]
+    trek.append((t0, x)); kata += [[w, round(t0 + p, 3), round(t0 + q, 3)] for w, p, q in W]
     gil.append({'siapa': siapa.lower(), 'mulai': round(t0, 3), 'selesai': round(t0 + d, 3), 'teks': teks}); ujung = t0 + d
-    print(f'{t0:6.2f}–{t0 + d:6.2f}  {siapa:<5} {teks}')
+    print(f'{t0:6.2f}–{t0 + d:6.2f}  {siapa:<5} {hz[0]:3.0f} Hz ±{hz[1]:3.0f}  {f"{ada} lengkap" if ada else "lama"}  {teks}')
 y = np.zeros(int((ujung + .3) * SR), dtype=np.float32)
 for t0, x in trek: i = int(t0 * SR); y[i:i + len(x)] += x
 with tempfile.TemporaryDirectory() as t:

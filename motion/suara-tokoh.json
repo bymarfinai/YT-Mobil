@@ -1,7 +1,7 @@
 {
- "_": "Suara Kokoro tiap tokoh (motion/tools/dialog-gratis.py). Versi 3, 29 Des 2026: suara bawaan tanpa campuran dan tanpa geser nada (versi 2 dinilai user seperti robot); nada aslinya sudah berjauhan (diukur): onyx 88, michael 119, fenrir 136, eric 161 Hz. BELUM disetujui user.",
- "RICO": {"suara": "am_eric", "laju": 1.08, "seru": true, "_": "pembawa acara heboh: suara bawaan paling tinggi dan paling naik-turun, dibaca berseru"},
- "LOU": {"suara": "am_onyx", "laju": 0.92, "_": "kepala montir: paling berat dan datar"},
- "DEX": {"suara": "am_fenrir", "laju": 1.08, "_": "montir muda: naik-turun, cepat"},
- "TONY": {"suara": "am_michael", "laju": 1.0, "_": "tamu EP001: biasa, tenang"}
+ "_": "Suara tiap tokoh (motion/tools/dialog-gratis.py). Versi 4, 29 Des 2026: Supertonic untuk semua tokoh, dipilih user sesudah audisi Rico (\"bagusan supertonik\"). Suara bawaan, tanpa campuran dan tanpa geser nada. Pembagian suara per tokoh BELUM disetujui user.",
+ "RICO": {"mesin": "supertonic", "suara": 5, "laju": 1.1, "seru": true, "_": "pembawa acara heboh: paling tinggi dan paling naik-turun, dibaca berseru"},
+ "LOU": {"mesin": "supertonic", "suara": 6, "laju": 0.95, "_": "kepala montir: paling berat dan datar, lambat"},
+ "DEX": {"mesin": "supertonic", "suara": 8, "laju": 1.15, "seru": true, "_": "montir muda: cepat, bersemangat"},
+ "TONY": {"mesin": "supertonic", "suara": 9, "laju": 1.0, "_": "tamu EP001: tenang"}
 }
