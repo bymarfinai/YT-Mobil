@@ -8,31 +8,31 @@
  {
   "siapa": "rico",
   "mulai": 5.5,
-  "selesai": 6.631,
+  "selesai": 6.78,
   "teks": "Let's see your budget."
  },
  {
   "siapa": "lou",
   "mulai": 10.0,
-  "selesai": 12.353,
+  "selesai": 12.368,
   "teks": "Three grand. Three days."
  },
  {
   "siapa": "tony",
-  "mulai": 12.703,
-  "selesai": 15.946,
+  "mulai": 12.718,
+  "selesai": 15.961,
   "teks": "One more cold pizza and I'm fired. Friday."
  },
  {
   "siapa": "rico",
-  "mulai": 16.296,
-  "selesai": 17.341,
+  "mulai": 16.311,
+  "selesai": 17.505,
   "teks": "Then let's build."
  },
  {
   "siapa": "lou",
   "mulai": 19.0,
-  "selesai": 20.918,
+  "selesai": 20.963,
   "teks": "One day at a time."
  },
  {
@@ -50,13 +50,13 @@
  {
   "siapa": "dex",
   "mulai": 46.0,
-  "selesai": 46.875,
+  "selesai": 46.704,
   "teks": "Brick oven!"
  },
  {
   "siapa": "lou",
   "mulai": 48.0,
-  "selesai": 48.981,
+  "selesai": 49.067,
   "teks": "That's heavy."
  },
  {
@@ -68,13 +68,13 @@
  {
   "siapa": "dex",
   "mulai": 55.0,
-  "selesai": 56.21,
+  "selesai": 55.917,
   "teks": "Moment of truth."
  },
  {
   "siapa": "lou",
   "mulai": 60.5,
-  "selesai": 62.905,
+  "selesai": 62.889,
   "teks": "Oven works. Car doesn't."
  }
 ]

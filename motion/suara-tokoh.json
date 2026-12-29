@@ -1,30 +1,7 @@
 {
- "_": "Suara Kokoro tiap tokoh (motion/tools/dialog-gratis.py). Versi 2, 29 Des 2026: dibuat berjauhan karena versi 1 terdengar mirip (Rico/Tony/Dex sama-sama 120-130 Hz). BELUM disetujui user. laju 1 = bicara biasa, nada = semitone.",
- "RICO": {
-  "suara": {
-   "am_eric": 0.6,
-   "am_fenrir": 0.4
-  },
-  "laju": 1.12,
-  "nada": 2,
-  "seru": true,
-  "_": "pembawa acara heboh: suara paling naik-turun, cepat, dibaca berseru"
- },
- "LOU": {
-  "suara": "am_onyx",
-  "laju": 0.9,
-  "nada": -1.5,
-  "_": "kepala montir: paling berat dan datar, pelan"
- },
- "DEX": {
-  "suara": "am_liam",
-  "laju": 1.14,
-  "nada": 2,
-  "_": "montir muda: paling tinggi, cepat"
- },
- "TONY": {
-  "suara": "am_michael",
-  "laju": 1.0,
-  "_": "tamu EP001: biasa, tenang"
- }
+ "_": "Suara Kokoro tiap tokoh (motion/tools/dialog-gratis.py). Versi 3, 29 Des 2026: suara bawaan tanpa campuran dan tanpa geser nada (versi 2 dinilai user seperti robot); nada aslinya sudah berjauhan (diukur): onyx 88, michael 119, fenrir 136, eric 161 Hz. BELUM disetujui user.",
+ "RICO": {"suara": "am_eric", "laju": 1.08, "seru": true, "_": "pembawa acara heboh: suara bawaan paling tinggi dan paling naik-turun, dibaca berseru"},
+ "LOU": {"suara": "am_onyx", "laju": 0.92, "_": "kepala montir: paling berat dan datar"},
+ "DEX": {"suara": "am_fenrir", "laju": 1.08, "_": "montir muda: naik-turun, cepat"},
+ "TONY": {"suara": "am_michael", "laju": 1.0, "_": "tamu EP001: biasa, tenang"}
 }

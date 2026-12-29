@@ -16,7 +16,10 @@ Semua bahan video ini mulai dari sini. Aturannya di `motion/PANDUAN.md`. Cara us
 **Panjang:** suara 63,2 detik + 3 detik diam = sekitar 66–67 detik, sama dengan rencana naskah (±66 detik). Tidak perlu dipotong.
 
 **Belum diputuskan sebelum sesi video** (tanya user dulu kalau masih begini):
-- Suara keempat tokoh (`motion/suara-tokoh.json`, versi 2: Lou 88 Hz berat, Tony 119 Hz biasa, Dex 139 Hz cepat, Rico 175 Hz paling bersemangat) belum disetujui user. Versi 1 dinilai user terlalu mirip.
+- **Suara keempat tokoh belum disetujui; dikerjakan di sesi tersendiri** (permintaan user, 29 Des). Yang ada di repo sekarang versi 3 (sementara). Riwayat, nada diukur dari trek Part 1:
+  - versi 1 (puck, onyx, liam, adam): user bilang masih mirip; Rico, Tony, Dex 123–126 Hz.
+  - versi 2 (Rico campuran eric + fenrir digeser +2 semitone, Lou −1,5, Dex +2): Lou 88, Tony 119, Dex 139, Rico 175 Hz; user bilang suara Rico kaya robot.
+  - versi 3 (suara bawaan tanpa campuran dan tanpa geser: eric, onyx, fenrir, michael): belum didengar user; Lou 91, Tony 119, Dex 155, Rico 155 Hz, jadi Rico dan Dex mirip lagi.
 - Aset EP001 yang sudah ada (garasi, roda, mobil rongsok dan merah) masih menunggu penilaian user.
 - Aset Part 1 yang belum ada: jok balap, oven batu gas, karpet jamuran, struk kuning, surat peringatan, kartu A/B (lapisan layar). Dibuat di sesi aset (`docs/PANDUAN-ASET.md`), bukan di sesi video.
 
@@ -34,17 +37,17 @@ Detik dihitung dari awal `voice.mp3`; di adegan suara dipasang `at: .4`. Kalimat
 | Detik | Siapa | Kalimat | Baris naskah |
 |---|---|---|---|
 | 0,50–3,62 | tony | I want my car to cook pizza... while I drive. | 1 P |
-| 5,50–6,63 | rico | Let's see your budget. | 2 P |
-| 10,00–12,35 | lou | Three grand. Three days. | 2 P (sesudah roda berhenti) |
-| 12,70–15,95 | tony | One more cold pizza and I'm fired. Friday. | 3 U |
-| 16,30–17,34 | rico | Then let's build. | 3 U |
-| 19,00–20,92 | lou | One day at a time. | 4 L |
+| 5,50–6,78 | rico | Let's see your budget. | 2 P |
+| 10,00–12,37 | lou | Three grand. Three days. | 2 P (sesudah roda berhenti) |
+| 12,72–15,96 | tony | One more cold pizza and I'm fired. Friday. | 3 U |
+| 16,31–17,50 | rico | Then let's build. | 3 U |
+| 19,00–20,96 | lou | One day at a time. | 4 L |
 | 25,00–28,67 | tony | This was my grandpa's car. Thirty years of deliveries. | 5 L |
 | 36,00–39,28 | tony | Racing seat. Cold pizza means I need speed. | 6 L |
-| 46,00–46,88 | dex | Brick oven! | 7 L |
-| 48,00–48,98 | lou | That's heavy. | 7 L |
+| 46,00–46,70 | dex | Brick oven! | 7 L |
+| 48,00–49,07 | lou | That's heavy. | 7 L |
 | 50,00–52,50 | tony | ...Brick oven. Every customer says: cold. | 7 L |
-| 55,00–56,21 | dex | Moment of truth. | 8 S |
-| 60,50–62,91 | lou | Oven works. Car doesn't. | 9 E |
+| 55,00–55,92 | dex | Moment of truth. | 8 S |
+| 60,50–62,89 | lou | Oven works. Car doesn't. | 9 E |
 
 Sela tanpa dialog: 6,6–10 (roda berputar), 21–25 (papan rencana), 28–36 (timelapse bersih-bersih, struk jatuh, kartu A/B jok), 39–46 (timelapse jok, kartu A/B oven), 56,3–60,5 (gerak lambat, oven menyala, aki habis).
