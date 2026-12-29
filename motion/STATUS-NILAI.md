@@ -4,6 +4,6 @@ Satu baris per video (= satu Part). Tanpa juri AI: tulis kata user, jumlah GAGAL
 
 | Video | Keadaan | Durasi | Kata user | GAGAL / LEMAH | Catatan |
 |---|---|---|---|---|---|
-| 011 The Pizza Car P1 | suara versi 4 (Supertonic) menunggu penilaian user; aset sebagian; belum mulai | ±66 dtk | - | - | `episodes/011-pizza-car-p1/LEMBAR.md` |
+| 011 The Pizza Car P1 | suara versi 5 (Supertonic) menunggu penilaian user; aset sebagian; belum mulai | ±66 dtk | - | - | `episodes/011-pizza-car-p1/LEMBAR.md` |
 | 012 The Pizza Car P2 | naskah saja | ±63 dtk | - | - | |
 | 013 The Pizza Car P3 | naskah saja | ±58 dtk | - | - | |

@@ -9,7 +9,8 @@ Baca   episodes/<EP>/dialog.txt   satu baris = satu kalimat: `<detik rencana> SI
          (sekurang-kurangnya --jarak detik sesudahnya) dan pergeserannya dicetak. Naskah tidak diubah alat ini.
        motion/suara-tokoh.json   SIAPA → {suara, laju, nada?, seru?, ucap?: {kata: IPA}}; tokoh yang tidak ada di sana = berhenti.
          mesin = "supertonic": suara = nomor suara bawaan (pria: 5–9). Hasilnya acak dan kadang menelan kata, jadi tiap kalimat dibuat berkali-kali,
-           hanya yang semua katanya terdengar (Whisper) dan bisa dicocokkan waktunya yang dipakai; dari situ seru = yang paling naik-turun, selain itu yang tengah.
+           hanya yang semua katanya terdengar (Whisper) dan bisa dicocokkan waktunya yang dipakai; dari situ seru = yang naik-turunnya termasuk teratas, selain itu yang tengah.
+           sela = jeda terpanjang di dalam kalimat (detik). seru = 1 atau 3: jumlah tanda seru yang dibacakan (3 lebih naik-turun tapi molor, imbangi dengan laju). Suara 9 bawaannya lembek walau disuruh berseru; 5 paling hidup.
          tanpa mesin = Kokoro: suara = satu nama ("am_eric") atau campuran {"am_liam": .7, "bm_fable": .3}; nada = geser nada dalam semitone (−4..+4, durasi tetap);
          seru = true: titik di akhir kalimat dibaca sebagai tanda seru (hanya cara baca; subtitle dan words.json tetap ejaan naskah).
 Tulis  episodes/<EP>/voice.mp3     semua kalimat di tempatnya, sela diisi hening; volume disamakan dengan vo-gratis.py (patokan 042)
@@ -78,6 +79,13 @@ def rapikan(x):   # buang hening di ujung, samakan keras tiap kalimat
     i = np.where(np.abs(x) > .02 * np.abs(x).max())[0]; x = x[max(0, i[0] - SR // 50):i[-1] + SR // 10].astype(np.float32)
     h = SR // 200; x[:h] *= np.linspace(0, 1, h); x[-h * 4:] *= np.linspace(1, 0, h * 4); return x * .1 / np.sqrt(np.mean(x[np.abs(x) > .02 * np.abs(x).max()] ** 2))
 
+def rapat(x, maks):   # hening di dalam kalimat dipendekkan jadi paling lama maks detik
+    h = SR // 100; e = np.array([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, len(x), h)]); d = e < .05 * np.percentile(e, 95); out = []; n = 0
+    for i, sepi in enumerate(d):
+        n = n + 1 if sepi else 0
+        if n <= maks * 100: out.append(x[i * h:(i + 1) * h])
+    return np.concatenate(out)
+
 def nada(x):   # (nada tengah, naik-turun) dalam Hz
     x = resample_poly(x, 160, 441); n = 640; r = np.sqrt(np.mean(x ** 2)); f = []
     for i in range(0, len(x) - n, 160):
@@ -90,7 +98,7 @@ def nada(x):   # (nada tengah, naik-turun) dalam Hz
 kunci = threading.Lock()
 def ambil(s, teks):   # satu percobaan Supertonic; None kalau ada kata yang hilang
     a = alat(); g = a.so.GenerationConfig(); g.sid = s['suara']; g.speed = s.get('laju', 1.0); g.num_steps = 16; g.extra = {'lang': 'en'}
-    r = a.t.generate(re.sub(r'(?<!\.)\.(?=\s|$)', '!', teks) if s.get('seru') else teks, g); assert r.sample_rate == SR; x = rapikan(np.array(r.samples, dtype=np.float32))
+    r = a.t.generate(re.sub(r'(?<!\.)[.!](?=\s|$)', '!' * int(s['seru']), teks) if s.get('seru') else teks, g); assert r.sample_rate == SR; x = np.array(r.samples, dtype=np.float32); x = rapikan(rapat(x, s['sela']) if s.get('sela') else x)
     z = np.zeros(8000, dtype=np.float32); q = a.w.create_stream(); q.accept_waveform(16000, np.concatenate([z, resample_poly(x, 160, 441).astype(np.float32), z])); a.w.decode_stream(q)
     if isi(q.result.text) != isi(teks): return None
     try:
@@ -98,13 +106,14 @@ def ambil(s, teks):   # satu percobaan Supertonic; None kalau ada kata yang hila
     except (SystemExit, RuntimeError): return None
     return x, W, nada(x)
 
-def supertonic(s, teks, P):   # kumpulkan 5 yang lengkap (paling banyak 48 percobaan), pilih satu
-    ok = []
+def supertonic(s, teks, P):   # kumpulkan 10 (seru) atau 5 yang lengkap, paling banyak 48 percobaan, pilih satu
+    ok = []; perlu = 10 if s.get('seru') else 5
     for _ in range(6):
         ok += [r for r in P.map(lambda _: ambil(s, teks), range(8)) if r]
-        if len(ok) >= 5: break
+        if len(ok) >= perlu: break
     if not ok: raise SystemExit(f'Supertonic selalu menelan kata di "{teks}"')
-    ok.sort(key=lambda r: r[2][1]); return ok[-1 if s.get('seru') else len(ok) // 2] + (len(ok),)
+    t = np.median([r[2][0] for r in ok]); ok = [r for r in ok if abs(r[2][0] / t - 1) < .2 and r[2][1] < t] or ok   # buang yang nadanya meleset dari kebanyakan
+    ok.sort(key=lambda r: r[2][1]); return ok[int(len(ok) * .85) if s.get('seru') else len(ok) // 2] + (len(ok),)
 
 def buat_kokoro(s, teks):
     k = kokoro(); baca = re.sub(r'\.(?=\s|$)', '!', teks) if s.get('seru') else teks; f = k.tokenizer.phonemize(baca, 'en-us')
