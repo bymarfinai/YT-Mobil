@@ -4,6 +4,6 @@ Satu baris per video (= satu Part). Tanpa juri AI: tulis kata user, jumlah GAGAL
 
 | Video | Keadaan | Durasi | Kata user | GAGAL / LEMAH | Catatan |
 |---|---|---|---|---|---|
-| 011 The Pizza Car P1 | tahap 1 jadi (29 Des 2026): 16 adegan bentuk kasar, NEMBUS 0; montir latar menunggu penilaian user; tahap 2 belum | ±66 dtk | - | - | `motion/episodes/011-pizza-car-p1/lanjut.md` |
+| 011 The Pizza Car P1 | tahap 2 jadi (29 Des 2026), pratinjau privat dikirim, **menunggu penilaian user**. User: "Benerin yg masih lemah, trus lanjut tahap 2. Sesuai rekomendasi dan kebutuhan lu" (montir latar dan mobil tanpa atap di adegan 8 dan 10 dipakai atas dasar ini) | 66,4 dtk | 0 | 4 | `motion/episodes/011-pizza-car-p1/lanjut.md` |
 | 012 The Pizza Car P2 | naskah saja | ±63 dtk | - | - | |
 | 013 The Pizza Car P3 | naskah saja | ±58 dtk | - | - | |

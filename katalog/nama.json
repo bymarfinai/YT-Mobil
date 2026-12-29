@@ -1,6 +1,7 @@
 {
   "_": "Nama yang ditulis tangan untuk katalog.cjs. racikan: '<episode>:<klip>' di tentara.json → [nama, kata cari]. gerakKata: klip pustaka → kata cari tambahan (namanya dari PUSTAKA-GERAK.md). benda: kunci → [nama, keterangan, kata cari]. Yang belum bernama ditunjukkan `katalog.cjs cek`.",
   "racikan": {
+    "011:duduk": ["Duduk di jok mobil memegang setir", "menyetir sopir duduk mobil"],
     "042:setir": ["Duduk memegang kemudi pesawat", "menyetir pilot kokpit"],
     "042:bidikan": ["Duduk membidik lewat alat bidik bom", "pengebom membidik"],
     "042:radio": ["Duduk mengoperasikan radio", "telegrafis operator"],

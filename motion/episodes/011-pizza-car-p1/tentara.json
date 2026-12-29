@@ -16,7 +16,7 @@
   "rico": {"resep": "rico", "klip": ["diam", "bicara"]},
   "lou": {"resep": "lou", "klip": ["diam", "bicara", "geleng"]},
   "dex": {"resep": "dex", "klip": ["diam", "bicara", "tunjuk"]},
-  "tony": {"resep": "tony", "klip": ["diam", "bicara", "duduk"]},
+  "tony": {"resep": "tony", "klip": ["diam", "bicara", "jalan", "duduk"]},
   "montir1": {"resep": "mekanik", "klip": ["diam", "las", "jalan", "lari", "dorong"]},
   "montir2": {"resep": "buruh", "ubah": {"baju": "#c9c2ae", "celana": "#3f6b52", "warnaTopi": "#33402f"}, "klip": ["diam", "jalan", "lari", "dorong"]},
   "montir3": {"resep": "buruh", "ubah": {"kulit": "#6b4530", "rambut": "#17110f", "topi": "proyek", "warnaTopi": "#f0c43a", "baju": "#5a6a78", "celana": "#59606a", "wajah": {"alis": 1.2, "hidung": [1.5, 1.05, 1.1], "mata": 1.0}}, "klip": ["diam", "jalan", "lari", "dorong"]}

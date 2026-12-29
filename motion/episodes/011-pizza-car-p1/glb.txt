@@ -26,3 +26,4 @@ genggam-jepit-aki-merah
 genggam-jepit-aki-hitam
 genggam-cangkir @512
 genggam-papan-jepit @512
+isi-aki @512

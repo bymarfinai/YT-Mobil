@@ -34,5 +34,77 @@
   "benda": "aset < mobil-p1",
   "gerak": "tripo:idle",
   "besar": true
+ },
+ {
+  "kunci": "struk|perut|aset < garasi-bengkel|tripo:walk",
+  "no": 7,
+  "adegan": "struk",
+  "bagian": "perut+betis",
+  "benda": "aset < garasi-bengkel",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "struk|lengan atas|aset < mobil-p1|tripo:walk",
+  "no": 7,
+  "adegan": "struk",
+  "bagian": "lengan atas+lengan bawah",
+  "benda": "aset < mobil-p1",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "struk|betis|aset < garasi-bengkel|tripo:walk",
+  "no": 7,
+  "adegan": "struk",
+  "bagian": "betis+sepatu",
+  "benda": "aset < garasi-bengkel",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "struk|dada|aset < mobil-p1|tripo:walk",
+  "no": 7,
+  "adegan": "struk",
+  "bagian": "dada+lengan bawah",
+  "benda": "aset < mobil-p1",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "pasangjok|betis|aset < mobil-belah|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "pasangjok",
+  "bagian": "betis",
+  "benda": "aset < mobil-belah",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "struk|lengan bawah|aset < mobil-p1|tripo:walk",
+  "no": 7,
+  "adegan": "struk",
+  "bagian": "lengan bawah",
+  "benda": "aset < mobil-p1",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "pasangjok|sepatu|aset < mobil-belah|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "pasangjok",
+  "bagian": "sepatu",
+  "benda": "aset < mobil-belah",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "pasangjok|perut|aset < jok-balap|tripo:sit (duduk)",
+  "no": 10,
+  "adegan": "pasangjok",
+  "bagian": "perut+dada+paha",
+  "benda": "aset < jok-balap",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
  }
 ]

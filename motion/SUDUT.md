@@ -4,4 +4,4 @@ Sesi video membacanya sebelum menulis kolom "Kamera ada di mana" di `rencana.md`
 
 | Video | Sudut khas |
 |---|---|
-| 011 | Kunci pas meluncur ke lensa di lantai; di depan jarum roda; dari dasbor lewat kaca retak; lantai mobil keluar pintu; tegak lurus tanpa atap; di dasbor menghadap jok; dari dalam oven; ruang mesin ke muka Dex; mundur dari muka Tony di samping bagasi |
+| 011 | Kunci pas meluncur ke lensa di lantai; di depan jarum roda; dari dasbor lewat kaca retak; lantai mobil keluar pintu; tegak lurus tanpa atap; di dasbor menghadap jok; dari dalam oven; dari ruang mesin lewat atas aki ke muka Dex; di samping papan tulis, kapur dan muka Lou sekaligus; mundur dari muka Tony di samping bagasi |
