@@ -1,14 +1,12 @@
-# [Nama acara: pilih dari 3 opsi di bawah] · Episode 1: "The Pizza Car"
+# Bolt by Midnight · Episode 1: "The Pizza Car"
 
 27 Des 2026. **Status: draf revisi 1 (lubang cerita dan angka diperbaiki); belum dibaca keras, jadi detik masih perkiraan.** Dialog bahasa Inggris. Nama acara, tokoh, merek, dan harga semuanya karangan.
 
-**Nama acara (pilih satu).** Nama lama "Beat the Clock Garage" dibuang karena *Beat the Clock* adalah game show TV Amerika yang sudah ada. Tiga opsi di bawah tidak ketemu sebagai nama acara di pencarian web 27 Des 2026; belum dicek di YouTube dan pendaftaran merek.
+**Nama acara: Bolt by Midnight** (dipilih 29 Des 2026). Artinya: baut terakhir harus terpasang sebelum jam di dinding menyentuh 00:00. "Bolt" juga berarti melesat. Handle: `@BoltByMidnight`.
 
-| Opsi | Nama | Kenapa |
-|---|---|---|
-| 1 | **Zero Hour Garage** | Setiap Part berakhir di jam 00:00; "zero hour" = detik penentuan |
-| 2 | **Spin & Wrench** | Dua adegan tetap acara: roda undian dan kunci pas |
-| 3 | **Three Days to Ride** | Langsung menjelaskan formula: 3 hari, mobil harus jadi |
+Hasil cek 29 Des 2026: handle YouTube (`@BoltByMidnight`, `@Bolt_By_Midnight`, `@BoltByMidnightShow`) dan TikTok (`@boltbymidnight`, `@bolt.by.midnight`, `@bolt_by_midnight`) masih kosong; tidak ada video atau channel YouTube dengan nama ini; tidak ketemu sebagai merek dagang AS atau akun Facebook/X di pencarian web. **Belum pasti:** Instagram, domain, dan merek di DJKI.
+
+Nama yang dibuang: "Beat the Clock Garage" (sudah ada game show *Beat the Clock*), "Zero Hour Garage" (dipakai bengkel modifikasi di Rawang, Malaysia; handle YouTube sudah diambil).
 
 ## Konsep
 
@@ -127,4 +125,5 @@ Reality show modif mobil, semua dunianya 3D. Fokusnya **modifikasi**: item (suku
 - Oven batu pakai gas; listrik aki hanya untuk pemantik dan kipas. Kipas itulah yang mematikan aki di Part 1. Panas mesin untuk oven di Part 2 sengaja dibuat lucu; Dex sudah bilang "heat, not the smoke".
 - Jam di layar selalu format `HH:MM`.
 - Tempo dialog sekitar 1 kata per detik, jauh di bawah bicara normal (±2,5). Sisa ruang dipakai suara mesin dan timelapse; kalau terasa sepi, Rico boleh membacakan kartu A/B.
-- Belum dicek: durasi saat dibacakan, dan nama acara terpilih di YouTube dan pendaftaran merek.
+- **Belum diputuskan:** jam di layar tetap hitung mundur sisa waktu (24:00 → 00:00, "midnight" sebagai kiasan), atau diganti jam sungguhan yang berjalan ke tengah malam dan menampilkan tulisan **MIDNIGHT** di akhir tiap Part.
+- Belum dicek: durasi saat dibacakan; nama acara di Instagram, domain, dan DJKI.
