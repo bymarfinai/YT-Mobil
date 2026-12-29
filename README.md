@@ -11,6 +11,15 @@ README.md               ← halaman ini
 EPISODES.md             ← daftar episode dan statusnya
 docs/
   KONSEP-ACARA.md       ← aturan acara: nama, tokoh tetap, formula PULSE, jam, cahaya, uang, aset tetap
+  PUSTAKA.md            ← daftar aset siap pakai (salinan dari YT-Perang), cara pakai, yang belum ada
+assets/
+  forma/                ← 30 benda 3D (.glb) + sumber .forma: mobil, mesin, perabot bengkel, alat
+  tokoh/                ← cetakan tokoh ber-rig dan peta mukanya
+  gerak/tripo/          ← 64 klip gerak
+  bunyi/                ← bank suara orang (dikaburkan) untuk pustaka bunyi
+engine/                 ← Three.js + kode tokoh (rig, muka, resep pakaian, barang di tangan)
+motion/kit/             ← pustaka bunyi sintetis (Python)
+qa/pustaka/             ← gambar katalog benda dan hasil uji tokoh/mobil
 episodes/
   001-pizza-car/
     naskah.md           ← naskah Part 1–3, aset khusus episode, catatan
