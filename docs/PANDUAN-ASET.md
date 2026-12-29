@@ -61,12 +61,14 @@ Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**,
 
 | Kunci | Isi |
 |---|---|
-| `mobil-sedan-87-butut` | Sedan besar empat pintu 1987, cat merah pudar, aus dan berdebu, krom kusam (Part 1–2) |
+| `mobil-sedan-87-butut` | Versi rongsok (Part 1–2): cat merah terbakar matahari dan terkelupas sampai dempul, karat di bawah, pintu belakang kiri dempul abu, penyok, kaca depan retak, lampu depan kanan pecah, lampu belakang dilakban, gril patah, antena bengkok, dop belakang kiri hilang, bemper belakang melorot, kotak pizza di jok |
 | `mobil-sedan-87-merah` | Bentuk sama, cat merah baru mengilap (Part 3) |
 
 Acuan: sedan besar Amerika 1986–1990, tanpa merek. 5,38 × 1,92 × 1,43 m, jarak sumbu 2,95 m, ban 205/75 R15. Kap, bagasi, dan empat pintu bisa dibuka; mesin enam silinder sebaris; jok sofa depan terbelah dua. Gambar: [`qa/pustaka/mobil-tony.jpg`](../qa/pustaka/mobil-tony.jpg).
 
 Badan membulat (`bulat: .13`). Hasil uji: cek kedip 0,11% dan 0,14%, cek melar 0,0%, 36.210 segitiga, ±1,7 MB setelah tekstur (jip YT-Perang: 1,1 MB). Ukuran badan terukur: atap 1,428 m, lebar 1,901 m, panjang 5,22 m tanpa bemper (rancangan 1,437 / 1,924 / 5,235).
+
+Versi rongsok dibuat oleh `rongsokkan(K, H)` sesudah `sedan()`: bentuk badan dan nama simpul sama dengan versi merah, jadi adegan bisa menukar keduanya. Penyok sengaja di tekstur (`penyok` di baris `# lukis`), karena `smooth_cut` pada kulit badan membulat merobek kulitnya. Lakban jangan menyilang (bisa terbaca huruf). Gambar: [`qa/pustaka/mobil-tony-rongsok.jpg`](../qa/pustaka/mobil-tony-rongsok.jpg). Cek kedip 0,23%, cek melar 0,0%, 36.770 segitiga, 1,85 MB.
 
 ### Set garasi (`tools/forma/kit-mobil-bengkel.mjs`)
 
@@ -120,5 +122,6 @@ Galeri semua gerak: `node tools/tripo/galeri-tripo.mjs`, lalu buka `dist/gerak-t
 | `tools/forma/ringkas-glb.mjs` | `stok-perang.mjs` tidak disalin, jadi impornya dibuat opsional |
 | `tools/forma/stok-alutsista.mjs` | Ikut mendaftarkan `kit-mobil-*.mjs`, supaya `potret.mjs` mengenali mobil sipil |
 | `tools/forma/kit-alut-roda.mjs` | `Badan` dapat pilihan `bulat` (default 0 = sama persis dengan YT-Perang) |
+| `tools/forma/tanam-tekstur.py` | Pola baru `rongsok` (cat mobil tua: kusam, terkelupas sampai dempul, karat bawah, penyok di peta normal). Pola lain tidak berubah |
 
 Pesan "stok-perang dilewati" saat menjalankan `potret.mjs` itu wajar.

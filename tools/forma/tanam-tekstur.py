@@ -133,6 +133,33 @@ def p_cat(k):   # cat tebal; opsi dasar 'logam' | 'kayu' = yang tampak saat terk
         h = h - m * .00015
     w, t = usang(k, w, .3 if d else .45, None, .5)
     return w, np.clip(k.r * (1 + bl * (.3 * nd - .15)) - .15 * m, .15, 1), (m * .6 if d == 'logam' else m * 0) + k.m * (1 - m), h
+def p_rongsok(k):   # cat mobil tua (Bolt by Midnight): kusam terbakar matahari di atas, terkelupas sampai dempul abu, karat di bawah dan di tepi rumah roda.
+    # opsi: karat (0..1), kelupas (0..1), dempul = 1 bila bagiannya sendiri sudah dempul (pintu bekas). Posisi dunia (Pw) dipakai supaya pintu dan kap
+    # menyambung dengan badan. Tidak dipakai oleh aset lain.
+    kr, kl = k.o.get('karat', .7), k.o.get('kelupas', .6); P, N = k.Pw, k.Nw; z = P[:, 2]
+    o0 = k.o; k.o = {**o0, 'dasar': 'logam', 'aus': .45, 'belang': 1}; w, r, m, h = p_cat(k); k.o = o0
+    nd = fbm(P * 1.3, 5, 501); n2 = fbm(P * 6, 4, 503); n3 = fbm(P * 24, 3, 505); atas = halus(N[:, 2], .35, .85)
+    # kusam: lapisan atas cat merah memutih seperti kapur, belang-belang besar
+    kapur = np.clip(atas * (.45 + .55 * halus(nd, .35, .7)) + (1 - atas) * .18 * halus(nd, .5, .8), 0, 1)
+    w = campur(w, np.clip(w * np.array([1.18, 1.05, 1.02], F32) + np.array([.10, .07, .07], F32), 0, 1), kapur * .65); r = np.clip(r + .12 * kapur, 0, 1)
+    # terkelupas: bercak besar sampai lapisan dempul abu, tepinya bergerigi; dempul = seluruh bagian sudah abu
+    kel = np.ones(len(z), F32) if k.o.get('dempul') else halus(nd * .6 + n2 * .4 + atas * .1 * kl, .75 - .07 * kl, .765 - .07 * kl) * halus(n3, .2, .4)
+    dp = hexa('#86877f') * (.86 + .26 * n2)[:, None]
+    if not k.o.get('dempul'):
+        tepi = halus(nd * .6 + n2 * .4 + atas * .1 * kl, .72 - .07 * kl, .75 - .07 * kl) * (1 - kel); w = campur(w, w * .6, tepi * .5)
+    w = campur(w, dp, kel); r = np.clip(r * (1 - kel) + .9 * kel, 0, 1)
+    # karat: pinggang bawah, tepi rumah roda, dan bintik di dalam dempul; lelehan coklat turun ke bawah
+    bawah = 1 - halus(z + (nd - .5) * .35, .34, .62); tp = k.tepi * halus(z, .2, .9) * (1 - atas)
+    kt = np.clip(halus((n2 * .5 + n3 * .5) * .6 + bawah * .7 + tp * .6, .8 - .1 * kr, .88 - .1 * kr) + kel * halus(n3, .68, .78) * .6, 0, 1) * min(1, kr + .2)   # hanya di bawah, tepi rumah roda, dan bintik dalam dempul
+    kc = campur(hexa('#4e2515') + 0 * P, hexa('#9c4f22') + 0 * P, halus(n3, .3, .7)); w = campur(w, kc, kt * .92)
+    ll = derau(np.stack([P[:, 0] * 40, P[:, 1] * 40, P[:, 2] * 2.5], 1), 507); leleh = halus(ll, .72, .9) * halus(z, .25, .55) * (1 - halus(z, .7, .95)) * (1 - atas) * kr
+    w = campur(w, w * np.array([.62, .45, .35], F32), leleh * .45)
+    # penyok: cekungan halus di peta tinggi (jadi peta normal) + baret sampai dempul di dalamnya; opsi penyok = [[x, y, z, rx, ry, rz, dalam], …] (m, dunia)
+    pk = 0 * z
+    for x0, y0, z0, rx, ry, rz, d in k.o.get('penyok', []):
+        e = ((P[:, 0] - x0) / rx) ** 2 + ((P[:, 1] - y0) / ry) ** 2 + ((P[:, 2] - z0) / rz) ** 2; g = np.exp(-2.2 * e) * (1 + .35 * (n2 - .5)); pk = pk + d * g
+        bar = halus(derau(np.stack([P[:, 0] * 8, P[:, 1] * 8, P[:, 2] * 140], 1), 509), .8, .9) * halus(g, .25, .6); w = campur(w, dp, bar * .8)
+    return w, np.clip(r + .25 * kt, 0, 1), m * (1 - kt) * (1 - kel), h + kt * .0005 * n3 - kel * .00012 - pk
 def p_kulit(k):
     s = max(k.o.get('butir', .0022 * max(1, k.uk / .35)), 3.6 * k.tx); d1, d2, idn = sel(k.P / s, 51); gar = halus(d2 - d1, .02, .22)
     if k.bs: m = _samar(.003, s); gar = 1 - m + m * gar; idn = .5 + (idn - .5) * m

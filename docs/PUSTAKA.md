@@ -11,7 +11,7 @@ Gambar semua benda: [`qa/pustaka/benda.jpg`](../qa/pustaka/benda.jpg). Uji tokoh
 ## Yang sudah diuji di repo ini (29 Des 2026)
 
 - **Tokoh:** lima tokoh stok (mekanik, buruh, insinyur, turis, bapak) dirakit hanya dari salinan di sini, lengkap dengan muka, baju, dan gerak. Berhasil.
-- **Mobil Tony:** dibuat baru dengan standar alutsista kelas A (`tools/forma/kit-mobil-sipil.mjs`): sedan besar 1987, badan membulat, kaca bening, kabin berisi, kolong berisi, kap/bagasi/pintu bisa dibuka, bertekstur. Dua versi: `mobil-sedan-87-butut` dan `mobil-sedan-87-merah`.
+- **Mobil Tony:** dibuat baru dengan standar alutsista kelas A (`tools/forma/kit-mobil-sipil.mjs`): sedan besar 1987, badan membulat, kaca bening, kabin berisi, kolong berisi, kap/bagasi/pintu bisa dibuka, bertekstur. Dua versi: `mobil-sedan-87-butut` (rongsok: cat terkelupas, karat, penyok, pintu dempul, kaca retak, lampu pecah) dan `mobil-sedan-87-merah` (jadi). Gambar: `qa/pustaka/mobil-tony-rongsok.jpg`.
 - **Set garasi:** garasi bengkel dua lajur, roda undian, dan roda bonus dibuat baru (`tools/forma/kit-mobil-bengkel.mjs`), bertekstur, lolos cek kedip dan cek melar. Contoh tata letak isi bengkel: `tools/forma/susun-garasi.json`.
 - **Alat pembuat aset:** generator → kompilasi → tanam tekstur → potret dijalankan ulang di repo ini (jip YT-Perang dibuat ulang, hasilnya sama dengan aslinya).
 - **Tokoh acara:** Rico, Big Lou, Dex, dan Tony diracik di `engine/tokoh-acara.js`.
@@ -23,7 +23,7 @@ Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda sali
 
 | Untuk | Kunci | Catatan |
 |---|---|---|
-| **Mobil Tony** | `mobil-sedan-87-butut` (Part 1–2), `mobil-sedan-87-merah` (Part 3) | Kelas A. Bagian bergerak: roda `r_fl/fr/rl/rr`, `r_kap`, `r_bagasi`, `r_pintual/ar/bl/br`. Bagian yang ditukar: `jok_sopir_*` (jok balap), `mesin_*` (V8), `r_*_dop` (velg) |
+| **Mobil Tony** | `mobil-sedan-87-butut` (Part 1–2, rongsok), `mobil-sedan-87-merah` (Part 3) | Kelas A. Bentuk dan nama bagian kedua versi sama. Bagian bergerak: roda `r_fl/fr/rl/rr`, `r_kap`, `r_bagasi`, `r_pintual/ar/bl/br`. Bagian yang ditukar: `jok_sopir_*` (jok balap), `mesin_*` (V8), `r_*_dop` (velg) |
 | **Garasi (set tetap)** | `garasi-bengkel` | Dalam 12 × 10 m, atap 5 m. Dinding bata + cat, 4 jendela tinggi di kiri (sumber cahaya pagi→malam), rangka atap baja, 8 lampu neon (`neon_*_tabung`, nyalakan untuk malam), lift dua tiang di lajur kanan. Part: `r_pintua`, `r_pintub` (pintu angkat, sumbu x 0..1,57), `r_pintuorang` (sumbu y 0..1,4). Dinding dan atap = part `r_dindingdepan/belakang/kiri/kanan`, `r_atap` supaya bisa disembunyikan kamera (`formaBuka`, daftar bawaan di `buka`). Tempat penting di `DATA.tempat` |
 | **Roda undian** | `roda-undian` | Roda acara TV Ø 2,2 m, 16 juring, kaki A. Part `r_putar` (sumbu z), `r_penunjuk` (±0,35). Angka anggaran = lapisan hias |
 | **Roda bonus** | `roda-bonus` | Ø 1,6 m, 12 juring, juring ke-8 hitam = jebakan ("LOSE 2 HOURS"). Part sama dengan roda undian |

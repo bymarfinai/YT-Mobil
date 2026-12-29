@@ -228,12 +228,64 @@ function sedan(K, C, { krom = KROM } = {}) {
 }
 const KULIT_JOK = M('leather', hex('#6a2a25'), .7);
 
+/* ---------- versi rongsok (Part 1–2): bentuk badan SAMA dengan versi merah, hanya ditambah kerusakan ----------
+   Kerusakan yang kebaca dari kamera ¾ dan dekat:
+     1. pintu belakang kiri pintu bekas warna dempul abu (beda dari badan)     6. bemper belakang melorot di sisi kiri
+     2. spatbor depan kiri dan buritan kanan penyok                            7. lampu depan kanan luar pecah, tinggal lubang gelap dan pecahan kaca
+     3. kaca depan retak laba-laba di sisi penumpang                           8. lampu belakang kanan retak, ditambal lakban
+     4. dop roda belakang kiri hilang, pelek baja dan mur kelihatan            9. tiga kisi gril patah, antena bengkok
+     5. cat: kusam terbakar matahari di permukaan atas, terkelupas sampai dempul, karat di bawah dan di tepi rumah roda (pola 'rongsok' di tanam-tekstur)
+     + kotak pizza bekas di jok (Tony kurir pizza)
+   Semua bagian bergerak dan nama simpul tetap sama dengan versi merah, jadi adegan bisa menukar keduanya. */
+const DEMPUL = CAT('#7f817b', .88, .05);
+const LAKBAN = M('canvas', hex('#9a9b98'), .6);
+const RETAK = M('paint', hex('#c9d0d0'), .5, .05);
+const KARDUS = M('paper', hex('#b38c5c'), .9);
+function rongsokkan(K, H) {
+  const ganti = (ubah, pilih) => K.isi.forEach(q => { if (q.nama && pilih(q.nama)) Object.assign(q, ubah(q)); });
+  // 1. pintu bekas warna dempul
+  ganti(q => ({ bahan: DEMPUL }), n => n === 'r_pintubl_lambung');
+  // 2. penyok: di tekstur (peta normal), bukan geometri — smooth_cut pada kulit badan membulat merobek kulitnya. Letak di PENYOK (LUKIS).
+  // 3. retak laba-laba di kaca depan: garis tipis di lapisan tepat di luar kaca, mengikuti lengkung badan
+  const pusat = [.3, 1.1], garis = [];
+  [[12, .34], [55, .26], [100, .22], [148, .3], [200, .36], [250, .2], [300, .3], [340, .24]].forEach(([a, L], i) => {
+    const r = a * Math.PI / 180, b = r + (i % 2 ? .09 : -.08);
+    garis.push([pusat, [pusat[0] + L * .45 * Math.cos(r), pusat[1] + L * .45 * Math.sin(r)], [pusat[0] + L * Math.cos(b), pusat[1] + L * Math.sin(b)]]);
+  });
+  [.05, .11].forEach(rr => garis.push(deret(0, 300, 11).map(a => [pusat[0] + rr * Math.cos(a * Math.PI / 180), pusat[1] + rr * Math.sin(a * Math.PI / 180) * .9])));
+  const jalur = gabung(garis.map(g => prismaY(pita(g.map(([x, z]) => [x, Math.min(1.33, Math.max(.97, z))]), .0032), -1.05, -.2)));
+  K.add('kaca_retak', `${H.t(.013)} | intersect(${jalur}) | cut(${H.t(.0185)})`, RETAK);
+  // 4. dop belakang kiri hilang
+  K.isi = K.isi.filter(q => !/^r_rl_dop/.test(q.nama || ''));
+  // 6. bemper belakang melorot: diputar 2° di sekitar ujung kanannya
+  ganti(q => ({ bentuk: `${q.bentuk} | move(-0.95,0,-0.43) | rot(0,-2,0) | move(0.95,0,0.43)` }), n => n.startsWith('bemper_belakang'));
+  // 7. lampu depan kanan luar pecah
+  const yM = -2.548;
+  ganti(q => ({ bahan: HITAM, bentuk: kotak(.17, .02, .1, .72, yM + .02, .63, .006) }), n => n === 'lampu_r1_kaca');
+  K.add('lampu_r1_pecahan', gabung([[[-.085, -.05], [-.02, -.05], [-.07, .01]], [[.085, .05], [.03, .05], [.085, -.01]], [[.085, -.05], [.04, -.05], [.085, -.02]]]
+    .map(t => prismaY(t.map(([x, z]) => [.72 + x, .63 + z]), yM - .016, yM - .008))), BENING);
+  // 8. lakban menyilang di lampu belakang kanan
+  K.add('lakban', gabung([.70, .79].map((z, i) => kotak(.3, .006, .05, .62 + i * .03, 2.684 + .024, z, 0, [0, i ? -4 : 3, 0]))), LAKBAN);   // dua strip hampir sejajar (jangan menyilang: bisa terbaca huruf)
+  // 9. kisi gril patah, antena bengkok
+  ganti(q => ({ titik: q.titik.filter((_, i) => ![3, 4, 8].includes(i)) }), n => n === 'gril_tegak');
+  ganti(q => ({ bentuk: `${silinder(.012, .04, .8, -1.0, .875, 'z', 8)} | add(${pipa([[.8, -1.0, .89], [.8, -1.0, 1.15], [.84, -.98, 1.3], [.98, -.9, 1.42]], .0035)})` }), n => n === 'antena');
+  // kotak pizza bekas: tiga bertumpuk di jok belakang, satu di jok penumpang
+  K.add('kotak_pizza', gabung([[-.32, 1.12, .64, 4], [-.3, 1.13, .685, -7], [-.33, 1.11, .73, 12], [.42, .1, .64, 20]].map(([x, y, z, a]) => kotak(.4, .4, .044, x, y, z + .022, .004, [0, 0, a]))), KARDUS);
+}
+
 /* ---------- aset ---------- */
-// Versi awal: cat merah pudar, kusam, aus di tepi, debu jalan (mobil pengantar pizza 30 tahun)
+// Versi awal (Part 1–2): rongsok — cat terbakar matahari dan terkelupas, karat, penyok, pintu dempul, lampu pecah (lihat rongsokkan)
 aset('mobil-sedan-87-butut', { nama: 'Sedan besar 1987, cat pudar', kelompok: SEDAN, acuan: 'sedan besar Amerika empat pintu 1986–1990', tahun: 1987, ukuran: [1.92, 5.38, 1.43], halus: 30 }, K => {
-  sedan(K, CAT('#8e4b40', .86, .05), { krom: KROM_KUSAM });
+  rongsokkan(K, sedan(K, CAT('#8e4b40', .86, .05), { krom: KROM_KUSAM }));
 });
-LUKIS['mobil-sedan-87-butut'] = { keluarga: 'darat', lumpur: .45, bagian: Object.fromEntries(['lambung', 'r_kap_lambung', 'r_bagasi_lambung', 'r_pintual_lambung', 'r_pintuar_lambung', 'r_pintubl_lambung', 'r_pintubr_lambung'].map(n => [n, { aus: .5, belang: .9 }])) };
+// penyok [x, y, z, jari-jari x, y, z, dalam] dalam meter, koordinat Sculta: spatbor depan kiri, buritan kanan, sudut bagasi kanan
+const PENYOK = [[-.96, -2.08, .67, .1, .36, .13, .05], [.96, 2.24, .64, .1, .28, .12, .04], [.55, 2.45, .93, .22, .16, .07, .025]];
+LUKIS['mobil-sedan-87-butut'] = { keluarga: 'darat', lumpur: .5, bagian: {
+  ...Object.fromEntries(['lambung', 'r_kap_lambung', 'r_bagasi_lambung', 'r_pintual_lambung', 'r_pintuar_lambung', 'r_pintubr_lambung'].map(n => [n, { pola: 'rongsok', karat: .8, kelupas: .7, penyok: PENYOK }])),
+  r_pintubl_lambung: { pola: 'rongsok', karat: .5, kelupas: .2, dempul: 1 },
+  ...Object.fromEntries(['bemper_depan', 'bemper_belakang', 'gril_bingkai', 'r_fl_dop', 'r_fr_dop', 'r_rr_dop'].map(n => [n, { karat: .55 }])),
+  kaca_retak: { pola: 'polos' }, kotak_pizza: { pola: 'kertas' },
+} };
 // Versi jadi (Part 3): cat merah kakek mengilap. Tulisan di pintu = lapisan hias di engine, bukan geometri.
 aset('mobil-sedan-87-merah', { nama: 'Sedan besar 1987, cat merah baru', kelompok: SEDAN, acuan: 'sedan besar Amerika empat pintu 1986–1990', tahun: 1987, ukuran: [1.92, 5.38, 1.43], halus: 30 }, K => {
   sedan(K, CAT('#a3141c', .3, .3));
