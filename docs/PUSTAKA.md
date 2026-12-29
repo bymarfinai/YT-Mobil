@@ -11,7 +11,7 @@ Gambar semua benda: [`qa/pustaka/benda.jpg`](../qa/pustaka/benda.jpg). Uji tokoh
 ## Yang sudah diuji di repo ini (29 Des 2026)
 
 - **Tokoh:** lima tokoh stok (mekanik, buruh, insinyur, turis, bapak) dirakit hanya dari salinan di sini, lengkap dengan muka, baju, dan gerak. Berhasil.
-- **Mobil Tony:** dibuat baru dengan standar alutsista kelas A (`tools/forma/kit-mobil-sipil.mjs`): sedan besar 1987, kaca bening, kabin berisi, kolong berisi, kap/bagasi/pintu bisa dibuka, bertekstur. Dua versi: `mobil-sedan-87-butut` dan `mobil-sedan-87-merah`.
+- **Mobil Tony:** dibuat baru dengan standar alutsista kelas A (`tools/forma/kit-mobil-sipil.mjs`): sedan besar 1987, badan membulat, kaca bening, kabin berisi, kolong berisi, kap/bagasi/pintu bisa dibuka, bertekstur. Dua versi: `mobil-sedan-87-butut` dan `mobil-sedan-87-merah`.
 - **Alat pembuat aset:** generator → kompilasi → tanam tekstur → potret dijalankan ulang di repo ini (jip YT-Perang dibuat ulang, hasilnya sama dengan aslinya).
 - **Tokoh acara:** Rico, Big Lou, Dex, dan Tony diracik di `engine/tokoh-acara.js`.
 - **Bunyi:** kunci jatuh, jam berdetak, api menyala, dan decit dirender jadi WAV. Berhasil (butuh `pip install numpy scipy`).

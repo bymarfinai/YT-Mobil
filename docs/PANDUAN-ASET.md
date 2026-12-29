@@ -46,6 +46,10 @@ Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**,
 
 - Ukuran dari mobil nyata dan ditulis di kepala generator (panjang, lebar, tinggi, jarak sumbu, jejak roda, ukuran ban).
 - Badan dari `Badan` (siluet samping ∩ penampang ∩ denah), bukan tumpukan kotak.
+- **Mobil sipil: pakai `bulat`** (jari-jari pembulatan rusuk, meter; mobil Tony 0,13). Tanpa itu badan bersudut tajam seperti pelat baja alutsista. `bulat` memakai irisan halus Sculta (`smooth_intersect`) lalu `decimate`. Dua aturan:
+  1. Bidang siluet, penampang, dan denah **tidak boleh hampir berimpit**. Kalau berimpit, permukaannya turun beberapa cm (atap Tony sempat turun 6,6 cm, lebarnya menyusut 14 cm). Ujung penampang dibuat melewati atap, denah dibuat jauh di luar sisi dan hanya memangkas sudut.
+  2. Kalau kompilasi gagal (`SCULTA_BOOLEAN_APPROXIMATE` atau non-manifold), geser `bulat` 1 cm. Untuk mobil Tony 0,12 dan 0,13 lolos, 0,15 dan 0,16 gagal.
+  Default `bulat = 0`, jadi alutsista lama tidak berubah (jip YT-Perang dibuat ulang: 0 baris beda).
 - Kaca bening (`Kaca` … `.pasang`), kabin berisi: jok, setir, dasbor, karpet, plafon.
 - Kolong berisi: rangka, gandar, knalpot, tangki, suspensi.
 - Bagian bergerak bernama `r_<id>_*` dengan `K.poros(...)`: roda `r_fl/fr/rl/rr`, pintu, kap, bagasi.
@@ -62,7 +66,7 @@ Koordinat Sculta: x = lebar (kiri = −x), y = panjang dengan **depan di −y**,
 
 Acuan: sedan besar Amerika 1986–1990, tanpa merek. 5,38 × 1,92 × 1,43 m, jarak sumbu 2,95 m, ban 205/75 R15. Kap, bagasi, dan empat pintu bisa dibuka; mesin enam silinder sebaris; jok sofa depan terbelah dua. Gambar: [`qa/pustaka/mobil-tony.jpg`](../qa/pustaka/mobil-tony.jpg).
 
-Hasil uji: cek kedip 0,15% dan 0,13%, cek melar 0,0%, 23.038 segitiga, ±1,3 MB setelah tekstur (jip YT-Perang: 1,1 MB).
+Badan membulat (`bulat: .13`). Hasil uji: cek kedip 0,11% dan 0,14%, cek melar 0,0%, 36.210 segitiga, ±1,7 MB setelah tekstur (jip YT-Perang: 1,1 MB). Ukuran badan terukur: atap 1,428 m, lebar 1,901 m, panjang 5,22 m tanpa bemper (rancangan 1,437 / 1,924 / 5,235).
 
 ## 3. Tokoh (`engine/`)
 
@@ -99,5 +103,6 @@ Galeri semua gerak: `node tools/tripo/galeri-tripo.mjs`, lalu buka `dist/gerak-t
 |---|---|
 | `tools/forma/ringkas-glb.mjs` | `stok-perang.mjs` tidak disalin, jadi impornya dibuat opsional |
 | `tools/forma/stok-alutsista.mjs` | Ikut mendaftarkan `kit-mobil-*.mjs`, supaya `potret.mjs` mengenali mobil sipil |
+| `tools/forma/kit-alut-roda.mjs` | `Badan` dapat pilihan `bulat` (default 0 = sama persis dengan YT-Perang) |
 
 Pesan "stok-perang dilewati" saat menjalankan `potret.mjs` itu wajar.

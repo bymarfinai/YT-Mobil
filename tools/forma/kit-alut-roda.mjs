@@ -92,14 +92,16 @@ export const ruang = (xa, za, y0, y1, z0, z1) => `${kotak(9, y1 - y0, z1 - za, 0
 export class Badan {
   /** sisi = [[y,z]…] tertutup · tampang = separuh [[x,z]…] bawah→atas · denah = separuh [[x,y]…] depan→belakang
    *  iris = [[titik],[normal keluar]] bidang pemotong (dicerminkan kiri-kanan) · arch = [{y,r,z,xin,gaya:'bundar'|'trapesium',bawah}] ruang roda */
-  constructor(K, n, { sisi, tampang, denah, iris = [], arch = [] }) {
-    Object.assign(this, { K, n, sisi, tampang, denah, arch, temps: new Map(), iris: iris.map(([p, v]) => { const L = Math.hypot(...v); return [p, v.map(q => q / L)]; }) });
+  constructor(K, n, { sisi, tampang, denah, iris = [], arch = [], bulat = 0 }) {   // bulat = jari-jari pembulatan rusuk badan (m); 0 = rusuk tajam (alutsista)
+    Object.assign(this, { K, n, sisi, tampang, denah, arch, bulat, temps: new Map(), iris: iris.map(([p, v]) => { const L = Math.hypot(...v); return [p, v.map(q => q / L)]; }) });
     const y = sisi.map(p => p[0]), z = sisi.map(p => p[1]);
     this.Y = [Math.min(...y), Math.max(...y)]; this.Z = [Math.min(...z), Math.max(...z)]; this.X = Math.max(...denah.map(p => p[0]));
   }
   bentuk(d = 0) {
     const [y0, y1] = this.Y, [z0, z1] = this.Z, X = this.X + 1, S = p => (d ? susut(p, d) : p);
-    let b = `${prismaX(S(this.sisi), -X, X)} | intersect(${prismaY(S(cermin(this.tampang)), y0 - 1, y1 + 1)}) | intersect(${prismaZ(S(cermin(this.denah)), z0 - 1, z1 + 1)})`;
+    // bulat > 0 (mobil sipil): irisan SDF halus, semua rusuk membulat dengan jari-jari ±bulat; kulit dalam memakai bulat − d supaya tebal tetap
+    const r = this.bulat ? Math.max(.02, this.bulat - d) : 0, I = r ? q => `smooth_intersect(${q}, ${f(r)})` : q => `intersect(${q})`;
+    let b = `${prismaX(S(this.sisi), -X, X)} | ${I(prismaY(S(cermin(this.tampang)), y0 - 1, y1 + 1))} | ${I(prismaZ(S(cermin(this.denah)), z0 - 1, z1 + 1))}${r ? ' | decimate(ratio=0.25)' : ''}`;   // irisan halus menghasilkan banyak segitiga; dirampingkan sebelum dipotong
     this.iris.forEach(([p, v]) => (Math.abs(v[0]) < 1e-6 ? [1] : [1, -1]).forEach(s => {
       const n = [v[0] * s, v[1], v[2]], c = [p[0] * s, p[1], p[2]].map((q, i) => q + n[i] * (6 - d));
       b += ` | cut(box(24,24,12) | rot(0,${f((Math.acos(n[2]) * 180) / Math.PI)},${f((Math.atan2(n[1], n[0]) * 180) / Math.PI)}) | move${P(...c)})`;

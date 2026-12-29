@@ -54,10 +54,11 @@ const S = {
   // siluet samping [y, z], searah jarum jam dari bawah depan
   sisi: [[-2.42, .3], [-2.5, .36], [-2.545, .46], [-2.55, .7], [-2.52, .79], [-2.44, .815], [-1.8, .85], [-1.05, .875], [-.94, .895],
     [-.27, 1.41], [-.14, 1.437], [.86, 1.437], [1.04, 1.415], [1.68, .985], [1.8, .962], [2.56, .952], [2.655, .93], [2.685, .82], [2.68, .44], [2.6, .33], [2.5, .3]],
+  // Bidang siluet, penampang, dan denah tidak boleh hampir berimpit: irisan halus (bulat) akan menurunkan permukaannya beberapa cm.
   // separuh penampang [x, z] dari bawah ke atas: dinding hampir tegak, menyempit di atas garis pinggang (atap lebih sempit dari badan)
-  tampang: [[.84, .3], [.94, .4], [.962, .6], [.958, .86], [.93, .93], [.82, 1.28], [.76, 1.4], [.62, 1.445]],
+  tampang: [[.84, .3], [.94, .4], [.962, .6], [.958, .86], [.93, .93], [.82, 1.28], [.73, 1.437], [.62, 1.6]],   // ujung atas melewati atap: tinggi atap dari siluet saja
   // separuh denah [x, y] dari depan ke belakang: sudut depan dan belakang membulat
-  denah: [[.8, -2.55], [.9, -2.5], [.95, -2.35], [.962, -2.0], [.962, 2.4], [.95, 2.62], [.88, 2.685]],
+  denah: [[.66, -2.74], [1.12, -2.3], [1.12, 2.4], [.72, 2.86]],   // jauh di luar sisi dan muka: hanya memangkas sudut depan dan belakang (dilihat dari atas)
   // jendela: depan & belakang [x, z]; samping [y, z]
   kacaDepan: [[-.7, .94], [.7, .94], [.6, 1.37], [-.6, 1.37]],
   kacaBelakang: [[-.66, 1.0], [.66, 1.0], [.6, 1.37], [-.6, 1.37]],
@@ -74,6 +75,7 @@ function sedan(K, C, { krom = KROM } = {}) {
   const H = new Badan(K, 'H', {
     sisi: S.sisi, tampang: S.tampang, denah: S.denah,
     arch: yRoda.map(y => ({ y, r: .42, z: R, xin: .62 })),
+    bulat: .13,   // sudut bahu, atap, kap, dan bagasi membulat seperti pelat baja tekan, bukan pelat las
   });
   // ruang dalam: kabin, ruang mesin, bagasi. Di atas roda belakang kabin menyempit (rumah roda), ruang mesin menyempit di antara roda depan.
   const rongga = gabung([
@@ -206,7 +208,7 @@ function sedan(K, C, { krom = KROM } = {}) {
   // ---------- kabin: dasbor, setir, jok sofa depan terbelah dua, jok belakang, karpet, plafon ----------
   isiKabin(K, { lantai: S.lantai, setir: [-.41, -.34, .96, .2, -58], dasbor: { y: -.48, z: .91, w: 1.62, h: .18, d: .26, cat: DASBOR } });
   K.add('karpet', kotak(1.7, 2.8, .02, 0, .48, S.lantai + .01), KARPET);
-  K.add('plafon', kotak(1.36, 1.25, .015, 0, .42, 1.38), PLAFON);
+  K.add('plafon', kotak(1.12, .95, .015, 0, .38, 1.365), PLAFON);
   K.add('spion_dalam', kotak(.2, .02, .06, 0, -.3, 1.32, .01), HITAM);
   const jok = (n, x, y, w, sandar = .28) => {
     K.add(`${n}_dudukan`, `${prismaZ(rrect(w / 2, .26, .06, .06, 3), 0, .13)} | bevel(sharp,0.03) | move(${f(x)},${f(y)},.5)`, KULIT_JOK);
