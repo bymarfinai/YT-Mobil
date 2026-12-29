@@ -8,7 +8,7 @@
 //   --timpa <folder>   GLB di folder ini dipakai lebih dulu daripada assets/forma (mis. versi bertekstur dari branch lain, tanpa menyalinnya ke repo)
 //   --langit '#hex'    warna langit/latar            --tanah 0   tanpa bidang tanah pembanding (medan, laut, benda di bawah lantai)
 //   --laut <y>        bidang air biru setinggi y (pantai, kapal)
-//   --susun berkas.json   benda lain di sekitar benda utama (uji pasangan): [{"kunci":…,"di":[[x,y,z,putar°,skala],…],"pose":"id:sumbu:nilai,…","buka":1}];:[x,y,z,putar°] di baris berisi kunci utama memindahkan benda utama
+//   --susun berkas.json   benda lain di sekitar benda utama (uji pasangan): [{"kunci":…,"di":[[x,y,z,putar°,skala],…],"pose":"id:sumbu:nilai,…","buka":1,"tanpa":["awalan simpul yang dilepas"]}];:[x,y,z,putar°] di baris berisi kunci utama memindahkan benda utama
 //   --buka 1         sembunyikan part `buka` (tampilan potong)     --isi 0  tanpa berkas -dalam     --orang 0  tanpa tentara
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,7 +41,7 @@ const x=new THREE.Mesh(b,m.gr.length?ms:ms[0]);x.castShadow=x.receiveShadow=true
 async function muat(k){if(GLB[k])return;const b=await(await fetch('/assets/forma/'+k+'.glb')).arrayBuffer();GLB[k]=await new Promise((o,g)=>new THREE.GLTFLoader().parse(b,'',o,g))}
 let tamu=null;
 async function pasangTamu(L){tamu=new THREE.Group();for(const q of L){if(q.orang){if(orang)for(const[x,y,z,r=0,k=1]of q.di){const o=orang.clone();o.visible=true;o.position.set(x,y,z);o.rotation.y=r*DEG;o.scale.multiplyScalar(k);tamu.add(o)}continue}
- await muat(q.kunci);const a=formaAktor(q.kunci,{halus:q.halus,kotor:q.kotor,poros:q.poros,anak:q.anak});await Promise.all(FORMA_ANTRE.splice(0));const P=a.userData.parts;if(q.pose)q.pose.split(',').forEach(w=>{const[i,b,c]=w.split(':');if(!P[i]){console.error('tanpa part',q.kunci,i);return}if(b[0]==='p')P[i].position[b[1]]+=+c;else P[i].rotation[b]=+c});if(q.buka)formaBuka(a,q.sembunyi||q.buka,true);a.updateMatrixWorld(true);
+ await muat(q.kunci);const a=formaAktor(q.kunci,{halus:q.halus,kotor:q.kotor,poros:q.poros,anak:q.anak,tanpa:q.tanpa});await Promise.all(FORMA_ANTRE.splice(0));const P=a.userData.parts;if(q.pose)q.pose.split(',').forEach(w=>{const[i,b,c]=w.split(':');if(!P[i]){console.error('tanpa part',q.kunci,i);return}if(b[0]==='p')P[i].position[b[1]]+=+c;else P[i].rotation[b]=+c});if(q.buka)formaBuka(a,q.sembunyi||q.buka,true);a.updateMatrixWorld(true);
  const M=q.di.map(([x,y,z,r=0,k=1,rx=0,rz=0])=>new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx*DEG,r*DEG,rz*DEG,'YXZ')),V3(k,k,k)));
  if(M.length<3){M.forEach(m=>{const g=new THREE.Group();g.add(a.clone());g.applyMatrix4(m);tamu.add(g)})}else a.traverse(o=>{if(!o.isMesh||!o.visible)return;const n=o.isInstancedMesh?o.count:1,im=new THREE.InstancedMesh(o.geometry,o.material,M.length*n),t=new THREE.Matrix4();im.castShadow=im.receiveShadow=true;im.frustumCulled=false;let j=0;for(const m of M)for(let i=0;i<n;i++){t.copy(m).multiply(o.matrixWorld);if(o.isInstancedMesh){const u=new THREE.Matrix4();o.getMatrixAt(i,u);t.multiply(u)}im.setMatrixAt(j++,t)}tamu.add(im)})}
  S.add(tamu)}

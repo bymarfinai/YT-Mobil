@@ -1,0 +1,115 @@
+{
+ "judul": "001 Part 1 · 10 benda baru",
+ "lajur": 3,
+ "isi": [
+  {
+   "nama": "Jok balap (Part 1)",
+   "tag": "BARU",
+   "kunci": "jok-balap",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Jok balap di dalam mobil",
+   "tag": "BARU",
+   "kunci": "",
+   "gambar": "qa/eps001/pakai-jok-mobil.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Karpet jamuran",
+   "tag": "BARU",
+   "kunci": "karpet-jamuran",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ]
+  },
+  {
+   "nama": "Oven batu gas",
+   "tag": "BARU",
+   "kunci": "oven-batu-gas",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Oven di dalam bagasi",
+   "tag": "BARU",
+   "kunci": "",
+   "gambar": "qa/eps001/pakai-oven-bagasi.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Oven di atas troli, siap didorong",
+   "tag": "BARU",
+   "kunci": "",
+   "gambar": "qa/eps001/pakai-oven-troli.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Struk kuning di tangan Tony",
+   "tag": "BARU",
+   "kunci": "",
+   "gambar": "qa/eps001/pakai-struk.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Surat peringatan di tangan Tony",
+   "tag": "BARU",
+   "kunci": "",
+   "gambar": "qa/eps001/pakai-surat.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Penyedot debu",
+   "tag": "BARU",
+   "kunci": "penyedot-debu",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Kunci pas (jatuh, Part 1)",
+   "tag": "BARU",
+   "kunci": "genggam-kunci-pas",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Jepit aki merah dan hitam",
+   "tag": "BARU",
+   "kunci": "genggam-jepit-aki-merah",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--susun",
+    "tools/forma/susun-jepit-aki.json",
+    "--kamera",
+    "0.2,0.06,0.45,0.05,-0.01,0"
+   ]
+  },
+  {
+   "nama": "Troli oven",
+   "tag": "BARU",
+   "kunci": "troli-oven",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  }
+ ]
+}
