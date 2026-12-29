@@ -68,6 +68,22 @@ Acuan: sedan besar Amerika 1986–1990, tanpa merek. 5,38 × 1,92 × 1,43 m, jar
 
 Badan membulat (`bulat: .13`). Hasil uji: cek kedip 0,11% dan 0,14%, cek melar 0,0%, 36.210 segitiga, ±1,7 MB setelah tekstur (jip YT-Perang: 1,1 MB). Ukuran badan terukur: atap 1,428 m, lebar 1,901 m, panjang 5,22 m tanpa bemper (rancangan 1,437 / 1,924 / 5,235).
 
+### Set garasi (`tools/forma/kit-mobil-bengkel.mjs`)
+
+| Kunci | Isi |
+|---|---|
+| `garasi-bengkel` | Ruang bengkel dua lajur, 12 × 10 m, dinding 4,6 m, atap 5 m. Pintu (−y) = sisi kamera |
+| `roda-undian`, `roda-bonus` | Roda acara TV; juring berwarna, sekat krom, pasak, bola lampu keliling, lidah penunjuk |
+
+Aturan yang dipakai:
+- Bagian yang perlu disembunyikan kamera dibuat sebagai part (`r_dindingdepan_*`, `r_atap_*`), karena `formaBuka` hanya bisa menyembunyikan part.
+- Jangan memakai `bubutY` untuk cincin: profil putar mengisi piringan sampai ke tengah. Pakai silinder dikurangi silinder.
+- Plester dan beton bawaan tanam-tekstur bergaya bangunan perang (luntur, berpori). Untuk set acara pakai `"pola": "cat"` per bagian di baris `# lukis`.
+- Properti studio diberi `"lumpur": 0` supaya tidak kena debu jalan.
+- Isi bengkel memakai benda stok yang ditata di engine. Contoh tata letak untuk potret: `node tools/forma/potret.mjs out.jpg --susun tools/forma/susun-garasi.json --buka 1 garasi-bengkel`.
+
+Hasil uji: cek kedip 0,00–0,03%, cek melar 0,0%. Garasi 10.568 segitiga, 2,9 MB bertekstur (2048 px); roda undian 1,0 MB, roda bonus 0,85 MB. Gambar: [`qa/pustaka/garasi-bengkel.jpg`](../qa/pustaka/garasi-bengkel.jpg).
+
 ## 3. Tokoh (`engine/`)
 
 Semua tokoh dibangun dari satu cetakan Tripo ber-rig (`assets/tokoh/infantri-tripo.glb`), jadi semua 181 gerak bisa dipakai siapa saja.

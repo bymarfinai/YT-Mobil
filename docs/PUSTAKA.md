@@ -12,17 +12,21 @@ Gambar semua benda: [`qa/pustaka/benda.jpg`](../qa/pustaka/benda.jpg). Uji tokoh
 
 - **Tokoh:** lima tokoh stok (mekanik, buruh, insinyur, turis, bapak) dirakit hanya dari salinan di sini, lengkap dengan muka, baju, dan gerak. Berhasil.
 - **Mobil Tony:** dibuat baru dengan standar alutsista kelas A (`tools/forma/kit-mobil-sipil.mjs`): sedan besar 1987, badan membulat, kaca bening, kabin berisi, kolong berisi, kap/bagasi/pintu bisa dibuka, bertekstur. Dua versi: `mobil-sedan-87-butut` dan `mobil-sedan-87-merah`.
+- **Set garasi:** garasi bengkel dua lajur, roda undian, dan roda bonus dibuat baru (`tools/forma/kit-mobil-bengkel.mjs`), bertekstur, lolos cek kedip dan cek melar. Contoh tata letak isi bengkel: `tools/forma/susun-garasi.json`.
 - **Alat pembuat aset:** generator → kompilasi → tanam tekstur → potret dijalankan ulang di repo ini (jip YT-Perang dibuat ulang, hasilnya sama dengan aslinya).
 - **Tokoh acara:** Rico, Big Lou, Dex, dan Tony diracik di `engine/tokoh-acara.js`.
 - **Bunyi:** kunci jatuh, jam berdetak, api menyala, dan decit dirender jadi WAV. Berhasil (butuh `pip install numpy scipy`).
 
-## Benda 3D (`assets/forma/`, 32 berkas)
+## Benda 3D (`assets/forma/`, 35 berkas)
 
-Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda salinan ada di YT-Perang; generator mobil sipil ada di sini (`tools/forma/kit-mobil-sipil.mjs`). Program kompilasinya (Sculta) dipasang di luar repo, lihat `docs/PANDUAN-ASET.md`.
+Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda salinan ada di YT-Perang; generator mobil sipil dan set acara ada di sini (`tools/forma/kit-mobil-sipil.mjs`, `tools/forma/kit-mobil-bengkel.mjs`). Program kompilasinya (Sculta) dipasang di luar repo, lihat `docs/PANDUAN-ASET.md`.
 
 | Untuk | Kunci | Catatan |
 |---|---|---|
 | **Mobil Tony** | `mobil-sedan-87-butut` (Part 1–2), `mobil-sedan-87-merah` (Part 3) | Kelas A. Bagian bergerak: roda `r_fl/fr/rl/rr`, `r_kap`, `r_bagasi`, `r_pintual/ar/bl/br`. Bagian yang ditukar: `jok_sopir_*` (jok balap), `mesin_*` (V8), `r_*_dop` (velg) |
+| **Garasi (set tetap)** | `garasi-bengkel` | Dalam 12 × 10 m, atap 5 m. Dinding bata + cat, 4 jendela tinggi di kiri (sumber cahaya pagi→malam), rangka atap baja, 8 lampu neon (`neon_*_tabung`, nyalakan untuk malam), lift dua tiang di lajur kanan. Part: `r_pintua`, `r_pintub` (pintu angkat, sumbu x 0..1,57), `r_pintuorang` (sumbu y 0..1,4). Dinding dan atap = part `r_dindingdepan/belakang/kiri/kanan`, `r_atap` supaya bisa disembunyikan kamera (`formaBuka`, daftar bawaan di `buka`). Tempat penting di `DATA.tempat` |
+| **Roda undian** | `roda-undian` | Roda acara TV Ø 2,2 m, 16 juring, kaki A. Part `r_putar` (sumbu z), `r_penunjuk` (±0,35). Angka anggaran = lapisan hias |
+| **Roda bonus** | `roda-bonus` | Ø 1,6 m, 12 juring, juring ke-8 hitam = jebakan ("LOSE 2 HOURS"). Part sama dengan roda undian |
 | Taksi (cadangan) | `kendaraan-taksi` | Bentuk sederhana tanpa tekstur dan kabin; dipakai sebelum mobil kelas A dibuat |
 | Mobil episode lain | `pikap`, `van` | Pikap: bak bisa dibuka; van: dua pintu bergerak |
 | Jam besar dinding | `jam-dinding-selam-43` | Jarum bergerak: `r_jarumjam_batang`, `r_jarummenit_batang`, `r_jarumdetik_batang` |
@@ -117,7 +121,7 @@ C.simpan('uji.wav')
 
 ## Yang belum ada untuk EP001 (harus dibuat)
 
-- **Adegan tetap acara:** roda undian dan roda bonus, kartu A/B, kain penutup, bagian dalam garasi (dinding, jendela yang cahayanya berganti, lampu neon, pintu gulung). `gedung-bengkel-kereta-klasik` hanya tampak luar.
+- **Adegan tetap acara:** kartu A/B dan kain penutup. Garasi, roda undian, dan roda bonus sudah ada; cahaya jendela yang berganti dan nyala neon diatur di engine.
 - **Item Part 1:** jok balap, oven batu gas, struk kuning "Sal's Pizza", surat peringatan.
 - **Item Part 2:** pipa panas dari mesin ke oven, kantong suspensi angin, kompresor.
 - **Item Part 3:** velg hitam (dan krom untuk kartu A), sayap raksasa (dan spoiler kecil), pistol semprot cat.

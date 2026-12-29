@@ -14,7 +14,7 @@ docs/
   PUSTAKA.md            ← daftar aset siap pakai (salinan dari YT-Perang), cara pakai, yang belum ada
   PANDUAN-ASET.md       ← cara bikin aset baru: mobil kelas A, benda, tokoh; pasang alat
 assets/
-  forma/                ← 32 benda 3D (.glb) + sumber .forma: mobil Tony, mesin, perabot bengkel, alat
+  forma/                ← 35 benda 3D (.glb) + sumber .forma: garasi, roda undian & bonus, mobil Tony, mesin, perabot bengkel, alat
   tokoh/                ← cetakan tokoh ber-rig dan peta mukanya
   gerak/                ← 181 gerak Tripo, 17 gerak dasar, gerak bersenjata
   bunyi/                ← bank suara orang (dikaburkan) untuk pustaka bunyi
