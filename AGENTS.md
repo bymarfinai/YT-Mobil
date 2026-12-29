@@ -63,7 +63,7 @@ Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony`. **Disetujui pemi
 
 | Episode | Naskah | Aset | Video |
 |---|---|---|---|
-| 001 The Pizza Car | Draf revisi 2 | Sebagian: `qa/eps001/ASET-001.md`; menunggu penilaian user | 011 (P1): suara ElevenLabs jadi kecuali Dex, menunggu penilaian user, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
+| 001 The Pizza Car | Draf revisi 2 | Sebagian: `qa/eps001/ASET-001.md`; menunggu penilaian user | 011 (P1): suara ElevenLabs jadi, menunggu penilaian user, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
 
 ## 7. Susunan folder
 
