@@ -130,5 +130,7 @@ Galeri semua gerak: `node tools/tripo/galeri-tripo.mjs`, lalu buka `dist/gerak-t
 | `tools/forma/alat-cerita.mjs` | `kit-alut-baling.mjs` (pesawat) tidak disalin; kelas bawaan `Pesawat` ditulis di berkas ini, isinya sama persis. Kepala `.forma` bertulisan "Kit cerita YT-Mobil" |
 | `tools/forma/kit-alut-roda.mjs` | `Badan` dapat pilihan `bulat` (default 0 = sama persis dengan YT-Perang) |
 | `tools/forma/tanam-tekstur.py` | Pola baru `rongsok` (cat mobil tua: kusam, terkelupas sampai dempul, karat bawah, penyok di peta normal). Pola lain tidak berubah |
-
-Pesan "stok-perang dilewati" saat menjalankan `potret.mjs` itu wajar.
+| `tools/forma/stok-perang.mjs` | Bukan salinan: berkas kosong (`STOK = []`) supaya `motion/tools/titik.mjs` dan katalog jalan tanpa kit perang |
+| `tools/tripo/galeri-tripo.mjs` | Memuat `engine/tokoh-acara.js` (di Node dan di halaman galeri), jadi `panggang-tokoh.cjs` mengenal resep `rico`, `lou`, `dex`, `tony`. Barang genggam yang tidak disalin dari YT-Perang dilewati |
+| `katalog/katalog.cjs` | Hanya label: "Bolt by Midnight (YT-Mobil)" |
+| `motion/` (alat video) | Disalin utuh dari YT-Perang 29 Des 2026. Bedanya: `PANDUAN.md` ditulis ulang untuk acara ini, `episode-lama.txt` hanya `003`, `003-great-panjandrum/glb.txt` diganti satu benda lokal, alat baru `tools/dialog-gratis.py` (suara dialog per tokoh) |

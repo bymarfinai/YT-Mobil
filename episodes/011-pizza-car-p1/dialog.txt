@@ -1,0 +1,15 @@
+# EP001 Part 1 "Day 1 — Interior". Kalimat disalin apa adanya dari episodes/001-pizza-car/naskah.md (Part 1).
+# Detik = rencana mulai, dari kolom "Bagian · detik" naskah (masih perkiraan di naskah). Sela panjang = roda berputar, timelapse, kartu A/B, gerak lambat.
+0.5 TONY: I want my car to cook pizza... while I drive.
+5.5 RICO: Let's see your budget.
+10.0 LOU: Three grand. Three days.
+12.5 TONY: One more cold pizza and I'm fired. Friday.
+16.0 RICO: Then let's build.
+19.0 LOU: One day at a time.
+25.0 TONY: This was my grandpa's car. Thirty years of deliveries.
+36.0 TONY: Racing seat. Cold pizza means I need speed.
+46.0 DEX: Brick oven!
+48.0 LOU: That's heavy.
+50.0 TONY: ...Brick oven. Every customer says: cold.
+55.0 DEX: Moment of truth.
+60.5 LOU: Oven works. Car doesn't.

@@ -1,0 +1,7 @@
+{
+ "_": "Suara Kokoro tiap tokoh (motion/tools/dialog-gratis.py). Usulan pertama 29 Des 2026, BELUM disetujui user. laju 1 = bicara biasa.",
+ "RICO": {"suara": "am_puck", "laju": 1.05, "_": "pembawa acara heboh"},
+ "LOU": {"suara": "am_onyx", "laju": 0.92, "_": "kepala montir, berat, pelit"},
+ "DEX": {"suara": "am_liam", "laju": 1.08, "_": "montir muda, idenya gila"},
+ "TONY": {"suara": "am_adam", "laju": 1.0, "_": "tamu EP001, kurir pizza"}
+}

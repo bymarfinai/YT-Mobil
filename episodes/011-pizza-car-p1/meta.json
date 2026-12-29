@@ -1,0 +1,13 @@
+{
+  "no": 11,
+  "slug": "011-pizza-car-p1",
+  "episode": 1,
+  "part": 1,
+  "title": "The Pizza Car · Part 1: Day 1 — Interior",
+  "lang": "en",
+  "status": "script",
+  "voice": "Kokoro gratis, satu suara per tokoh (motion/suara-tokoh.json), motion/tools/dialog-gratis.py",
+  "vo_pending": false,
+  "note": "Naskah: episodes/001-pizza-car/naskah.md, Part 1. Aset: qa/eps001/ASET-001.md.",
+  "fix": {}
+}

@@ -1,0 +1,14 @@
+{
+ "_": "Uji alat: empat tokoh tetap di garasi (bukan video). Klip dasar berdiri dan bicara.",
+ "raut": ["neutral", "happy", "stern", "grin", "worried"],
+ "klip": {
+  "diam": ["tripo:idle", 0, 6, "neutral"],
+  "bicara": ["tripo:bicara_tangan", 0, 4, "happy"]
+ },
+ "orang": {
+  "rico": {"resep": "rico", "klip": ["diam", "bicara"]},
+  "lou": {"resep": "lou", "klip": ["diam", "bicara"]},
+  "dex": {"resep": "dex", "klip": ["diam", "bicara"]},
+  "tony": {"resep": "tony", "klip": ["diam", "bicara"]}
+ }
+}

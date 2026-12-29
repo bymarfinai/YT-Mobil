@@ -1,0 +1,47 @@
+//@@JUDUL
+Uji garasi — Bolt by Midnight
+//@@GAYA
+//@@BODY
+//@@KEPALA
+/* Uji alat YT-Mobil (bukan video): garasi, mobil rongsok, roda undian, empat tokoh tetap. */
+const ADEGAN = [[0, 'garasi'], [3, 'roda']];
+const TOTAL = 6;
+const PAL = {zenit: '#2C2C34', tengah: '#55525A', cakrawala: '#8A847C', matahari: '#FFF0D2', kabut: '#3A3A40', kabutMatahari: '#6A5E50', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
+const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
+const SL = {a: 98, b: 99, v: .17};
+//@@PALET
+  garasi: {zen: '#1c1c22', mid: '#3a3a40', hor: '#6a6660', sun: '#FFF3DC', kb: '#2a2a2e', ks: '#4a443c', arah: [-.35, .8, .45], sI: 1.6, isi: .55, hem: .6, kd: 0, kh: 10},
+//@@ISI
+/*@KIT drama*/
+/*@KIT tentara*/
+let T_NOW = 0; TANAH = () => 0;
+const JW = jamLambat(SL);
+const GARASI = formaAktor('garasi-bengkel', {induk: DUNIA, pos: [0, 0, 0]});
+const MOBIL = formaAktor('mobil-sedan-87-butut', {induk: DUNIA, pos: [-3, 0, -.3]});
+const RODA = formaAktor('roda-undian', {induk: DUNIA, pos: [.1, 0, -2.2]});
+const JAM = formaAktor('jam-dinding-selam-43', {induk: DUNIA, pos: [0, 3.0, -4.97], s: 3.2});
+const PAPAN = formaAktor('perabot-papan-tulis', {induk: DUNIA, pos: [-4.6, 0, -4.45]});
+const O = {rico: tentara('rico', {induk: DUNIA, tinggi: 1.76}), lou: tentara('lou', {induk: DUNIA, tinggi: 1.8}), dex: tentara('dex', {induk: DUNIA, tinggi: 1.72}), tony: tentara('tony', {induk: DUNIA, tinggi: 1.74})};
+const BIDIKAN = [
+  [0, rel([[0, [3.4, 2.5, 4.1], [-2.2, .9, -1.6], 64], [3, [3.2, 2.45, 4.0], [-2.2, .9, -1.6], 62]])],
+  [3, rel([[3, [-3.55, 1.62, 2.55], [-4.6, 1.5, 1.4], 40], [6, [-3.65, 1.6, 2.4], [-4.6, 1.5, 1.4], 38]])]];
+const _bd = bidikanDari(BIDIKAN);
+BIDIK = t => { const B = _bd(t); return {p: B.p, s: B.s, fov: B.fov, miring: 0, goyang: .01}; };
+EP = {meja: new Set(), sambung: new Set(['roda']), pal: () => 'garasi', dekat: () => [.05, 200], bayang: () => [0, 2, 8, 20, 40], pasca: () => ({ex: 1.0, hangat: .2}), subY: () => H * .735, mejaAdegan() {},
+  dunia(t, nama) { DRAMA.awal(); }};
+window.KARAKTER = (t, nama) => {
+  O.tony.pose('bicara', t, {x: -4.6, z: 1.4, ry: Math.PI * .25, raut: 'happy', lirik: 1});
+  O.rico.pose('diam', t, {x: 1.55, z: -1.75, ry: -Math.PI / 2 + .5, raut: 'grin'});
+  O.lou.pose('diam', t, {x: -3.6, z: -3.4, ry: Math.PI * .85, raut: 'stern'});
+  O.dex.pose('diam', t, {x: -1.4, z: .6, ry: -Math.PI / 2 + .6, raut: 'grin'});
+  DRAMA.akhir(); };
+function hud(t) { HUD.tampil('<small>DAY 1</small> 08:00', 1, 1); }
+seriSiap({garasi: 'Garasi', roda: 'Roda'});
+const SCENE = {
+  dur: TOTAL,
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: [], y: () => ({x: W / 2, y: subY})},
+  audio: {vo: [], sfx: [], music: null},
+  muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
+  build(tl) { grainOn(.06); pasangJudul(tl); },
+  frame(t) { T_NOW = t; gambar(t); hud(t); }
+};

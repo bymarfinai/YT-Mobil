@@ -8,6 +8,7 @@ Cara kerja aset disalin dari YT-Perang (`AGENTS.md` dan `tools/forma/PANDUAN-ASE
 |---|---|
 | Aturan acara, tokoh tetap, jam, uang | `docs/KONSEP-ACARA.md` |
 | Naskah episode | `episodes/<nnn>-<nama>/naskah.md` |
+| **Membuat video** (satu Part = satu video = satu sesi) | `motion/PANDUAN.md`, satu-satunya panduan; bahan tiap video di `episodes/<NNN>-…/LEMBAR.md` |
 | Bahan yang sudah ada (benda, tokoh, gerak, bunyi) | `docs/PUSTAKA.md` |
 | Cara bikin aset, langkah demi langkah | `docs/PANDUAN-ASET.md` (ringkas) dan `tools/forma/PANDUAN-ASET.md` (salinan YT-Perang, detail) |
 | Aset satu episode: daftar, cek, titik adegan | `qa/eps<nnn>/ASET-<nnn>.md` dan `qa/eps<nnn>/lembar.jpg` |
@@ -46,24 +47,34 @@ Alat dipasang di luar repo: `~/alat-aset` (Sculta `sculta-3d@0.5.1` dan pembungk
 | `kit-mobil-sipil.mjs` (001) | `mobil-sedan-87-butut`, `mobil-sedan-87-merah` | Menunggu penilaian user |
 | Stok salinan YT-Perang | lihat `docs/PUSTAKA.md` | Stok, tidak diubah |
 
-## 4. Tokoh
+## 4. Video (alur dua tahap YT-Perang)
+
+Disalin dari jalur motion YT-Perang (29 Des 2026), aturannya di `motion/PANDUAN.md`: **tahap 1** rencana sampai bentuk kasar (rencana, cek library, ukur ruang, tulis semua adegan, potret dan cek tembus, simpan), potong memori, **tahap 2** detail sampai pratinjau (detail, potret besar, suara efek, gerbang GAGAL/LEMAH, pratinjau artefak privat). Butuh skill motion-format milik user (dipasang di container, tidak pernah di repo).
+
+- **Nomor video** = episode dua angka + Part: EP001 Part 1 = `011`, Part 2 = `012`, Part 3 = `013`.
+- **Suara**: dialog Kokoro gratis, satu suara per tokoh (`motion/suara-tokoh.json`), `motion/tools/dialog-gratis.py` → `voice.mp3`, `words.json`, `giliran.json`. Dibuat sebelum sesi video.
+- Contoh adegan garasi + empat tokoh: `motion/episodes/uji-garasi/`.
+
+## 5. Tokoh
 
 Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony`. **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya. Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
 
-## 5. Status per episode
+## 6. Status per episode
 
 | Episode | Naskah | Aset | Video |
 |---|---|---|---|
-| 001 The Pizza Car | Draf revisi 2 | Sebagian: `qa/eps001/ASET-001.md`; menunggu penilaian user | Storyboard ditunda |
+| 001 The Pizza Car | Draf revisi 2 | Sebagian: `qa/eps001/ASET-001.md`; menunggu penilaian user | 011 (P1): suara Kokoro jadi, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
 
-## 6. Susunan folder
+## 7. Susunan folder
 
 | Folder | Isi |
 |---|---|
 | `assets/forma/` | Benda 3D `.glb`; sumbernya `assets/forma/src/*.forma` (hasil generator, jangan diedit) |
 | `assets/tokoh/`, `assets/gerak/`, `assets/bunyi/` | Cetakan tokoh, gerak Tripo, bunyi |
-| `engine/`, `motion/kit/` | Engine adegan dan alat bantu |
+| `engine/` | Tokoh, gerak, dan alat engine |
+| `motion/` | Alur video: `PANDUAN.md`, alat (`tools/`), kit adegan (`kit/`), tempat kerja tiap video (`episodes/`) |
+| `katalog/` | Daftar pusat bahan: `node katalog/katalog.cjs cari <kata>` |
 | `tools/forma/` | Generator, alat cek, tekstur, potret, lembar |
-| `episodes/` | Naskah per episode |
+| `episodes/` | Naskah per episode (`001-pizza-car/`) dan bahan per video (`011-pizza-car-p1/`: LEMBAR, dialog, suara) |
 | `qa/` | Gambar pustaka (`qa/pustaka/`) dan catatan per episode (`qa/eps<nnn>/`) |
 | `docs/` | Konsep acara, pustaka, panduan aset |

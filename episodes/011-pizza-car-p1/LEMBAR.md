@@ -1,0 +1,50 @@
+# 011 · The Pizza Car, Part 1: "Day 1 — Interior"
+
+Semua bahan video ini mulai dari sini. Aturannya di `motion/PANDUAN.md`. Cara user memulai: sesi baru, "kerjakan 011, ikuti motion/PANDUAN.md".
+
+| Bahan | Letak |
+|---|---|
+| Naskah (tabel adegan, angka di layar, gambar, suara) | `episodes/001-pizza-car/naskah.md`, bagian Part 1 |
+| Aturan acara (PULSE, jam, cahaya, uang) | `docs/KONSEP-ACARA.md` |
+| Suara dialog dan waktu per kata (Kokoro, 63,2 detik) | `episodes/011-pizza-car-p1/voice.mp3`, `words.json`; siapa bicara kapan: `giliran.json`; sumbernya `dialog.txt` |
+| Aset, titik berdiri dan kamera | `qa/eps001/ASET-001.md`, `lembar.jpg` |
+| Tokoh | `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (disetujui 29 Des 2026) |
+| Tempat kerja | `motion/episodes/011-pizza-car-p1/`, dibuat `mulai.sh 011-pizza-car-p1` |
+| Contoh adegan garasi | `motion/episodes/uji-garasi/ep.src` |
+| Keadaan terakhir | `motion/STATUS-NILAI.md` |
+
+**Panjang:** suara 63,2 detik + 3 detik diam = sekitar 66–67 detik, sama dengan rencana naskah (±66 detik). Tidak perlu dipotong.
+
+**Belum diputuskan sebelum sesi video** (tanya user dulu kalau masih begini):
+- Suara keempat tokoh (`motion/suara-tokoh.json`) baru usulan, belum didengar user.
+- Aset EP001 yang sudah ada (garasi, roda, mobil rongsok dan merah) masih menunggu penilaian user.
+- Aset Part 1 yang belum ada: jok balap, oven batu gas, karpet jamuran, struk kuning, surat peringatan, kartu A/B (lapisan layar). Dibuat di sesi aset (`docs/PANDUAN-ASET.md`), bukan di sesi video.
+
+## Catatan khusus
+- Jam: Hari 1, 08:00 → MIDNIGHT; uang $3,000 → $1,400, tiap turun berlabel (`CLEANUP −$100`, jok balap −$600, oven −$900). `1 HOUR LEFT` di 23:00.
+- Cahaya jendela berganti mengikuti jam: pagi putih (adegan 2–5), siang ke senja (adegan 6), malam dengan neon (adegan 7–9).
+- Gerak lambat di bagian S, sesudah "Moment of truth." (56,3 dtk): api gas menyembur dari mulut oven dan percikan, normal lagi bersama dentuman; lalu lampu mobil mati.
+- Benda pengikat: mobilnya. Gambar pertama (sedan butut, cat pudar, pagi) ↔ gambar terakhir (mobil gelap, oven menyala oranye di wajah Tony, malam).
+- Struk kuning "Sal's Pizza" jatuh dari bawah jok di adegan 5: benda kecil yang nanti ditutup di Part 3. Tulisannya lapisan hias, bukan geometri.
+- Montir latar: yang mengelas di adegan 1 (kunci pas jatuh), tiga yang mendorong oven di adegan 7. Belum ada resepnya; dicatat di laporan langkah 3.
+
+## Dialog dan waktunya (dari `giliran.json`)
+Detik dihitung dari awal `voice.mp3`; di adegan suara dipasang `at: .4`. Kalimat disalin apa adanya dari naskah.
+
+| Detik | Siapa | Kalimat | Baris naskah |
+|---|---|---|---|
+| 0,50–3,25 | tony | I want my car to cook pizza... while I drive. | 1 P |
+| 5,50–6,61 | rico | Let's see your budget. | 2 P |
+| 10,00–12,37 | lou | Three grand. Three days. | 2 P (sesudah roda berhenti) |
+| 12,72–15,47 | tony | One more cold pizza and I'm fired. Friday. | 3 U |
+| 16,00–16,96 | rico | Then let's build. | 3 U |
+| 19,00–20,96 | lou | One day at a time. | 4 L |
+| 25,00–28,20 | tony | This was my grandpa's car. Thirty years of deliveries. | 5 L |
+| 36,00–38,94 | tony | Racing seat. Cold pizza means I need speed. | 6 L |
+| 46,00–46,92 | dex | Brick oven! | 7 L |
+| 48,00–49,07 | lou | That's heavy. | 7 L |
+| 50,00–52,26 | tony | ...Brick oven. Every customer says: cold. | 7 L |
+| 55,00–56,30 | dex | Moment of truth. | 8 S |
+| 60,50–62,89 | lou | Oven works. Car doesn't. | 9 E |
+
+Sela tanpa dialog: 6,6–10 (roda berputar), 21–25 (papan rencana), 28–36 (timelapse bersih-bersih, struk jatuh, kartu A/B jok), 39–46 (timelapse jok, kartu A/B oven), 56,3–60,5 (gerak lambat, oven menyala, aki habis).

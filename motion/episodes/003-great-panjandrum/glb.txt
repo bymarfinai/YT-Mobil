@@ -1,0 +1,2 @@
+# kerangka saja: satu benda kecil supaya siapkan.sh lengkap (benda asli 003 tidak ada di repo ini)
+jam-dinding-selam-43
