@@ -17,16 +17,21 @@ Gambar semua benda: [`qa/pustaka/benda.jpg`](../qa/pustaka/benda.jpg). Uji tokoh
 - **Tokoh acara:** Rico, Big Lou, Dex, dan Tony diracik di `engine/tokoh-acara.js`.
 - **Bunyi:** kunci jatuh, jam berdetak, api menyala, dan decit dirender jadi WAV. Berhasil (butuh `pip install numpy scipy`).
 
-## Benda 3D (`assets/forma/`, 35 berkas)
+## Benda 3D (`assets/forma/`, 45 berkas)
 
-Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda salinan ada di YT-Perang; generator mobil sipil dan set acara ada di sini (`tools/forma/kit-mobil-sipil.mjs`, `tools/forma/kit-mobil-bengkel.mjs`). Program kompilasinya (Sculta) dipasang di luar repo, lihat `docs/PANDUAN-ASET.md`.
+Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda salinan ada di YT-Perang; generator mobil sipil dan set acara ada di sini (`tools/forma/kit-mobil-sipil.mjs`, `tools/forma/kit-mobil-bengkel.mjs`, `tools/forma/kit-pizza-p1.mjs`). Program kompilasinya (Sculta) dipasang di luar repo, lihat `docs/PANDUAN-ASET.md`.
 
 | Untuk | Kunci | Catatan |
 |---|---|---|
-| **Mobil Tony** | `mobil-sedan-87-butut` (Part 1–2, rongsok), `mobil-sedan-87-merah` (Part 3) | Kelas A. Bentuk dan nama bagian kedua versi sama. Bagian bergerak: roda `r_fl/fr/rl/rr`, `r_kap`, `r_bagasi`, `r_pintual/ar/bl/br`. Bagian yang ditukar: `jok_sopir_*` (jok balap), `mesin_*` (V8), `r_*_dop` (velg) |
+| **Mobil Tony** | `mobil-sedan-87-butut` (Part 1–2, rongsok), `mobil-sedan-87-merah` (Part 3) | Kelas A. Bentuk dan nama bagian kedua versi sama. Bagian bergerak: roda `r_fl/fr/rl/rr`, `r_kap`, `r_bagasi`, `r_pintual/ar/bl/br`. Bagian yang ditukar: `jok_sopir_*` (jok balap; lepas dengan `formaAktor(…, {tanpa: ['jok_sopir']})`), `mesin_*` (V8), `r_*_dop` (velg) |
 | **Garasi (set tetap)** | `garasi-bengkel` | Dalam 12 × 10 m, atap 5 m. Dinding bata + cat, 4 jendela tinggi di kiri (sumber cahaya pagi→malam), rangka atap baja, 8 lampu neon (`neon_*_tabung`, nyalakan untuk malam), lift dua tiang di lajur kanan. Part: `r_pintua`, `r_pintub` (pintu angkat, sumbu x 0..1,57), `r_pintuorang` (sumbu y 0..1,4). Dinding dan atap = part `r_dindingdepan/belakang/kiri/kanan`, `r_atap` supaya bisa disembunyikan kamera (`formaBuka`, daftar bawaan di `buka`). Tempat penting di `DATA.tempat` |
 | **Roda undian** | `roda-undian` | Roda acara TV Ø 2,2 m, 16 juring, kaki A. Part `r_putar` (sumbu z), `r_penunjuk` (±0,35). Angka anggaran = lapisan hias |
 | **Roda bonus** | `roda-bonus` | Ø 1,6 m, 12 juring, juring ke-8 hitam = jebakan ("LOSE 2 HOURS"). Part sama dengan roda undian |
+| **Jok balap** (EP001 P1) | `jok-balap` | Menunggu penilaian user. Pas di titik sopir mobil Tony. Part `rel`, `baut`, `jok`, `sabuk` |
+| **Oven batu gas dan troli** (EP001 P1) | `oven-batu-gas`, `troli-oven` | Menunggu penilaian user. Oven muat di bagasi mobil Tony. Part `kipas`, `kenop`, `tombol`; titik api dan kabel di `DATA.titik`. Troli: roda `fl/fr/rl/rr` |
+| **Bersih-bersih mobil** (EP001 P1) | `karpet-jamuran`, `penyedot-debu` | Menunggu penilaian user |
+| **Kertas** (EP001) | `genggam-struk-kuning`, `genggam-surat-peringatan` | Menunggu penilaian user. Tulisan dan cap merah otomatis dari `FORMA_HIAS`; isi bisa diganti lewat `hias` |
+| **Alat genggam** (EP001 P1) | `genggam-kunci-pas`, `genggam-jepit-aki-merah`, `genggam-jepit-aki-hitam` | Menunggu penilaian user. Jepit: part `rahang` |
 | Taksi (cadangan) | `kendaraan-taksi` | Bentuk sederhana tanpa tekstur dan kabin; dipakai sebelum mobil kelas A dibuat |
 | Mobil episode lain | `pikap`, `van` | Pikap: bak bisa dibuka; van: dua pintu bergerak |
 | Jam besar dinding | `jam-dinding-selam-43` | Jarum bergerak: `r_jarumjam_batang`, `r_jarummenit_batang`, `r_jarumdetik_batang` |
@@ -122,10 +127,10 @@ C.simpan('uji.wav')
 ## Yang belum ada untuk EP001 (harus dibuat)
 
 - **Adegan tetap acara:** kartu A/B dan kain penutup. Garasi, roda undian, dan roda bonus sudah ada; cahaya jendela yang berganti dan nyala neon diatur di engine.
-- **Item Part 1:** jok balap, oven batu gas, struk kuning "Sal's Pizza", surat peringatan.
+- **Item Part 1:** sudah dibuat, menunggu penilaian user (`qa/eps001/lembar-p1.jpg`).
 - **Item Part 2:** pipa panas dari mesin ke oven, kantong suspensi angin, kompresor.
 - **Item Part 3:** velg hitam (dan krom untuk kartu A), sayap raksasa (dan spoiler kecil), pistol semprot cat.
-- **Alat bengkel:** bor, gerinda, alat las, troli, dongkrak.
+- **Alat bengkel:** bor, gerinda, alat las, dongkrak.
 - **Mobil episode lain** dan item modifikasi dibuat dengan `tools/forma/kit-mobil-sipil.mjs` atau generator baru, mengikuti `docs/PANDUAN-ASET.md`.
 
 ## Aturan dan lisensi

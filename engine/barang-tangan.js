@@ -58,7 +58,13 @@
     'tas-tangan': { nama: 'Tas tangan', sikap: 'gantung', tebal: .0095 },
     'ember': { nama: 'Ember', sikap: 'gantung', tebal: .0145 },
     'lentera': { nama: 'Lentera', sikap: 'gantung', tebal: .011 },
-    'jeriken': { nama: 'Jeriken', sikap: 'gantung', tebal: .0125 }
+    'jeriken': { nama: 'Jeriken', sikap: 'gantung', tebal: .0125 },
+    /* Bolt by Midnight 001 (tools/forma/kit-pizza-p1.mjs); kertas dijepit di pinggir bawahnya, tulisan lewat FORMA_HIAS di motion/kit/forma.js */
+    'kunci-pas': { nama: 'Kunci pas', sikap: 'jinjing', tebal: .012 },
+    'jepit-aki-merah': { nama: 'Jepit aki merah', sikap: 'tegak', tebal: .02 },
+    'jepit-aki-hitam': { nama: 'Jepit aki hitam', sikap: 'tegak', tebal: .02 },
+    'struk-kuning': { nama: "Struk kuning Sal's Pizza", sikap: 'tegak', tebal: .008 },
+    'surat-peringatan': { nama: 'Surat peringatan', sikap: 'acung', tebal: .008 }
   };
 
   /* ---------- siapa memegang apa ---------- (yang pertama = bawaan; tiap isi: [kanan] atau [kanan, kiri]) */

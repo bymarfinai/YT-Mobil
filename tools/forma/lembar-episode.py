@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # Lembar gambar aset satu episode: potret.mjs per benda, lalu disusun jadi satu JPG berjudul nama biasa + tanda BARU/STOK.
 # Pakai: python tools/forma/lembar-episode.py <daftar.json> <keluar.jpg> [folder sementara] [nomor,nomor = potret ulang saja yang ini]
-# daftar.json: {"judul":…, "lajur":3, "isi":[{"nama":…, "tag":"BARU|STOK", "kunci":"a b", "opsi":["--kamera","…"], "lebar":1}]}
+# daftar.json: {"judul":…, "lajur":3, "isi":[{"nama":…, "tag":"BARU|STOK", "kunci":"a b", "opsi":["--kamera","…"], "lebar":1}]}   ("gambar": "qa/….jpg" = pakai foto jadi, tanpa potret; "utuh": 1 = foto tidak dipotong)
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 D = json.load(open(sys.argv[1])); keluar = sys.argv[2]; tmp = sys.argv[3] if len(sys.argv) > 3 else 'output/lembar'; ulang = set(sys.argv[4].split(',')) if len(sys.argv) > 4 else None; os.makedirs(tmp, exist_ok=True)
 AKAR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); W, H, J, JD = 760, 760, 18, 44
 def potret(i):
     q = D['isi'][i]; b = f'{tmp}/{i}.jpg'
+    if q.get('gambar'): return q['gambar']
     if ulang is not None and str(i) not in ulang and os.path.exists(b): return b
     if os.path.exists(b): os.remove(b)
     r = subprocess.run(['node', 'tools/forma/potret.mjs', b, '--orang', '0', '--kotak', str(W * min(2, q.get('lebar', 1))), *q.get('opsi', ['--lihat', 'd34']), *q['kunci'].split()], cwd=AKAR, capture_output=True, text=True, timeout=170)
@@ -28,7 +29,10 @@ for b, L in enumerate(baris):
     for i in L:
         q = D['isi'][i]; w = q.get('lebar', 1); lw = w * W + (w - 1) * J; y = 90 + b * (TB + J)
         if os.path.exists(F[i]):
-            g = Image.open(F[i]).convert('RGB'); g = g.crop((0, 22, g.width, g.height)); t = q.get('potong', [0, .5 - (tinggi / H) / 2, 1, .5 + (tinggi / H) / 2]) if w == 1 else q.get('potong', [0, 0, 1, 1]); g = g.crop((int(t[0] * g.width), int(t[1] * g.height), int(t[2] * g.width), int(t[3] * g.height)))
+            g = Image.open(F[i]).convert('RGB'); g = g if q.get('gambar') else g.crop((0, 22, g.width, g.height)); t = q.get('potong', [0, .5 - (tinggi / H) / 2, 1, .5 + (tinggi / H) / 2]) if w == 1 else q.get('potong', [0, 0, 1, 1]); g = g.crop((int(t[0] * g.width), int(t[1] * g.height), int(t[2] * g.width), int(t[3] * g.height)))
+            if q.get('utuh'):   # seluruh foto kelihatan: diperkecil setinggi kotak, sisi kiri-kanan memakai foto yang sama dikaburkan
+                f = Image.open(F[i]).convert('RGB'); f = f if q.get('gambar') else f.crop((0, 22, f.width, f.height)); a = min(lw / f.width, tinggi / f.height); f = f.resize((round(f.width * a), round(f.height * a)), Image.LANCZOS)
+                g = f.resize((lw, tinggi)).filter(ImageFilter.GaussianBlur(40)); g.paste(f, ((lw - f.width) // 2, (tinggi - f.height) // 2))
             s = max(lw / g.width, tinggi / g.height); g = g.resize((round(g.width * s), round(g.height * s)), Image.LANCZOS); a, c = (g.width - lw) // 2, (g.height - tinggi) // 2; im.paste(g.crop((a, c, a + lw, c + tinggi)), (x, y))
         baru = q['tag'] == 'BARU'; d.rectangle((x, y + tinggi, x + lw, y + TB), fill='#2b2e29'); d.rectangle((x + 8, y + tinggi + 8, x + 84, y + TB - 8), fill='#c9772b' if baru else '#4f6b58'); d.text((x + 16, y + tinggi + 9), q['tag'], font=ft, fill='#fff'); d.text((x + 98, y + tinggi + 8), q['nama'], font=ft, fill='#f1ead8'); x += lw + J
 im.save(keluar, quality=88); print(keluar, im.size)
