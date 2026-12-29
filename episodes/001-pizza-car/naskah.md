@@ -1,47 +1,14 @@
-# Bolt by Midnight · Episode 1: "The Pizza Car"
+# Bolt by Midnight · Episode 001: "The Pizza Car"
 
-27 Des 2026. **Status: draf revisi 2 (lubang cerita dan angka diperbaiki; jam diganti 08:00 → MIDNIGHT); belum dibaca keras, jadi detik masih perkiraan.** Dialog bahasa Inggris. Nama acara, tokoh, merek, dan harga semuanya karangan.
+27 Des 2026. **Status: draf revisi 2 (lubang cerita dan angka diperbaiki; jam diganti 08:00 → MIDNIGHT); belum dibaca keras, jadi detik masih perkiraan.** Dialog bahasa Inggris. Tokoh, merek, dan harga semuanya karangan.
 
-**Nama acara: Bolt by Midnight** (dipilih 29 Des 2026). Artinya: baut terakhir harus terpasang sebelum jam di dinding menyentuh tengah malam. "Bolt" juga berarti melesat. Handle: `@BoltByMidnight`.
+Aturan acara (formula PULSE, jam, cahaya, uang, tokoh tetap) ada di [`docs/KONSEP-ACARA.md`](../../docs/KONSEP-ACARA.md).
 
-Hasil cek 29 Des 2026: handle YouTube (`@BoltByMidnight`, `@Bolt_By_Midnight`, `@BoltByMidnightShow`) dan TikTok (`@boltbymidnight`, `@bolt.by.midnight`, `@bolt_by_midnight`) masih kosong; tidak ada video atau channel YouTube dengan nama ini; tidak ketemu sebagai merek dagang AS atau akun Facebook/X di pencarian web. **Belum pasti:** Instagram, domain, dan merek di DJKI.
+**Tamu:** Tony, kurir pizza. Mobilnya warisan kakeknya, Sal, yang mengantar pizza dengan mobil itu selama 30 tahun.
 
-Nama yang dibuang: "Beat the Clock Garage" (sudah ada game show *Beat the Clock*), "Zero Hour Garage" (dipakai bengkel modifikasi di Rawang, Malaysia; handle YouTube sudah diambil).
+**Taruhan Tony:** "One more cold pizza and I'm fired. Friday."
 
-## Konsep
-
-Reality show modif mobil, semua dunianya 3D. Fokusnya **modifikasi**: item (suku cadang) dipilih (kartu A atau B), dipasang satu per satu lewat timelapse, sambil pemilik bercerita tentang mobilnya. Satu episode = 3 Part (3 video), satu Part = satu hari kerja dengan 2–3 item.
-
-**Istilah:** "Part" (huruf besar) = segmen video; "item" = suku cadang yang dibeli. Di dialog bahasa Inggris, "parts" tetap berarti suku cadang.
-
-**Tokoh tetap**
-
-| Tokoh | Peran |
-|---|---|
-| Rico | Pembawa acara, heboh, memutar roda |
-| Big Lou | Kepala montir, pelit, pusing soal uang |
-| Dex | Montir muda, idenya gila |
-| Montir latar (3–4) | Mengelas, mengampelas, mendorong troli; bengkel tidak pernah sepi |
-
-**Tamu episode 1:** Tony, kurir pizza. Mobilnya warisan kakeknya, Sal, yang mengantar pizza dengan mobil itu selama 30 tahun.
-
-## Formula tiap Part (gaya PULSE)
-
-1. **P** – langsung di tengah kejadian, angka yang habis muncul di 10 detik pertama.
-2. **U** – kenapa tidak bisa berhenti (taruhan Tony: "One more cold pizza and I'm fired. Friday.").
-3. **L** – papan rencana (sebagian diblur untuk Part berikutnya), lalu kartu A/B, timelapse pasang, cerita mobil. Angka makin kecil.
-4. **S** – jam hari itu sampai MIDNIGHT: kejadian terbesar, slow motion sekali.
-5. **E** – satu kalimat yang menjawab pertanyaan Part itu, gambar terakhir diam 3 detik.
-
-**Adegan tetap:** roda undian (bentuk acara TV, bukan roulette kasino), jam besar di dinding, cahaya jendela garasi yang berganti, papan rencana dengan blur, kartu pilihan A/B, timelapse pasang, kain ditarik di akhir episode.
-
-**Jam:** jam sungguhan, bukan hitung mundur. Setiap hari kerja mulai **08:00** dan berakhir tepat tengah malam (16 jam). Di detik itu angka jam diganti tulisan besar **MIDNIGHT**, ciri khas penutup setiap Part. Dua jam terakhir diberi tulisan kecil di bawah jam (**2 HOURS LEFT**, **30 MIN LEFT**) supaya sisa waktu tetap terbaca.
-
-**Cahaya:** jendela garasi ikut menunjukkan waktu. Pagi putih terang (08:00–12:00), siang kuning (12:00–16:00), senja oranye (16:00–19:00), malam biru dengan lampu neon bengkel (19:00–MIDNIGHT).
-
-**Uang:** roda Part 1 memberi $3,000 untuk Part 1–2. Part 3 dapat roda bonus. Setiap pengeluaran di layar punya label; tidak ada angka yang turun tanpa alasan.
-
-**Mobil:** sedan yang sama dari awal sampai akhir. Bentuk bodinya tidak berubah; yang berubah hanya item yang dibeli di layar (jok, oven, mesin, suspensi, velg, sayap, cat, tulisan).
+**Anggaran:** roda Part 1 berhenti di $3,000 untuk Part 1–2; roda bonus Part 3 berhenti di $1,500.
 
 ---
 
@@ -110,23 +77,18 @@ Reality show modif mobil, semua dunianya 3D. Fokusnya **modifikasi**: item (suku
 
 ---
 
-## Aset 3D
+## Aset 3D episode ini
+
+Aset tetap ada di `docs/KONSEP-ACARA.md`.
 
 | Kelompok | Aset |
 |---|---|
-| Tetap (dipakai ulang tiap episode) | Garasi, roda undian, roda bonus, jam dinding, papan rencana, kartu A/B, kain penutup, Rico, Lou, Dex, montir latar |
 | Mobil | Sedan butut merah pudar; versi jadi: sedan yang sama, merah mengkilap, velg hitam, sayap raksasa, tulisan "Sal's Pizza" |
 | Part 1 | Jok lama, karpet jamuran, jok balap, oven batu gas, struk kuning, surat peringatan, Tony |
 | Part 2 | Mesin lama yang rontok, V8 berkarat dan versi dicat, katrol, pipa panas, kantong suspensi angin |
 | Part 3 | Velg hitam, sayap raksasa, pistol semprot dan cat merah, kuas dan cat emas |
 
-## Catatan
+## Catatan episode
 
-- Jangan pakai nama, logo, musik, atau tokoh mirip *Pimp My Ride* / Xzibit; hanya pola acaranya.
-- Mobil dan item tanpa logo atau bentuk persis merek nyata.
-- Aturan YouTube: adegan tetap boleh sama, tapi isi tiap episode (mobil, pemilik, item, cerita) harus beda. Usahakan adegan tetap sekitar sepertiga durasi.
-- Roda bonus di episode berikutnya sesekali jatuh di jebakan ("LOSE 2 HOURS"), supaya hasilnya terasa tidak diatur.
 - Oven batu pakai gas; listrik aki hanya untuk pemantik dan kipas. Kipas itulah yang mematikan aki di Part 1. Panas mesin untuk oven di Part 2 sengaja dibuat lucu; Dex sudah bilang "heat, not the smoke".
-- Jam di layar selalu format 24 jam `HH:MM`, lalu tulisan **MIDNIGHT** di akhir Part.
-- Tempo dialog sekitar 1 kata per detik, jauh di bawah bicara normal (±2,5). Sisa ruang dipakai suara mesin dan timelapse; kalau terasa sepi, Rico boleh membacakan kartu A/B.
-- Belum dicek: durasi saat dibacakan; nama acara di Instagram, domain, dan DJKI.
+- Belum dicek: durasi saat dibacakan.
