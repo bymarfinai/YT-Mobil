@@ -1,7 +1,30 @@
 {
- "_": "Suara Kokoro tiap tokoh (motion/tools/dialog-gratis.py). Usulan pertama 29 Des 2026, BELUM disetujui user. laju 1 = bicara biasa.",
- "RICO": {"suara": "am_puck", "laju": 1.05, "_": "pembawa acara heboh"},
- "LOU": {"suara": "am_onyx", "laju": 0.92, "_": "kepala montir, berat, pelit"},
- "DEX": {"suara": "am_liam", "laju": 1.08, "_": "montir muda, idenya gila"},
- "TONY": {"suara": "am_adam", "laju": 1.0, "_": "tamu EP001, kurir pizza"}
+ "_": "Suara Kokoro tiap tokoh (motion/tools/dialog-gratis.py). Versi 2, 29 Des 2026: dibuat berjauhan karena versi 1 terdengar mirip (Rico/Tony/Dex sama-sama 120-130 Hz). BELUM disetujui user. laju 1 = bicara biasa, nada = semitone.",
+ "RICO": {
+  "suara": {
+   "am_eric": 0.6,
+   "am_fenrir": 0.4
+  },
+  "laju": 1.12,
+  "nada": 2,
+  "seru": true,
+  "_": "pembawa acara heboh: suara paling naik-turun, cepat, dibaca berseru"
+ },
+ "LOU": {
+  "suara": "am_onyx",
+  "laju": 0.9,
+  "nada": -1.5,
+  "_": "kepala montir: paling berat dan datar, pelan"
+ },
+ "DEX": {
+  "suara": "am_liam",
+  "laju": 1.14,
+  "nada": 2,
+  "_": "montir muda: paling tinggi, cepat"
+ },
+ "TONY": {
+  "suara": "am_michael",
+  "laju": 1.0,
+  "_": "tamu EP001: biasa, tenang"
+ }
 }

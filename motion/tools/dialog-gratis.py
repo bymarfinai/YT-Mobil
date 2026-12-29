@@ -6,7 +6,9 @@ Pakai (dari root repo):  ~/kokoro/v/bin/python motion/tools/dialog-gratis.py <EP
 Baca   episodes/<EP>/dialog.txt   satu baris = satu kalimat: `<detik rencana> SIAPA: kalimat`  (baris berawalan # dilewati)
          detik rencana diambil dari kolom "Bagian · detik" naskah; kalau kalimat sebelumnya belum selesai, kalimat ini digeser mundur
          (sekurang-kurangnya --jarak detik sesudahnya) dan pergeserannya dicetak. Naskah tidak diubah alat ini.
-       motion/suara-tokoh.json   SIAPA → {suara, laju, ucap?: {kata: IPA}}; tokoh yang tidak ada di sana = berhenti.
+       motion/suara-tokoh.json   SIAPA → {suara, laju, nada?, seru?, ucap?: {kata: IPA}}; tokoh yang tidak ada di sana = berhenti.
+         suara = satu nama ("am_eric") atau campuran {"am_liam": .7, "bm_fable": .3}; nada = geser nada dalam semitone (−4..+4, durasi tetap);
+         seru = true: titik di akhir kalimat dibaca sebagai tanda seru (hanya cara baca; subtitle dan words.json tetap ejaan naskah).
 Tulis  episodes/<EP>/voice.mp3     semua kalimat di tempatnya, sela diisi hening; volume disamakan dengan vo-gratis.py (patokan 042)
        episodes/<EP>/words.json    [[kata, mulai, selesai], …] untuk kata-ep.py (subtitle); waktu kata dicocokkan per kalimat (pocketsphinx)
        episodes/<EP>/giliran.json  [{siapa, mulai, selesai, teks}, …]: siapa bicara kapan (mulut `lirik: 1`, kamera ke pembicara)
@@ -33,6 +35,11 @@ for f in o.fonem:
     if dec.lookup_word(w) is None: dec.add_word(w, p, True)
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 
+def geser(x, n):   # nada naik/turun n semitone, panjang tetap (rubberband di ffmpeg)
+    with tempfile.TemporaryDirectory() as t:
+        sf.write(f'{t}/a.wav', x, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{t}/a.wav', '-af', f'rubberband=pitch={2 ** (n / 12):.5f}:formant=preserved', f'{t}/b.wav'], check=True)
+        return sf.read(f'{t}/b.wav', dtype='float32')[0]
+
 def jajar(x, teks):   # waktu tiap kata satu kalimat (detik dari awal potongan)
     asli = teks.split(); nw = [norm(w) for w in asli]; pas = [(w, q) for w, q in zip(asli, nw) if q]
     asing = sorted({q for _, q in pas if dec.lookup_word(q) is None})
@@ -48,10 +55,12 @@ def jajar(x, teks):   # waktu tiap kata satu kalimat (detik dari awal potongan)
 
 trek, kata, gil, ujung = [], [], [], 0.
 for mulai, siapa, teks in B:
-    s = ST[siapa]; f = k.tokenizer.phonemize(teks, 'en-us')
+    s = ST[siapa]; baca = re.sub(r'\.(?=\s|$)', '!', teks) if s.get('seru') else teks; f = k.tokenizer.phonemize(baca, 'en-us')
     for w, ipa in (s.get('ucap') or {}).items():
         if w in teks: lama = k.tokenizer.phonemize(w, 'en-us').strip(); assert lama in f, f'{w}: {lama} tidak ada di {f}'; f = f.replace(lama, ipa)
-    x, sr = k.create(f, voice=s['suara'], speed=s.get('laju', 1.0), lang='en-us', is_phonemes=True); assert sr == SR
+    v = s['suara'] if isinstance(s['suara'], str) else sum(k.get_voice_style(n) * b for n, b in s['suara'].items()) / sum(s['suara'].values())
+    x, sr = k.create(f, voice=v, speed=s.get('laju', 1.0), lang='en-us', is_phonemes=True); assert sr == SR
+    if s.get('nada'): x = geser(x, s['nada'])
     x = np.trim_zeros(x)
     t0 = max(mulai, ujung + o.jarak if gil else mulai); d = len(x) / SR
     if t0 > mulai + .01: print(f'  geser {siapa} "{teks[:30]}": rencana {mulai:.2f} → {t0:.2f} (kalimat sebelumnya belum selesai)')

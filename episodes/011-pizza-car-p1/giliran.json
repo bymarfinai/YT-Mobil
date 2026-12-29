@@ -2,79 +2,79 @@
  {
   "siapa": "tony",
   "mulai": 0.5,
-  "selesai": 3.252,
+  "selesai": 3.615,
   "teks": "I want my car to cook pizza... while I drive."
  },
  {
   "siapa": "rico",
   "mulai": 5.5,
-  "selesai": 6.609,
+  "selesai": 6.631,
   "teks": "Let's see your budget."
  },
  {
   "siapa": "lou",
   "mulai": 10.0,
-  "selesai": 12.368,
+  "selesai": 12.353,
   "teks": "Three grand. Three days."
  },
  {
   "siapa": "tony",
-  "mulai": 12.718,
-  "selesai": 15.47,
+  "mulai": 12.703,
+  "selesai": 15.946,
   "teks": "One more cold pizza and I'm fired. Friday."
  },
  {
   "siapa": "rico",
-  "mulai": 16.0,
-  "selesai": 16.96,
+  "mulai": 16.296,
+  "selesai": 17.341,
   "teks": "Then let's build."
  },
  {
   "siapa": "lou",
   "mulai": 19.0,
-  "selesai": 20.963,
+  "selesai": 20.918,
   "teks": "One day at a time."
  },
  {
   "siapa": "tony",
   "mulai": 25.0,
-  "selesai": 28.2,
+  "selesai": 28.669,
   "teks": "This was my grandpa's car. Thirty years of deliveries."
  },
  {
   "siapa": "tony",
   "mulai": 36.0,
-  "selesai": 38.944,
+  "selesai": 39.285,
   "teks": "Racing seat. Cold pizza means I need speed."
  },
  {
   "siapa": "dex",
   "mulai": 46.0,
-  "selesai": 46.917,
+  "selesai": 46.875,
   "teks": "Brick oven!"
  },
  {
   "siapa": "lou",
   "mulai": 48.0,
-  "selesai": 49.067,
+  "selesai": 48.981,
   "teks": "That's heavy."
  },
  {
   "siapa": "tony",
   "mulai": 50.0,
-  "selesai": 52.261,
+  "selesai": 52.496,
   "teks": "...Brick oven. Every customer says: cold."
  },
  {
   "siapa": "dex",
   "mulai": 55.0,
-  "selesai": 56.301,
+  "selesai": 56.21,
   "teks": "Moment of truth."
  },
  {
   "siapa": "lou",
   "mulai": 60.5,
-  "selesai": 62.889,
+  "selesai": 62.905,
   "teks": "Oven works. Car doesn't."
  }
 ]
