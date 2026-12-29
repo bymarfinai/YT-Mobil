@@ -43,8 +43,8 @@ Alat dipasang di luar repo: `~/alat-aset` (Sculta `sculta-3d@0.5.1` dan pembungk
 
 | Kit | Kunci | Status |
 |---|---|---|
-| `kit-mobil-bengkel.mjs` (000, set tetap) | `garasi-bengkel`, `roda-undian`, `roda-bonus` | Menunggu penilaian user |
-| `kit-mobil-sipil.mjs` (001) | `mobil-sedan-87-butut`, `mobil-sedan-87-merah` | Menunggu penilaian user |
+| `kit-mobil-bengkel.mjs` (000, set tetap) | `garasi-bengkel`, `roda-undian`, `roda-bonus` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
+| `kit-mobil-sipil.mjs` (001) | `mobil-sedan-87-butut`, `mobil-sedan-87-merah` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
 | `kit-pizza-p1.mjs` (011) | `jok-balap`, `oven-batu-gas`, `troli-oven`, `karpet-jamuran`, `penyedot-debu`, `genggam-struk-kuning`, `genggam-surat-peringatan`, `genggam-kunci-pas`, `genggam-jepit-aki-merah`, `genggam-jepit-aki-hitam` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
 | Stok salinan YT-Perang | lihat `docs/PUSTAKA.md` | Stok, tidak diubah |
 
@@ -64,7 +64,7 @@ Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony`. **Disetujui pemi
 
 | Episode | Naskah | Aset | Video |
 |---|---|---|---|
-| 001 The Pizza Car | Draf revisi 2 | Part 1 lengkap, Part 2–3 sebagian: `qa/eps001/ASET-001.md`; benda Part 1 disetujui, garasi, roda, dan mobil menunggu penilaian user | 011 (P1): suara Kokoro jadi, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
+| 001 The Pizza Car | Draf revisi 2 | Part 1 lengkap, Part 2–3 sebagian: `qa/eps001/ASET-001.md`; garasi, roda, mobil, dan benda Part 1 disetujui | 011 (P1): suara Kokoro jadi, `LEMBAR.md` siap, belum mulai. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
 
 ## 7. Susunan folder
 

@@ -20,7 +20,7 @@ Semua bahan video ini mulai dari sini. Aturannya di `motion/PANDUAN.md`. Cara us
   - versi 1 (puck, onyx, liam, adam): user bilang masih mirip; Rico, Tony, Dex 123–126 Hz.
   - versi 2 (Rico campuran eric + fenrir digeser +2 semitone, Lou −1,5, Dex +2): Lou 88, Tony 119, Dex 139, Rico 175 Hz; user bilang suara Rico kaya robot.
   - versi 3 (suara bawaan tanpa campuran dan tanpa geser: eric, onyx, fenrir, michael): belum didengar user; Lou 91, Tony 119, Dex 155, Rico 155 Hz, jadi Rico dan Dex mirip lagi.
-- Aset EP001 yang sudah ada (garasi, roda, mobil rongsok dan merah) masih menunggu penilaian user.
+- Garasi, roda undian, roda bonus, mobil rongsok, dan mobil merah disetujui user (29 Des 2026).
 - Aset benda Part 1 sudah ada dan disetujui user (29 Des 2026, 10 kunci, `tools/forma/kit-pizza-p1.mjs`). Belum dicoba: Tony duduk di `jok-balap` (puncak jok ± 4 cm di bawah plafon), montir memegang `karpet-jamuran` dan mendorong `troli-oven`. Kartu A/B = lapisan layar, dibuat di sesi video.
 
 ## Catatan khusus

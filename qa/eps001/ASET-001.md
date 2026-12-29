@@ -1,6 +1,6 @@
 # Aset 001: The Pizza Car (29 Des 2026)
 
-Generator: `tools/forma/kit-mobil-bengkel.mjs` (set tetap, dipakai semua episode) dan `tools/forma/kit-mobil-sipil.mjs` (mobil Tony), `tools/forma/kit-pizza-p1.mjs` (10 benda Part 1). Lembar gambar: `lembar.jpg` (susunannya di `lembar.json`); khusus benda Part 1: `lembar-p1.jpg`. **10 benda Part 1 (`kit-pizza-p1.mjs`) disetujui user 29 Des 2026. Garasi, roda undian, roda bonus, dan kedua mobil menunggu penilaian user.**
+Generator: `tools/forma/kit-mobil-bengkel.mjs` (set tetap, dipakai semua episode) dan `tools/forma/kit-mobil-sipil.mjs` (mobil Tony), `tools/forma/kit-pizza-p1.mjs` (10 benda Part 1). Lembar gambar: `lembar.jpg` (susunannya di `lembar.json`); khusus benda Part 1: `lembar-p1.jpg`. **Semua aset baru di berkas ini disetujui user 29 Des 2026: garasi, roda undian, roda bonus, mobil rongsok, mobil merah, dan 10 benda Part 1 (`kit-pizza-p1.mjs`).**
 
 | Baris naskah | Kunci | Bagian bergerak dan yang bisa disembunyikan |
 |---|---|---|
