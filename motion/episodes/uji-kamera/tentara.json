@@ -1,0 +1,156 @@
+{
+ "_": "uji-kamera: tokoh tetap dan montir latar yang sama dengan 011, tidak diubah.",
+ "raut": [
+  "neutral",
+  "happy",
+  "stern",
+  "grin",
+  "worried",
+  "shock",
+  "sad",
+  "smirk"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "dorong": [
+   "tripo:dorong_gerobak",
+   0,
+   0,
+   "stern"
+  ],
+  "tunjuk": [
+   "tripo:menunjuk_arah",
+   0,
+   3,
+   "grin"
+  ],
+  "duduk": [
+   "tripo:sit",
+   0,
+   1.9,
+   "happy",
+   0,
+   {
+    "duduk": {
+     "lantai": 0.45,
+     "maju": 0.02
+    }
+   }
+  ],
+  "copot_roda": [
+   "tripo:copot_roda",
+   0,
+   3.4,
+   "stern"
+  ],
+  "gerinda": [
+   "tripo:gerinda",
+   0,
+   0,
+   "stern"
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern"
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan"
+   ]
+  },
+  "lou": {
+   "resep": "lou",
+   "klip": [
+    "diam",
+    "gerinda",
+    "jalan"
+   ]
+  },
+  "dex": {
+   "resep": "dex",
+   "klip": [
+    "diam",
+    "tunjuk"
+   ]
+  },
+  "tony": {
+   "resep": "tony",
+   "klip": [
+    "diam",
+    "jalan",
+    "duduk"
+   ]
+  },
+  "montir1": {
+   "resep": "mekanik",
+   "klip": [
+    "diam",
+    "jalan",
+    "dorong",
+    "copot_roda"
+   ]
+  },
+  "montir2": {
+   "resep": "buruh",
+   "ubah": {
+    "baju": "#c9c2ae",
+    "celana": "#3f6b52",
+    "warnaTopi": "#33402f"
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "dorong"
+   ]
+  },
+  "montir3": {
+   "resep": "buruh",
+   "ubah": {
+    "kulit": "#6b4530",
+    "rambut": "#17110f",
+    "topi": "proyek",
+    "warnaTopi": "#f0c43a",
+    "baju": "#5a6a78",
+    "celana": "#59606a",
+    "wajah": {
+     "alis": 1.2,
+     "hidung": [
+      1.5,
+      1.05,
+      1.1
+     ],
+     "mata": 1.0
+    }
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "mengelas"
+   ]
+  }
+ }
+}

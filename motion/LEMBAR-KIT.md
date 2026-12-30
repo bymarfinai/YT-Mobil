@@ -1,7 +1,7 @@
 # Lembar kit (dibaca sekali, sebelum menulis semua adegan)
 
 Cukup ini. Isi berkas kit dan kode episode lama tidak dibuka; kalau satu fungsi butuh rincian, `grep` satu barisnya di `motion/kit/<nama>.js`.
-Kode ditulis di `output/mf/<EP>/ep.src` (dibuat `mulai.sh`). Kit dipasang dengan `/*@KIT nama*/`, urut: `langit, laut, medan, alam, efek, drama, tentara, raih, resep-kamera, resep-suasana` (yang dipakai saja). Semua dihitung dari `t`, tidak ada yang disimpan antar-frame.
+Kode ditulis di `output/mf/<EP>/ep.src` (dibuat `mulai.sh`). Kit dipasang dengan `/*@KIT nama*/`, urut: `langit, laut, medan, alam, efek, drama, tentara, raih, resep-kamera, layar-acara, resep-suasana` (yang dipakai saja). Semua dihitung dari `t`, tidak ada yang disimpan antar-frame.
 
 ## Waktu dan adegan
 | Tulis | Artinya |
@@ -53,5 +53,20 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `tegakLurus` · `naikLurus` · `turunMenembus` | dari atas · naik · turun menembus geladak | `pusat`, `tinggi` · `dari`, `tinggi` · `atas`, `bawah`, `arah` |
 | `mundurUngkap` · `bendaKeLensa` | mundur dari detail · benda lewat dekat lensa | `detail`, `arah`, `jarak` · `jalur`, `lewat`, `jam` |
 | `mataPelaku` · `potongan` | dari mata pelakunya · dalam dan luar sekaligus | `kepala`, `lihat` · `pusat`, `normal`, `jarak` |
+
+Gaya reality show (014, `drone` **disetujui user 30 Des 2026**, lima lainnya belum disetujui secara tersurat; setelan lengkap `episodes/014-pizza-car-p4/KAMERA.md`). `BIDIK` meneruskan hasilnya apa adanya, `miring` juga:
+
+| Nama | Yang dilihat | Yang diisi |
+|---|---|---|
+| `panggulIkut` · `panggulZoom` | dipanggul mengikuti orang jalan · zoom mendadak ke muka | `orang`, `letak` · `letak`, `luas`, `muka`, `zoom` |
+| `cctv` · `aksiMenempel` | pojok atas · menempel di alat yang bergerak | `pojok`, `lihat` · `benda`, `pasang`, `arah` |
+| `wawancara` · `drone` | setinggi mata, latar buram · masuk pintu atau naik ke atap | `muka`, `hadap`, `jarak` · `lintasan`, `lihat` |
+
+## Tulisan layar acara: `layar-acara` (LA, **menunggu penilaian user**)
+| Tulis | Artinya |
+|---|---|
+| `LA.pasang({jam: [[t, 17], …], uang: [[t, 1500], [t, 1200, 'LABEL']], hari, nama: [[a, b, 'TONY', 'keterangan']], timelapse: [[a, b]], cctv: {cam}, warna, aksen})` | sekali, sesudah `BIDIK`, `EP`, dan `window.KARAKTER` |
+| `LA.gambar(t)` | di `SCENE.frame`, menggantikan `gambar(t)` dan `hud(t)` |
+| `LA.lompat(t, a, .25).n` | langkah timelapse ke berapa: pose dan letak orang dipilih dari angka ini |
 
 Shot baru: `rel([[t, [p], [s], fov], …])`. Lewat dekat kepala atau dinding = kamera di dalam benda: itu kesalahan nomor satu di 055.
