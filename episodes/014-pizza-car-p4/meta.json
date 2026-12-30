@@ -1,0 +1,13 @@
+{
+  "no": 14,
+  "slug": "014-pizza-car-p4",
+  "episode": 1,
+  "part": 4,
+  "title": "The Pizza Car · Part 4: Six Hundred Pounds",
+  "lang": "en",
+  "status": "production",
+  "voice": "ElevenLabs, satu suara per tokoh (motion/suara-tokoh.json)",
+  "vo_pending": false,
+  "note": "Naskah: episodes/001-pizza-car/naskah-8part.md, Part 4. Aset: qa/eps001/ASET-014.md.",
+  "fix": {}
+}
