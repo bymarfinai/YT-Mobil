@@ -1,21 +1,26 @@
-# VFX (salinan YT-Ronaldo)
+# VFX Bolt by Midnight
 
-79 efek dari kode, tanpa berkas gambar. Disalin dari YT-Ronaldo `vfx/` (f744c69) atas izin user 30 Des 2026; `jurus.js`, panggung, dan contoh lapangan bola tidak ikut. Semua hanya bergantung pada detik, jadi aman dirender per potongan. Lihat `pratinjau.jpg`. **Tampilan di acara ini belum dinilai user.**
+25 efek untuk acara modif mobil, semuanya dari kode tanpa berkas gambar. Asalnya YT-Ronaldo `vfx/` (f744c69, 79 efek); dipangkas atas permintaan user 30 Des 2026. Bentuk dan warna 25 efek ini tidak diubah. Butuh efek lain: ambil dari YT-Ronaldo. Lihat `pratinjau.jpg`. **Tampilan di acara ini belum dinilai user.**
 
-Muat berurutan: `huruf.js`, `inti.js`, `layar.js`, `makhluk.js`, `dampak.js`, `efek.js`, `wajah.js`.
+| Kelompok | Kunci |
+|---|---|
+| Mobil jadi | `konfeti`, `meriamKertas`, `kembangApi`, `kilatKamera`, `asapSuar`, `semburApi`, `sorotLampu`, `kilau` |
+| Kejadian bengkel | `ledakan`, `benturan`, `debuTanah`, `retakTanah` |
+| Reaksi tokoh (pasang di kepala) | `seru`, `lampuIde`, `marah` |
+| Sorotan | `sinarPenting`, `jam` |
+| Layar | `garisFokus`, `judul`, `transisiBola`, `transisiSapuan`, `transisiTitik`, `transisiGaris`, `transisiCat`, `transisiTirai` |
+
+Pakai 2–4 efek per Part, di momen puncak saja.
+
+Muat berurutan: `huruf.js`, `inti.js`, `layar.js`, `benda.js`, `efek.js`.
 ```js
 const e = YTVfx.buat(THREE, 'konfeti', { p: [0, 0, 1], mulai: 0 }); scene.add(e.grup);
 e.waktu(t, kamera);                       // tiap frame
 scene.remove(e.grup); YTVfx.buang(e);     // selesai
 ```
-Isian umum: `p` letak, `jalur(t)` letak benda bergerak, `mulai`/`akhir` detik, `w0 w1 w2` warna, `besar`. 1 satuan = 1 meter.
+- Isian umum: `p` letak, `mulai`/`akhir` detik, `w0 w1 w2` warna, `besar`. 1 satuan = 1 meter.
+- Kelompok Layar tidak punya benda: `YTVfx.buat(THREE, 'judul', { teks: 'DONE' }).post(t)` menjadi isian `YTVfx.layar(THREE, renderer).gambar(scene, kamera, isian)`.
 
-Paling cocok untuk bengkel: `konfeti`, `meriamKertas`, `kembangApi`, `semburApi`, `asapSuar`, `sorotLampu`, `kilatKamera`, `sinarPenting`, `ledakan`, `benturan`, `debuTanah`, `retakTanah`, `lampuIde`, `seru`, `marah`, `kilau`, `garisFokus`, `judul`, `jam`, dan 6 transisi.
-
-Beda dari aslinya: warna hex dan bentuk kapsul disesuaikan (`V.sesuai`, `kapsul`) supaya hasilnya sama di three r128 (yang dipakai video) dan three di `engine/`.
-
-Diperiksa: 74 efek tergambar di samping mobil sendiri di kedua versi three, tanpa galat.
-Belum diperiksa: di dalam adegan episode; `YTVfx.layar` bersama pengolah gambar akhir motion-format; `rumput` (dampak.js).
-Belum bisa dipakai: `keringat`, `airMata`, `napasDingin` (butuh mesh muka tokoh YT-Ronaldo). `bayangan` butuh cetakan tokoh, `jaringMeledak` butuh gawang.
-
-Uji: `node motion/kit/vfx/potret.cjs keluar.jpg semua` (±20 detik). Huruf Barlow Condensed, lisensi SIL OFL 1.1 (tertulis di `huruf.js`).
+Uji: `node motion/kit/vfx/potret.cjs keluar.jpg semua`. Hasilnya sama di three r128 (yang dipakai video) dan three di `engine/`.
+Belum diperiksa: di dalam adegan episode, dan `YTVfx.layar` bersama pengolah gambar akhir motion-format.
+Huruf Barlow Condensed, lisensi SIL OFL 1.1 (tertulis di `huruf.js`).
