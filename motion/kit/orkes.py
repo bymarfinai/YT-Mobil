@@ -5,7 +5,9 @@ import os, struct, subprocess, tempfile, numpy as np
 from scipy.io import wavfile
 SR = 48000; SF = '/usr/share/sounds/sf2/MuseScore_General_Full.sf2'
 # bank dan nomor alat; bank 21, 26, 31, 17 mengikuti pengatur kuat (CC2), jadi gesekannya bisa membesar dan mengecil di tengah nada
-ALAT = dict(piano=(8, 0), pianoTerang=(0, 0), biola=(21, 49), biola2=(26, 49), viola=(31, 49), cello=(17, 42), bas=(17, 43), harpa=(0, 46), tiup=(17, 60), timpani=(0, 47), getar=(21, 44), biolaSendiri=(18, 40), paduan=(17, 53))
+ALAT = dict(piano=(8, 0), pianoTerang=(0, 0), biola=(21, 49), biola2=(26, 49), viola=(31, 49), cello=(17, 42), bas=(17, 43), harpa=(0, 46), tiup=(17, 60), timpani=(0, 47), getar=(21, 44), biolaSendiri=(18, 40), paduan=(17, 53),
+            # alat band untuk musik bengkel (30 Des 2026); drum dimainkan di kanal 10 (nada = jenis drum GM: 36 kick, 38 snare, 42 hi-hat, ...)
+            drum=(0, 0), gitarRedam=(0, 28), gitarKotor=(0, 29), gitarBersih=(0, 27), basJari=(0, 33), basBesar=(0, 32), organ=(0, 16), pianoListrik=(0, 4), petik=(0, 45), klarinet=(0, 71), fagot=(0, 70), trompetRedam=(0, 59), tiupBand=(0, 61))
 def _var(n):
     b = [n & 127]; n >>= 7
     while n: b.append(n & 127 | 128); n >>= 7
@@ -24,7 +26,7 @@ class Orkes:
         H = {}
         for a, E in s.E.items():
             bank, no = ALAT[a]; d = b''; akhir = 0; E = [(0, -1, bytes([0xB0, 0, bank])), (0, -1, bytes([0xC0, no])), (0, -1, bytes([0xB0, 91, 0])), (0, -1, bytes([0xB0, 93, 0]))] + E
-            for t, _, b in sorted(E, key=lambda e: (e[0], e[1])): n = int(round(max(0, t) * 960)); d += _var(n - akhir) + b; akhir = n
+            for t, _, b in sorted(E, key=lambda e: (e[0], e[1])): n = int(round(max(0, t) * 960)); b = bytes([b[0] | (9 if a == 'drum' else 0)]) + b[1:]; d += _var(n - akhir) + b; akhir = n
             d += _var(int(ekor * 960)) + b'\xff\x2f\x00'; mid = b'MThd' + struct.pack('>IHHH', 6, 0, 1, 480) + b'MTrk' + struct.pack('>I', len(d) + 7) + b'\x00\xff\x51\x03' + (500000).to_bytes(3, 'big') + d
             with tempfile.TemporaryDirectory() as f:
                 open(f + '/a.mid', 'wb').write(mid); subprocess.run(['fluidsynth', '-ni', '-q', '-R', '0', '-C', '0', '-g', '.6', '-r', str(SR), '-o', 'synth.midi-bank-select=mma', '-F', f + '/a.wav', SF, f + '/a.mid'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
