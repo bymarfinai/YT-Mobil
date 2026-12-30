@@ -1,4 +1,4 @@
-/* Lapisan layar untuk VFX: pendar cahaya, garis kecepatan, kilat, buram, warna kenangan, transisi, dan tulisan nama jurus.
+/* Lapisan layar untuk VFX: pendar cahaya, garis kecepatan, kilat, buram, warna kenangan, transisi, dan tulisan besar.
      const L = YTVfx.layar(THREE, renderer);  L.ukuran(lebar, tinggi);  L.gambar(scene, kamera, { kilat: .5, garis: .8, … });     // pengganti renderer.render
    Isian (semua boleh kosong): pendar 0–2 · kilat 0–1 + warnaKilat · garis 0–1 + warnaGaris + pusat [x, y] (0–1) · vinyet 0–1 · abu 0–1 · kenangan 0–1 ·
      buram 0–1 (tarikan dari pusat) · fokus (meter dari kamera) + lembut 0–1 (latar buram) · kroma 0–1 · negatif 0–1 · letter 0–1 (pita hitam) ·
@@ -35,7 +35,7 @@ c=mix(c,cTr,A);}
 if(uTa>0.){vec2 q=(u-uTl.xy)/uTl.zw+.5;if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 t=texture2D(tl,q);c=mix(c,t.rgb/max(t.a,.001),t.a*uTa);}}
 gl_FragColor=vec4(c,1.);}`);
     const sapu = (m, ke) => { Q.material = m; r.setRenderTarget(ke); r.render(S, K); }; let lebar = 0, tinggi = 0;
-    // tulisan nama jurus: huruf miring bergaris tepi, dari garis huruf stadion/huruf.js
+    // tulisan besar: huruf miring bergaris tepi, dari garis huruf huruf.js
     const kartu = new Map(), tulisan = t => { const kunci = [t.teks, t.kecil, t.warna, t.warna2].join('|'); if (kartu.has(kunci)) return kartu.get(kunci); const c = document.createElement('canvas'), g = c.getContext('2d'), H = F().h, ukur = (s, h) => [...s.toUpperCase()].reduce((a, k) => a + (H[k] || H[' '] || [230])[0], 0) * h / 700, kata = t.teks.toUpperCase().split(' '), baris = []; for (const k of kata) { const b = baris[baris.length - 1]; if (b && ukur(b + ' ' + k, 120) < 560) baris[baris.length - 1] = b + ' ' + k; else baris.push(k); }
       const h = 150, W = Math.max(...baris.map(b => ukur(b, h)), t.kecil ? ukur(t.kecil, 52) : 0) + 190, tg = baris.length * h * 1.1 + 150; c.width = W; c.height = tg; const garis = (s, x, y, h, f) => { for (const k of s.toUpperCase()) { const q = H[k] || H[' '] || [230, '']; g.save(); g.translate(x, y); g.transform(1, 0, -.17, 1, 0, 0); g.scale(h / 700, -h / 700); f(new Path2D(q[1]), 700 / h); g.restore(); x += q[0] * h / 700; } };
       g.lineJoin = 'round'; let y = 40 + h; const isi = [['#0b1020', 26, 7], [t.warna2 || '#ff6a1f', 13, 3]]; for (const [w, l, o] of isi) baris.forEach((b, i) => garis(b, (W - ukur(b, h)) / 2 + 12, y + i * h * 1.1 + o - 3, h, (p, s) => { g.lineWidth = l * s; g.strokeStyle = w; g.stroke(p); g.fillStyle = w; g.fill(p); })); baris.forEach((b, i) => garis(b, (W - ukur(b, h)) / 2 + 12, y + i * h * 1.1, h, p => { const e = g.createLinearGradient(0, 700, 0, 0); e.addColorStop(0, '#ffffff'); e.addColorStop(.46, '#ffffff'); e.addColorStop(.5, t.warna || '#ffd84d'); e.addColorStop(1, t.warna || '#ffd84d'); g.fillStyle = e; g.fill(p); }));
@@ -50,18 +50,10 @@ gl_FragColor=vec4(c,1.);}`);
         const t = P.tulisan; u.uTa.value = 0; if (t && t.maju > 0 && t.maju < 1 && F()) { const q = tulisan(t), m = t.maju, masuk = Math.min(1, m / .13), e = 1 - Math.pow(1 - masuk, 3), keluar = Math.max(0, (m - .88) / .12), s = (1 + (1 - e) * 1.6) * (1 + m * .06), W = Math.min(.94, q.W / 700 * Math.min(1, .62 / u.uAs.value)) * s; u.tl.value = q.x; const lebarL = u.uAs.value > 1.2; u.uTl.value.set((t.x ?? (lebarL ? Math.min(.8, .985 - W / 2 / s) : .5)) + keluar * keluar * .9, t.y ?? .2, W, W * u.uAs.value / q.a); u.uTa.value = Math.min(1, masuk * 1.5) * (1 - keluar); }
         sapu(akhir, null); r.shadowMap.autoUpdate = a; } }; };
 
-  // ===== efek layar siap pakai: YTVfx.buat(THREE, 'kilasBalik').post(detik) → isian untuk layar.gambar =====
+  // ===== efek layar siap pakai: YTVfx.buat(THREE, 'garisFokus').post(detik) → isian untuk layar.gambar =====
   const { halus, jepit } = V, L = (nama, label, dur, post, contoh = {}) => { V.efek[nama] = { label, kelompok: 'Layar dan transisi', contoh: { layar: 1, dur, ...contoh }, buat: (T, o = {}) => { const grup = new T.Group(); return { grup, dur: o.dur || dur, waktu: () => {}, post: t => post(t, { mulai: .5, ...o }) }; } }; };
   const tampil = (t, a, z, i = .25) => halus(a, a + i, t) * (1 - halus(z - i, z, t));
   L('garisFokus', 'Garis fokus', 3, (t, o) => ({ garis: .9 * tampil(t, o.mulai, 2.8), warnaGaris: o.warna, kroma: .4 * tampil(t, o.mulai, 2.8) }));
-  L('kilat', 'Kilat putih', 2, (t, o) => ({ kilat: t < .7 ? 0 : .85 * Math.exp(-(t - .7) * 9), warnaKilat: o.warna }));
-  L('gerakLambat', 'Gerak lambat', 3.6, t => { const k = tampil(t, .9, 2.9); return { fokus: 3.1, lembut: k, vinyet: .25 + .35 * k, kroma: .35 * k }; }, { lambat: [.95, 1.9, .14] });
-  L('guncang', 'Layar bergetar', 2.4, t => { const k = t < .9 ? 0 : Math.exp(-(t - .9) * 2.4); return { getar: k * .12, buram: k * .35, kroma: k }; });
-  L('bekuWaktu', 'Waktu berhenti', 3.4, t => { const k = tampil(t, 1, 2.7, .08); return { abu: k * .95, vinyet: .25 + .4 * k, negatif: t > 1 && t < 1.08 ? 1 : 0, kontras: k }; }, { lambat: [1, 1.7, 0] });
-  L('kilasBalik', 'Kilas balik (warna pudar)', 3.4, t => ({ kenangan: halus(.4, 1.1, t), letter: .6 * halus(.4, 1.1, t), pendar: .8 + .5 * halus(.4, 1.1, t) }));
-  L('layarGelap', 'Layar menggelap', 3, t => ({ vinyet: .25 + .75 * tampil(t, .5, 2.9, .6), abu: .55 * tampil(t, .5, 2.9, .6) }));
-  L('bioskop', 'Pita hitam bioskop', 3, t => ({ letter: tampil(t, .4, 2.9, .4) }));
-  L('judul', 'Tulisan besar', 2.6, (t, o) => ({ tulisan: { teks: o.teks || 'What a goal', kecil: o.kecil, warna: o.warna || '#ffd84d', warna2: o.warna2 || '#e8380f', maju: (t - .3) / 2, y: .24 } }));
-  L('tahunKemudian', 'Bertahun-tahun kemudian', 3.4, (t, o) => ({ transisi: ['bola', t < 1.7 ? halus(.2, .8, t) : 1 - halus(2.6, 3.2, t), '#0b1020'], tulisan: { teks: o.teks || '10 years later', warna: '#ffffff', warna2: '#2f4fb0', maju: (t - .7) / 2, x: .5, y: .5 } }));
+  L('judul', 'Tulisan besar', 2.6, (t, o) => ({ tulisan: { teks: o.teks || 'DONE', kecil: o.kecil, warna: o.warna || '#ffd84d', warna2: o.warna2 || '#e8380f', maju: (t - .3) / 2, y: .24 } }));
   for (const [j, l, w] of [['bola', 'Transisi lingkaran', '#0b1020'], ['sapuan', 'Transisi sapuan kuas', '#e53945'], ['titik', 'Transisi titik-titik', '#ffd23f'], ['garis', 'Transisi garis cepat', '#1d4fd8'], ['cat', 'Transisi cipratan cat', '#2fae5a'], ['tirai', 'Transisi tirai', '#0b1020']]) L('transisi' + j[0].toUpperCase() + j.slice(1), l, 2.2, (t, o) => ({ transisi: [j, t < 1.1 ? halus(.25, .95, t) : 1 - halus(1.25, 1.95, t), o.warna || w] }), { tukar: 1.1, puncak: .62 });
 })(typeof window !== 'undefined' ? window : globalThis);
