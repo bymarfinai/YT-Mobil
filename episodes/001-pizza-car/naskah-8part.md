@@ -1,6 +1,6 @@
 # Bolt by Midnight · Episode 001: "The Pizza Car" (8 Part)
 
-30 Des 2026. **Status: draf 1, menunggu penilaian user.** Versi B dari [`adu-naskah.md`](adu-naskah.md) (nilai 85). Naskah 3 Part yang lama tetap ada di [`naskah.md`](naskah.md). Dialog bahasa Inggris. Tokoh, merek, dan harga karangan.
+30 Des 2026. **Status: draf 2, menunggu penilaian user.** Atas permintaan user, mobil Tony diganti dari sedan jadi **van panjang jadul** di semua Part; ovennya masuk lewat atap. Versi B dari [`adu-naskah.md`](adu-naskah.md) (nilai 85). Naskah 3 Part yang lama tetap ada di [`naskah.md`](naskah.md). Dialog bahasa Inggris. Tokoh, merek, dan harga karangan.
 
 **Taruhan:** satu pizza dingin lagi dan Tony dipecat, hari Jumat.
 **Benang merah:** beres satu, rusak satu. Tiap masalah punya sebab mekanis dari perbaikan sebelumnya.
@@ -30,11 +30,11 @@
 
 | Detik | Dialog | Kamera | Gambar | Angka |
 |---|---|---|---|---|
-| 0–8 | **TONY:** "It does that." **RICO:** "It DOES that?" | DRONE | Drone masuk lewat pintu studio, terbang di atas gerai, area las, panggung roda, sampai ke sedan butut yang baru berhenti dan berasap. Pintu sopirnya copot, jatuh | - |
+| 0–8 | **TONY:** "It does that." **RICO:** "It DOES that?" | DRONE | Drone masuk lewat pintu studio, terbang di atas gerai, area las, panggung roda, sampai ke van butut yang baru berhenti dan berasap. Pintu sopirnya copot, jatuh | - |
 | 8–16 | **RICO:** "Welcome to Bolt by Midnight! Three days. One car. And... whatever this is." | PANGGUL | Rico jalan mundur ke kamera, kru menonton di belakangnya | **DAY 1 · 08:00** |
 | 16–32 | **RICO:** "The seat has a hole." **TONY:** "Ventilation." **RICO:** "The carpet has mushrooms." **TONY:** "Free toppings." **RICO:** "And that smell?" **TONY:** "Thirty years of pepperoni." | PANGGUL | Keliling mobil. Zoom mendadak ke jok bolong, ke jamur, lalu ke muka Rico | - |
 | 32–37 | **LOU:** "I've seen better cars at the bottom of a lake." | WAWANCARA | Lou, tangan dilipat | - |
-| 37–50 | **TONY:** "It was my grandpa's. He never delivered a cold pizza. Me? One more, and I'm fired. Friday." | PANGGUL | Musik turun. Tony memegang surat FINAL WARNING, tangan satunya di kap | - |
+| 37–50 | **TONY:** "It was my grandpa's. He never delivered a cold pizza. Me? One more, and I'm fired. Friday." | PANGGUL | Musik turun. Tony memegang surat FINAL WARNING, tangan satunya di bodi van | - |
 | 50–62 | **RICO:** "Let's see your budget!" **LOU:** "Three grand. Three days. We're doomed." | AKSI, lalu SLOWMO | Kamera menempel di roda. Jarum pelan melewati $500, berhenti di $3,000 | **$3,000** |
 | 62–72 | **RICO:** "So. What are we building?" **TONY:** "I want it to cook pizza." **RICO:** "...The car?" **TONY:** "While I drive." | PANGGUL, lalu CCTV | Las berhenti. Kunci pas jatuh. CCTV: satu studio menoleh bersamaan | 09:00 |
 | +3 | - | CCTV | Diam. Kunci pas masih berputar di lantai | |
@@ -42,18 +42,18 @@
 ---
 
 ## Part 2 · "Special Price"
-*75 detik. Pertanyaan: oven bata muat di mobil?*
+*75 detik. Pertanyaan: oven bata bisa masuk ke van?*
 
 | Detik | Dialog | Kamera | Gambar | Angka |
 |---|---|---|---|---|
-| 0–8 | **LOU:** "No." **DEX:** "You didn't hear it yet." **LOU:** "Still no." **DEX:** "Pizza oven. In the trunk." **LOU:** "NO." | PANGGUL | Ikut mereka jalan cepat dari mobil ke papan rencana, tanpa potongan | **$3,000 · 09:00** |
+| 0–8 | **LOU:** "No." **DEX:** "You didn't hear it yet." **LOU:** "Still no." **DEX:** "Pizza oven. In the back." **LOU:** "NO." | PANGGUL | Ikut mereka jalan cepat dari mobil ke papan rencana, tanpa potongan | **$3,000 · 09:00** |
 | 8–16 | **RICO:** "What does a hot pizza need?" **DEX:** "Fire!" **TONY:** "Speed!" **LOU:** "A different car." | PANGGUL | Papan: DAY 1 SEAT, OVEN. DAY 2 dan DAY 3 diburamkan | - |
 | 16–23 | **MARV:** "Did somebody say... special price?" **LOU:** *(wawancara)* "I hate that guy." | PANGGUL, WAWANCARA | Tirai gerai terbuka sendiri, lampunya menyala, Marv sudah berpose | - |
 | 23–38 | **MARV:** "Race seat. Six hundred. Or massage chair, one fifty. It hums." **TONY:** "I-i-it's n-n-nice." **TONY:** "But I need speed. Race seat." | AKSI | Tony duduk di kursi pijat, seluruh gambar ikut bergetar. Lalu jok balap | **RACING SEAT −$600** → $2,400 |
 | 38–53 | **MARV:** "Warmer box, two hundred. Boring. Or..." **DEX:** "Marry me." **LOU:** "How heavy?" **MARV:** "Light." **LOU:** "How heavy, Marv." **MARV:** "Six hundred pounds." | PANGGUL | Kain ditarik: oven bata. Lantai gerainya melengkung sedikit. Zoom ke Lou | - |
 | 53–61 | **TONY:** "Every customer says the same word. Cold." *(jeda)* "Brick oven." | PANGGUL, SLOWMO | Diam sebentar, lalu Dex melompat, uang kertas berhamburan pelan | **BRICK OVEN −$900** → $1,500 |
 | 61–65 | **MARV:** *(wawancara)* "No refunds. Did I mention that?" | WAWANCARA | Marv menghitung uang | - |
-| 65–72 | **LOU:** "Trunk. Thirty-eight inches. Oven..." *(jeda)* "Forty-two." **MARV:** "No refunds!" | AKSI, CCTV | Kamera di ujung meteran. Semua menoleh ke Marv. Pintu gerai dibanting turun | 11:00 |
+| 65–72 | **LOU:** "Crane won't go through a door." *(jeda, Dex melihat ke atap van)* **LOU:** "No." **MARV:** "No refunds!" | PANGGUL, CCTV | Lengan derek mentok di atas pintu samping. Semua pelan-pelan menoleh ke atap, lalu ke Marv. Pintu gerai dibanting turun | 11:00 |
 | +3 | - | CCTV | Kru berdiri di depan gerai tutup, di samping oven | |
 
 ---
@@ -70,27 +70,15 @@
 | 44–56 | **LOU:** "New seat, old holes. They don't match." **DEX:** "So we drill?" **LOU:** "We weld. Seat comes loose, driver goes through the windshield." | PANGGUL, AKSI | Rel baru ditaruh di atas lubang lama: meleset dua jari. Dudukan baja dilas ke lantai | → 15:00 |
 | 56–72 | **LOU:** "Cross pattern. Always." **DEX:** "Why?" **LOU:** "So it sits flat." | TIMELAPSE, AKSI | Rel dibaut, jok turun, empat baut dikencangkan menyilang. Kamera di kunci momen: KLIK | → 16:50 |
 | 72–79 | **TONY:** "It hugs me." | AKSI, SLOWMO | Tony menjatuhkan badan ke jok, debu melayang di cahaya jendela. Jok digeser maju: KLIK, mengunci | **17:00** |
-| 79–87 | **TONY:** "What's that for?" **LOU:** "Four inches." | PANGGUL | Oven bata lewat, tergantung di derek. Lou mengangkat gerinda dan melihat ke bagasi | |
+| 79–87 | **TONY:** "What's that for?" **LOU:** "The roof." | PANGGUL | Oven bata lewat, tergantung di derek. Lou mengangkat gerinda dan melihat ke atap van | |
 | +3 | - | PANGGUL | Muka Tony. Gerinda mulai berputar | |
 
 ---
 
-## Part 4 · "Six Hundred Pounds"
-*90 detik. Pertanyaan: oven 270 kilo bisa menyala di dalam mobil sebelum tengah malam?*
+## Part 4 · "Thirty-Five Inches"
+*62–70 detik. Pertanyaan: lantai vannya siap sebelum ovennya sampai?*
 
-| Detik | Dialog | Kamera | Gambar | Angka |
-|---|---|---|---|---|
-| 0–9 | **TONY:** "Wait! That's Grandpa's trunk!" **LOU:** "Relax. It unbolts." | AKSI | Percikan ke arah kamera. Ternyata yang digerinda cuma kepala baut engsel yang karatan. Tutup bagasi diangkat utuh | **$1,500 · 17:00** |
-| 9–18 | **LOU:** "Hinges were stealing six inches. It fits." **DEX:** *(menekan bumper, NGIIK)* "Uh, Lou?" **LOU:** "Those springs were made for suitcases." | PANGGUL | Meteran: 44 inci. Bemper ditekan satu tangan saja sudah turun | - |
-| 18–24 | **MARV:** "Heavy springs. Steel. Three hundred. Special price!" **LOU:** "It's always the same price." | PANGGUL | Marv muncul dari balik oven | **SPRINGS & STEEL −$300** → $1,200 |
-| 24–40 | - | TIMELAPSE, AKSI | Dongkrak dan jackstand, roda belakang lepas, per lama keluar, per tebal masuk. Rangka besi dilas ke lantai bagasi | → 21:00 |
-| 40–54 | **LOU:** "Nobody stands under it." *(jeda)* "Dex." *(jeda)* "DEX." | PANGGUL, AKSI | Oven diangkat derek. Kamera di kait. Dex berdiri tepat di bawahnya, melihat ke atas | - |
-| 54–62 | **RICO:** "Did the car just... bow?" **LOU:** "It's holding." | CCTV, PANGGUL | Oven turun ke rangka. Buntut amblas, memantul sekali, berhenti. Empat baut masuk | → 22:30 |
-| 62–67 | **TONY:** *(wawancara)* "Grandpa would've loved it. Or called the police." | WAWANCARA | | - |
-| 67–74 | **DEX:** "No bubbles, no boom." | AKSI | Air sabun disapukan ke sambungan gas, tidak ada gelembung. Kabel kipas dan pemantik dijepit ke aki | → 23:50 **10 MIN LEFT** |
-| 74–83 | **DEX:** "Moment of truth." | PANGGUL, SLOWMO | Hening. Klik. Api menyembur dari mulut oven, pelan, lalu normal bersama dentuman. Semua bersorak. Lampu mobil meredup, mati | **MIDNIGHT** |
-| 83–87 | **LOU:** "Oven works. Car doesn't." | PANGGUL | Muka mereka oranye kena api, mobilnya gelap | $1,200 |
-| +3 | - | DRONE | Naik pelan: satu titik api di studio yang gelap | |
+Naskah lengkapnya di [`naskah-p4-pulse.md`](naskah-p4-pulse.md) (gaya PULSE, dipilih user). Ringkasnya: atap van sudah dipotong, oven 270 kilo sudah separuh masuk, dan dereknya bocor. Oven turun sendiri 1 inci tiap 12 menit, 35 inci sampai lantai karatan, pas **MIDNIGHT**. Per dan rangka baja harus beres sebelum itu. Uang $1,500 → **$1,200**. Akhirnya oven menyala, vannya mati.
 
 ---
 
@@ -121,7 +109,7 @@
 | 8–19 | **RICO:** "One hour of your time, for one spin." **TONY:** "Spin it." | AKSI | Jam besar melompat satu jam. Roda bonus melewati LOSE 2 HOURS setipis rambut | 09:00 · **$1,500** |
 | 19–32 | **MARV:** "Chrome, seven hundred. Or black. Heavy load. Four hundred." **TONY:** "Grandpa said chrome is for show-offs." **LOU:** "And the black ones hold bricks." | PANGGUL, TIMELAPSE | Mobil naik di lift, lima baut roda dikencangkan pola bintang, kunci momen: KLIK | **WHEELS −$400** → $1,100 · 12:00 |
 | 32–44 | **MARV:** "Small spoiler, two fifty. Or..." **DEX:** "Giant wing." **LOU:** "No." **DEX:** "Giant. Wing." **TONY:** "...Giant wing." | PANGGUL | Zoom bolak-balik antara Lou dan Dex, makin cepat | **GIANT WING −$800** → $300 |
-| 44–50 | **LOU:** "It's a delivery car." **DEX:** "It's a delivery JET." | WAWANCARA | Dua wawancara dipotong berselang-seling | - |
+| 44–50 | **LOU:** "It's a delivery van." **DEX:** "It's a delivery JET." | WAWANCARA | Dua wawancara dipotong berselang-seling | - |
 | 50–59 | **TONY:** "Grandpa's red. He painted it himself. Every spring." | PANGGUL | Kaleng merah terakhir ditaruh hati-hati di lantai, di belakang mobil | **RED PAINT −$300** → **$0** |
 | 59–72 | **LOU:** "That's right above the chimney." **DEX:** "It's fine." **LOU:** "It's fiberglass." **DEX:** "It's FINE." | AKSI, TIMELAPSE | Dua kaki sayap dibaut ke bodi. Kamera di sayap: cerobong oven tepat di bawahnya | → 17:40 |
 | 72–82 | **RICO:** "Fire it up!" | PANGGUL, SLOWMO | Oven dites. Di belakang mereka, sayap pelan-pelan melengkung. Hanya penonton yang lihat. Lalu jatuh, pelan sekali, tepat ke kaleng cat | - |
@@ -137,7 +125,7 @@
 |---|---|---|---|---|
 | 0–7 | **DEX:** "We can scrape it up." **LOU:** "Go home, Dex." | PANGGUL | Dex berlutut, tangannya merah. Lou bicara pelan, tidak marah | **$0 · 18:00** |
 | 7–14 | **RICO:** "Six hours. Zero dollars." **TONY:** "Friday's tomorrow." | DRONE | Terbang pelan melewati kru yang duduk berjauhan | - |
-| 14–21 | **DEX:** "Grandpa's metal. It won't melt." | PANGGUL | Dex tidak pulang. Ia menemukan tutup bagasi lama kakek dan mulai menggambar bentuk sayap di atasnya | → 19:00 |
+| 14–21 | **DEX:** "Grandpa's metal. It won't melt." | PANGGUL | Dex tidak pulang. Ia menemukan potongan atap van kakek (yang digerinda di Part 4) dan mulai menggambar bentuk sayap di atasnya | → 19:00 |
 | 21–37 | **LOU:** "We're broke, Marv." **MARV:** "One large pepperoni. Paid: zero. Every Friday. The year I lost my shop." **TONY:** "...M." **MARV:** "No charge. Tell anyone, and I'll deny it." | PANGGUL | Marv menaruh sekaleng cat merah. Dari dompetnya keluar struk kuning yang sama persis dengan punya Tony | $0 |
 | 37–53 | **LOU:** "Higher. Away from the chimney." *(jeda)* "...Good weld." | TIMELAPSE, AKSI | Semua turun tangan. Bodi diamplas, jendela ditutup kertas, disemprot tipis berlapis, dikeringkan lampu pemanas. Sayap baja dilas dan dinaikkan. Tulisan emas "Sal's Pizza" dilukis di pintu | → 23:57 **3 MIN LEFT** |
 | 53–67 | **RICO:** "One bolt!" **DEX:** "I dropped it." **RICO:** "ONE MINUTE!" | AKSI, SLOWMO | Baut sayap terakhir jatuh dan menggelinding ke kolong. Kamera di lantai, mengejar bautnya. Semua tiarap. Tangan Lou menangkapnya. Diputar masuk: KLIK, bersamaan dengan bel | **MIDNIGHT** |
@@ -153,7 +141,7 @@
 |---|---|---|---|---|
 | 0–9 | **RICO:** "Tony... your ride." **TONY:** "NO WAY!" | DRONE, PANGGUL | Drone masuk lewat pintu yang sama seperti Part 1. Kain ditarik. Tony teriak dan lari mengelilingi mobil | **FRIDAY · 17:00** |
 | 9–25 | **RICO:** "Race seat!" **DEX:** "V8!" **LOU:** "Wheels that hold bricks." **DEX:** "Giant! Wing!" **RICO:** "And one brick oven." | AKSI | Fitur dipamerkan satu-satu, tiap barang digerakkan: jok klik, mesin meraung, velg berputar, sayap diketuk, api menyala | - |
-| 25–33 | **TONY:** "It looks like Grandpa's car. If Grandpa was fast." | PANGGUL | Musik turun. Tony menyentuh tulisan "Sal's Pizza". Struk kuning diselipkan di pelindung matahari | - |
+| 25–33 | **TONY:** "It looks like Grandpa's van. If Grandpa was fast." | PANGGUL | Musik turun. Tony menyentuh tulisan "Sal's Pizza". Struk kuning diselipkan di pelindung matahari | - |
 | 33–40 | **RICO:** "Your boss." **TONY:** "Last order. Twenty minutes." | PANGGUL | Pesan di HP: LAST CHANCE. 20 MIN. Semua melihat ke oven | **20:00** mulai mundur |
 | 40–59 | **TONY:** "Faster means hotter!" **DEX:** *(radio)* "Then go FASTER!" | AKSI, DRONE | Pizza mentah masuk. Mobil melesat keluar studio. Kamera di setir, di velg, di depan mulut oven: keju mulai meleleh. Drone mengikuti dari atas | → **01:10** |
 | 59–73 | **MARV:** "You're late." **TONY:** "Eighteen fifty." **MARV:** "Hot. Hot! HOT!" | PANGGUL, SLOWMO | Pintu dibuka: pemesannya Marv. Gigitan pertama, uap naik dan keju mulur, pelan | berhenti di **01:10** |
@@ -168,11 +156,11 @@
 | Barang | Langkah yang harus terlihat | Yang ditonjolkan |
 |---|---|---|
 | Jok (P3) | cabut soket kabel → 4 baut (1 patah) → jok lama keluar lewat pintu → dudukan dilas → rel dibaut → jok turun → 4 baut menyilang → kunci momen → uji geser | baut karatan patah, KLIK |
-| Oven (P4) | gerinda baut engsel → tutup bagasi lepas → jackstand, roda lepas, per diganti → rangka dilas → derek → 4 baut → gas, uji air sabun → kabel ke aki → nyala | buntut amblas, api |
+| Oven (P4) | atap dipotong → oven turun lewat atap → per diganti → rangka dilas ke lantai → oven mendarat → 4 baut → gas → kabel ke aki → cerobong lewat atap → nyala | oven merosot sendiri, buntut amblas, api |
 | Mesin (P5) | kuras oli dan air → radiator, selang, kabel → baut transmisi → baut dudukan → derek keluar → pelat dudukan dilas → V8 turun → selang, busi, sabuk → nyala | mesin turun miring, raungan pertama |
 | Panas mesin ke oven (P5) | selubung baja di pipa knalpot → saluran udara panas ke bawah oven; asapnya tetap keluar lewat knalpot | jarum suhu naik |
 | Roda (P6) | lift → 5 baut → velg baru → kencangkan pola bintang → kunci momen | pola bintang |
-| Sayap (P6, P7) | P6: kaki dibaut ke bodi, serat kaca, di atas cerobong → meleleh. P7: baja dari tutup bagasi lama, kaki lebih tinggi dan mundur dari cerobong | baut terakhir |
+| Sayap (P6, P7) | P6: kaki dibaut ke bodi, serat kaca, di atas cerobong → meleleh. P7: baja dari potongan atap lama, kaki lebih tinggi dan mundur dari cerobong | baut terakhir |
 | Cat (P7) | amplas → tutup kaca → semprot tipis berlapis → lampu pemanas → tulisan emas dengan kuas | |
 
 ## Yang dilonggarkan dari dunia nyata
@@ -182,6 +170,7 @@
 
 ## Yang perlu dibuat atau diputuskan
 - **Baru:** studio besar, Marv dan gerainya, pojok wawancara, derek mesin, dongkrak dan jackstand, kunci momen, mesin las, per, V8, mesin lama, velg hitam, dua sayap, jalan kecil untuk Part 8.
-- **Mobil versi bisa dibongkar** (kunci baru): baut jok, soket, engsel bagasi, per, dudukan mesin, tutup bagasi lepas. Tampilan luarnya sama.
+- **Van panjang** versi butut, bongkar, dan jadi, plus studio baru: dibuat di chat aset, tugasnya di `episodes/014-pizza-car-p4/TUGAS-ASET-VAN-STUDIO.md`.
+- **Belum disesuaikan:** ruang mesin van beda dari sedan, jadi langkah bongkar mesin Part 5 dicek lagi setelah vannya jadi. Video 011 masih memakai sedan.
 - **Suara:** semua dialog baru, plus suara Marv. ElevenLabs perlu izin user.
 - Tempo dialog naik dari 1 ke sekitar 1,3 kata per detik, karena orangnya lebih sering saling menyahut. Belum dibaca keras, jadi detiknya masih perkiraan.
