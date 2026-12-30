@@ -1,0 +1,334 @@
+{
+ "_": "28 gerak bengkel untuk tokoh baru (uji)",
+ "raut": [
+  "neutral"
+ ],
+ "klip": {
+  "gerinda": [
+   "tripo:gerinda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_tutup_a": [
+   "tripo:angkat_tutup_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_tutup_b": [
+   "tripo:angkat_tutup_b",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lari_tunggu": [
+   "tripo:lari_tunggu",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "ukur_meteran": [
+   "tripo:ukur_meteran",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tekan_bemper": [
+   "tripo:tekan_bemper",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_per": [
+   "tripo:bawa_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pamer_per": [
+   "tripo:pamer_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pompa_dongkrak": [
+   "tripo:pompa_dongkrak",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pompa_derek": [
+   "tripo:pompa_derek",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "copot_roda": [
+   "tripo:copot_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_roda": [
+   "tripo:angkat_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_roda": [
+   "tripo:bawa_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pasang_per": [
+   "tripo:pasang_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tuntun_oven": [
+   "tripo:tuntun_oven",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "turunkan_oven": [
+   "tripo:turunkan_oven",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tarik_teman_a": [
+   "tripo:tarik_teman_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tarik_teman_b": [
+   "tripo:tarik_teman_b",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "kencang_momen": [
+   "tripo:kencang_momen",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_buntut": [
+   "tripo:lihat_buntut",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "wawancara": [
+   "tripo:wawancara",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "semprot_sabun": [
+   "tripo:semprot_sabun",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "jepit_aki": [
+   "tripo:jepit_aki",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tekan_tombol": [
+   "tripo:tekan_tombol",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "kaget_semburan": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bengong": [
+   "tripo:bengong",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "memalu": [
+   "tripo:memalu",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ]
+ },
+ "orang": {
+  "tony": {
+   "resep": "tony-baru",
+   "klip": [
+    "gerinda",
+    "angkat_tutup_a",
+    "angkat_tutup_b",
+    "lari_tunggu",
+    "ukur_meteran",
+    "tekan_bemper",
+    "bawa_per",
+    "pamer_per",
+    "pompa_dongkrak",
+    "pompa_derek",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "mengelas",
+    "tuntun_oven",
+    "turunkan_oven",
+    "lihat_atas",
+    "tarik_teman_a",
+    "tarik_teman_b",
+    "kencang_momen",
+    "lihat_buntut",
+    "wawancara",
+    "semprot_sabun",
+    "jepit_aki",
+    "tekan_tombol",
+    "kaget_semburan",
+    "bengong",
+    "memalu"
+   ]
+  }
+ }
+}

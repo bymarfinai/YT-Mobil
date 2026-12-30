@@ -1,0 +1,140 @@
+{
+ "_": "Uji tokoh versi baru (bukan video): tony-baru di samping tony lama.",
+ "raut": [
+  "neutral",
+  "happy",
+  "stern",
+  "grin",
+  "worried",
+  "shock",
+  "sad",
+  "smirk"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "grin"
+  ],
+  "geleng": [
+   "tripo:menggeleng",
+   0,
+   2.5,
+   "stern"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "pushup": [
+   "tripo:press-up",
+   0,
+   0,
+   "tegang"
+  ],
+  "merayap": [
+   "tripo:merayap",
+   0,
+   0,
+   "tegang"
+  ],
+  "merangkak": [
+   "tripo:merangkak",
+   0,
+   0,
+   "tegang"
+  ],
+  "tinju": [
+   "tripo:box_01",
+   0,
+   0,
+   "stern"
+  ],
+  "lompat": [
+   "tripo:jump",
+   0,
+   0,
+   "grin",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "duduk": [
+   "tripo:sit",
+   0,
+   1.9,
+   "happy",
+   0,
+   {
+    "duduk": {
+     "lantai": 0.21,
+     "maju": 0.5,
+     "buka": 0.15,
+     "dongak": 0.35,
+     "lutut": [
+      0.1,
+      1,
+      0.35
+     ],
+     "tangan": [
+      0.17,
+      0.33,
+      0.42
+     ]
+    }
+   }
+  ],
+  "motor": [
+   "tripo:sit",
+   0,
+   1.9,
+   "stern",
+   0,
+   {
+    "duduk": "motor"
+   }
+  ]
+ },
+ "orang": {
+  "tony": {
+   "resep": "tony-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lari",
+    "geleng",
+    "sorak",
+    "pushup",
+    "merayap",
+    "merangkak",
+    "tinju",
+    "lompat",
+    "duduk",
+    "motor"
+   ]
+  }
+ }
+}

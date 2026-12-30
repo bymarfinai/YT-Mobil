@@ -11,8 +11,10 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..'), EP = process.argv[2], arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
 const RS = JSON.parse(fs.readFileSync(path.join(ROOT, 'motion/episodes', EP, 'tentara.json'), 'utf8')), KEL = path.join(ROOT, 'output/mf', EP, 'tentara'); fs.mkdirSync(KEL, { recursive: true });
+/* resep berkunci *-baru (engine/tokoh-baru.js) dipanggang alatnya sendiri; hasilnya ikut digabung ke tentara-data.js di bawah */
+require('../../engine/tokoh-baru.js'); const BARU = Object.entries(RS.orang).filter(([, r]) => globalThis.YTTokohBaru.RESEP[r.resep]).map(([n]) => n); if (BARU.length) execFileSync('node', [path.join(__dirname, 'panggang-tokoh-baru.cjs'), EP, ...(arg('hanya') ? ['--hanya', arg('hanya')] : [])], { stdio: 'inherit' });
 let G = arg('galeri'); if (!G) { G = path.join(KEL, 'galeri.html'); execFileSync('node', [path.join(ROOT, 'tools/tripo/galeri-tripo.mjs'), '--tambahan', '--barang', '--perang', '--klip', ['⚔angkat-bidik-tembak', ...new Set(Object.values(RS.klip).map(k => k[0]))].join(','), '--out', G], { stdio: 'inherit' }); }
-const HANYA = arg('hanya') && arg('hanya').split(','), daftar = Object.entries(RS.orang).filter(([n]) => !HANYA || HANYA.includes(n));
+const HANYA = arg('hanya') && arg('hanya').split(','), daftar = Object.entries(RS.orang).filter(([n]) => !BARU.includes(n) && (!HANYA || HANYA.includes(n)));
 
 async function panggang([RP, KLIP, FPS0, RAUT]) {   // jalan di halaman galeri
   const T = THREE, k = __R.k, sm = __R.sm, TL = sm.skeleton.bones, no = new Map(TL.map((b, i) => [b, i])), sleep = ms => new Promise(r => setTimeout(r, ms));
