@@ -1,0 +1,641 @@
+{
+ "_": "Paket uji rico, lou, dex, marv versi baru: semua gerak dasar dan 28 gerak bengkel (bukan video).",
+ "raut": [
+  "grin",
+  "happy",
+  "neutral",
+  "sad",
+  "shock",
+  "smirk",
+  "stern",
+  "tegang",
+  "worried"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "grin"
+  ],
+  "geleng": [
+   "tripo:menggeleng",
+   0,
+   2.5,
+   "stern"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "pushup": [
+   "tripo:press-up",
+   0,
+   0,
+   "tegang"
+  ],
+  "merayap": [
+   "tripo:merayap",
+   0,
+   0,
+   "tegang"
+  ],
+  "merangkak": [
+   "tripo:merangkak",
+   0,
+   0,
+   "tegang"
+  ],
+  "tinju": [
+   "tripo:box_01",
+   0,
+   0,
+   "stern"
+  ],
+  "lompat": [
+   "tripo:jump",
+   0,
+   0,
+   "grin",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "duduk": [
+   "tripo:sit",
+   0,
+   1.9,
+   "happy",
+   0,
+   {
+    "duduk": {
+     "lantai": 0.21,
+     "maju": 0.5,
+     "buka": 0.15,
+     "dongak": 0.35,
+     "lutut": [
+      0.1,
+      1,
+      0.35
+     ],
+     "tangan": [
+      0.17,
+      0.33,
+      0.42
+     ]
+    }
+   }
+  ],
+  "motor": [
+   "tripo:sit",
+   0,
+   1.9,
+   "stern",
+   0,
+   {
+    "duduk": "motor"
+   }
+  ],
+  "tengok": [
+   "tripo:look_around",
+   0,
+   0,
+   "neutral"
+  ],
+  "menang": [
+   "tripo:victory_celebration",
+   0,
+   0,
+   "grin"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "happy"
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   0,
+   "shock"
+  ],
+  "gerinda": [
+   "tripo:gerinda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_tutup_a": [
+   "tripo:angkat_tutup_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_tutup_b": [
+   "tripo:angkat_tutup_b",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lari_tunggu": [
+   "tripo:lari_tunggu",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "ukur_meteran": [
+   "tripo:ukur_meteran",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tekan_bemper": [
+   "tripo:tekan_bemper",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_per": [
+   "tripo:bawa_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pamer_per": [
+   "tripo:pamer_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pompa_dongkrak": [
+   "tripo:pompa_dongkrak",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pompa_derek": [
+   "tripo:pompa_derek",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "copot_roda": [
+   "tripo:copot_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_roda": [
+   "tripo:angkat_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_roda": [
+   "tripo:bawa_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "pasang_per": [
+   "tripo:pasang_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tuntun_oven": [
+   "tripo:tuntun_oven",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "turunkan_oven": [
+   "tripo:turunkan_oven",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tarik_teman_a": [
+   "tripo:tarik_teman_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tarik_teman_b": [
+   "tripo:tarik_teman_b",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "kencang_momen": [
+   "tripo:kencang_momen",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_buntut": [
+   "tripo:lihat_buntut",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "wawancara": [
+   "tripo:wawancara",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "semprot_sabun": [
+   "tripo:semprot_sabun",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "jepit_aki": [
+   "tripo:jepit_aki",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tekan_tombol": [
+   "tripo:tekan_tombol",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "kaget_semburan": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bengong": [
+   "tripo:bengong",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "memalu": [
+   "tripo:memalu",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lari",
+    "geleng",
+    "sorak",
+    "pushup",
+    "merayap",
+    "merangkak",
+    "tinju",
+    "lompat",
+    "duduk",
+    "motor",
+    "tengok",
+    "menang",
+    "tepuk",
+    "takut",
+    "gerinda",
+    "angkat_tutup_a",
+    "angkat_tutup_b",
+    "lari_tunggu",
+    "ukur_meteran",
+    "tekan_bemper",
+    "bawa_per",
+    "pamer_per",
+    "pompa_dongkrak",
+    "pompa_derek",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "mengelas",
+    "tuntun_oven",
+    "turunkan_oven",
+    "lihat_atas",
+    "tarik_teman_a",
+    "tarik_teman_b",
+    "kencang_momen",
+    "lihat_buntut",
+    "wawancara",
+    "semprot_sabun",
+    "jepit_aki",
+    "tekan_tombol",
+    "kaget_semburan",
+    "bengong",
+    "memalu"
+   ]
+  },
+  "lou": {
+   "resep": "lou-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lari",
+    "geleng",
+    "sorak",
+    "pushup",
+    "merayap",
+    "merangkak",
+    "tinju",
+    "lompat",
+    "duduk",
+    "motor",
+    "tengok",
+    "menang",
+    "tepuk",
+    "takut",
+    "gerinda",
+    "angkat_tutup_a",
+    "angkat_tutup_b",
+    "lari_tunggu",
+    "ukur_meteran",
+    "tekan_bemper",
+    "bawa_per",
+    "pamer_per",
+    "pompa_dongkrak",
+    "pompa_derek",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "mengelas",
+    "tuntun_oven",
+    "turunkan_oven",
+    "lihat_atas",
+    "tarik_teman_a",
+    "tarik_teman_b",
+    "kencang_momen",
+    "lihat_buntut",
+    "wawancara",
+    "semprot_sabun",
+    "jepit_aki",
+    "tekan_tombol",
+    "kaget_semburan",
+    "bengong",
+    "memalu"
+   ]
+  },
+  "dex": {
+   "resep": "dex-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lari",
+    "geleng",
+    "sorak",
+    "pushup",
+    "merayap",
+    "merangkak",
+    "tinju",
+    "lompat",
+    "duduk",
+    "motor",
+    "tengok",
+    "menang",
+    "tepuk",
+    "takut",
+    "gerinda",
+    "angkat_tutup_a",
+    "angkat_tutup_b",
+    "lari_tunggu",
+    "ukur_meteran",
+    "tekan_bemper",
+    "bawa_per",
+    "pamer_per",
+    "pompa_dongkrak",
+    "pompa_derek",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "mengelas",
+    "tuntun_oven",
+    "turunkan_oven",
+    "lihat_atas",
+    "tarik_teman_a",
+    "tarik_teman_b",
+    "kencang_momen",
+    "lihat_buntut",
+    "wawancara",
+    "semprot_sabun",
+    "jepit_aki",
+    "tekan_tombol",
+    "kaget_semburan",
+    "bengong",
+    "memalu"
+   ]
+  },
+  "marv": {
+   "resep": "marv-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lari",
+    "geleng",
+    "sorak",
+    "pushup",
+    "merayap",
+    "merangkak",
+    "tinju",
+    "lompat",
+    "duduk",
+    "motor",
+    "tengok",
+    "menang",
+    "tepuk",
+    "takut",
+    "gerinda",
+    "angkat_tutup_a",
+    "angkat_tutup_b",
+    "lari_tunggu",
+    "ukur_meteran",
+    "tekan_bemper",
+    "bawa_per",
+    "pamer_per",
+    "pompa_dongkrak",
+    "pompa_derek",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "mengelas",
+    "tuntun_oven",
+    "turunkan_oven",
+    "lihat_atas",
+    "tarik_teman_a",
+    "tarik_teman_b",
+    "kencang_momen",
+    "lihat_buntut",
+    "wawancara",
+    "semprot_sabun",
+    "jepit_aki",
+    "tekan_tombol",
+    "kaget_semburan",
+    "bengong",
+    "memalu"
+   ]
+  }
+ }
+}
