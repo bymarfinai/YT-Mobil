@@ -1,6 +1,8 @@
 # Kamera dan tampilan layar 014
 
-**Status: MENUNGGU PENILAIAN USER (30 Des 2026).** Enam resep di `motion/kit/resep-kamera.js`, tulisan layar di `motion/kit/layar-acara.js`, contoh jalan di `motion/episodes/uji-kamera/` (52 detik, semua gaya; kode contohnya `ep.src`). Angka yang sudah dipilih user nanti ditandai di sini.
+**Status: MENUNGGU PENILAIAN USER (30 Des 2026).** Enam resep di `motion/kit/resep-kamera.js`, tulisan layar di `motion/kit/layar-acara.js`, contoh jalan di `motion/episodes/uji-kamera/` (56,5 detik, semua gaya; kode contohnya `ep.src`). Angka yang sudah dipilih user nanti ditandai di sini.
+
+**Masukan user, putaran 1 (30 Des 2026):** drone kurang halus; timelapse terasa orangnya cuma menonton, sebaiknya zoom ke orang yang sedang kerja dan lompatan waktunya memakai matahari terbenam. Sudah dikerjakan di putaran 2 (bagian "Timelapse" dan `drone` di bawah), menunggu penilaian lagi.
 
 ## Pasang di episode
 1. Kit: `drama, tentara, raih, resep-kamera, layar-acara` (lalu `bengkel` dan lainnya).
@@ -22,12 +24,14 @@ Semua dari `t`. `a`, `b` = awal dan akhir. Meter dan detik.
 | `cctv` | `pojok`, `lihat` | `fov` 88, `geser` 0 (menoleh pelan, radian), `miring` .035 | Lengkung, bintik, sendat, dan jam kecil dari `LA`. Periksa tiang, rel pintu, dan lampu di depan lensa |
 | `aksiMenempel` | `benda: () => obj` | `pasang`, `arah`, `atas` (koordinat benda), `ikut` 1 (0 = cakrawala rata), `getar` 1, `fov` [84, 78] | Lensa lebar: benda lebih dekat dari 3 cm terpotong |
 | `wawancara` | `muka`, `hadap` (arah muka orang) | `jarak` 2, `sisi` −1/1, `fov` 36, `rapat` .035, `turun` .13, `pertiga` 1/6, `tebal` .55, `latar` 1 | Semua yang lebih jauh dari `jarak + tebal` diburamkan. Latar minimal 2 m di belakang orang. Tangan yang maju ke lensa tetap tajam |
-| `drone` | `lintasan: [[x,y,z], …]`, `lihat` (titik, daftar titik, atau fungsi) | `ancang` .02, `diam` .1 (bagian akhir melayang), `belok` .6, `fov` [64, 58] | Beri ≥ 1 m dari kepala orang. Naik ke atap: atap dan lampu harus disembunyikan |
+| `drone` | `lintasan: [[x,y,z], …]`, `lihat` (titik, daftar titik, atau fungsi) | `halus` .45 (detik perataan), `diam` .03 (bagian akhir melayang), `belok` .35, `ancang` 0, `fov` [60, 56] | Kunci halusnya: ≥ 6,5 detik, jalur melengkung lebar, dan ≥ 3 m dari benda yang dilihat. Beri ≥ 1 m dari kepala orang. Naik ke atap: atap dan lampu harus disembunyikan. Putaran 1 patah karena miringnya melonjak 343°/dtk di titik jalur; sekarang 12°/dtk dan dijaga `uji` |
 
 Contoh yang dipakai di uji: lihat `BIDIKAN` di `motion/episodes/uji-kamera/ep.src`.
 
 ## Timelapse dan slow motion (bukan resep kamera)
-- **Timelapse:** kamera nyaris diam (`rel` dengan geser kecil), lalu `n = LA.lompat(t, a, .25).n` memilih letak dan pose orang, jadi mereka meloncat dari tugas ke tugas. Jam dipercepat lewat `jam` di `LA.pasang`, cahaya digeser pelan dari sore ke malam. Tanda TIMELAPSE lewat `timelapse: [[a, b]]`.
+- **Timelapse = potongan dekat orang yang bekerja**, 1,5–2 detik per pekerjaan, lensa merapat pelan ke tangan (`rel`, fov turun 6–12), klip kerja diputar 1,4–1,75 kali lebih cepat. Bukan orang yang meloncat-loncat dari jauh. Tanda TIMELAPSE lewat `timelapse: [[a, b]]`. `LA.lompat` tetap ada kalau perlu gambar yang meloncat.
+- Alat menempel di tangan: letaknya sudah direkam di klip kerja (`benda`, bertanda `bingkai`). Di `ep.src` disalin ke `REK`, lalu `alat(GERINDA, O.lou, 'genggam-gerinda', w)`. Percikan: `percik(…)`.
+- **Lompatan waktu = matahari terbenam** (`senja`, 2,7 detik): studio dari luar, matahari turun di belakang kota, awan berlari, lampu jendela dan kota menyala, bintang keluar, jam ikut lari. Kodenya `U_SENJA` / `SENJA` di `ep.src`; `k` 0 → 1 = siang ke malam. Langit biasa dimatikan lewat `EP.tanpaLangit`.
 - **Slow motion:** `JW = jamLambat({a, b, v: .18})`; api dan orang memakai `JW(t)`, kamera dan tulisan memakai `t`.
 
 ## Tulisan layar (`LA`)
@@ -54,7 +58,7 @@ Letak di 1080 × 1920: uang dan jam y 150–300, TIMELAPSE y 392, nama orang y 1
 |---|---|---|
 | 2 | `panggulZoom` | `zoom` waktu tutup bagasi lepas, `muka` = Tony, `fov` [50, 19] |
 | 4 | `panggulIkut` | `orang` = titik yang naik dari bemper ke Lou, `mata` lebih rendah, `guncang` 1 |
-| 6, 7 | timelapse | kamera resep lama (`lensaTanah`, `balikKaca`), orang lewat `LA.lompat` |
+| 6, 7 | timelapse | potongan dekat: roda dicopot, gerinda atau per, `senja`, lalu las; kamera resep lama (`lensaTanah`, `balikKaca`) boleh dipakai di dalamnya |
 | 8 | `aksiMenempel` | `benda` = kait derek; `pasang` [.02, −.06, .36], `arah` [0, −1.6, −.6] |
 | 10 | `cctv` | `pojok` di sudut belakang studio setinggi ± 6 m, `fov` 60–70 karena studionya lebih besar daripada garasi uji |
 | 11 | `panggulZoom` | adegannya cuma 2,8 dtk: `zoom` ≤ 1,2 dtk sesudah mulai |
@@ -68,12 +72,14 @@ Letak di 1080 × 1920: uang dan jam y 150–300, TIMELAPSE y 392, nama orang y 1
 - **Aset:** atap, lampu gantung, dan rel lampu `studio-bolt` jadi bagian sendiri yang bisa disembunyikan. Di garasi lama lampu neonnya menyatu, jadi menutupi drone.
 - **Video:** opsi `tanpa` di `motion/kit/forma.js` memanggil `removeFromParent()`, yang belum ada di three r128, jadi galat. Di uji ditambal satu baris di `ep.src`; sebaiknya dibetulkan di kitnya. Katalog juga perlu dibuat ulang (`node katalog/katalog.cjs`) supaya enam resep ini ketemu.
 
+- **Aset dan Gerak:** uji putaran 2 memakai `genggam-gerinda`, `genggam-stang-las`, `genggam-topeng-las` (`claude/014-aset`, e082e1f) serta klip `copot_roda`, `gerinda`, `mengelas` (`claude/014-gerak`, dc54ae4), yang juga belum disetujui. Berkasnya tidak ikut di branch ini; ada sesudah semua branch digabung.
+
 ## Hasil cek (uji-kamera)
 | Cek | Hasil |
 |---|---|
-| `node motion/kit/resep-kamera.js uji` | 27 resep, semua sah, termasuk sifat khas enam resep baru |
+| `node motion/kit/resep-kamera.js uji` | 27 resep, semua sah, termasuk sifat khas enam resep baru dan kehalusan drone |
 | `node motion/kit/layar-acara.js uji` | 17 cek, semua benar |
-| `cek-tembus` | 0 badan menembus benda, 0 tangan tak sampai. Tersisa temuan ringan: 2 kaki meluncur (timelapse, memang meloncat) dan 9 orang berdiri kurang bergerak (latar uji) |
-| `cek-titik` | 208 gambar, 0 rusak |
+| `cek-tembus` | 0 badan menembus benda, 0 tangan tak sampai. Tersisa: 1 "melayang" (montir berlutut, telapaknya memang terangkat; klipnya bertanda `tanpaPijak`) dan 10 orang kurang bergerak (latar, dan orang yang menahan alat) |
+| `cek-titik` | 226 gambar, 0 rusak |
 | `cek-pub` | lulus; tanpa suara karena ini uji gambar |
 | Belum dicek | kelancaran di HP user; subtitle sungguhan (uji memakai label gaya di letak subtitle) |

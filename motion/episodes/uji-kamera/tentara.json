@@ -53,6 +53,24 @@
      "maju": 0.02
     }
    }
+  ],
+  "copot_roda": [
+   "tripo:copot_roda",
+   0,
+   3.4,
+   "stern"
+  ],
+  "gerinda": [
+   "tripo:gerinda",
+   0,
+   0,
+   "stern"
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern"
   ]
  },
  "orang": {
@@ -67,7 +85,9 @@
   "lou": {
    "resep": "lou",
    "klip": [
-    "diam"
+    "diam",
+    "gerinda",
+    "jalan"
    ]
   },
   "dex": {
@@ -90,7 +110,8 @@
    "klip": [
     "diam",
     "jalan",
-    "dorong"
+    "dorong",
+    "copot_roda"
    ]
   },
   "montir2": {
@@ -126,7 +147,9 @@
     }
    },
    "klip": [
-    "diam"
+    "diam",
+    "jalan",
+    "mengelas"
    ]
   }
  }

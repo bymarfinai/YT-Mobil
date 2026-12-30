@@ -14,3 +14,6 @@ jok-balap @1024
 oven-batu-gas
 troli-oven @1024
 genggam-kunci-pas
+genggam-gerinda @1024
+genggam-stang-las @1024
+genggam-topeng-las @1024
