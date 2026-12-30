@@ -14,6 +14,7 @@ Naskah: `episodes/001-pizza-car/naskah-8part.md` bagian **Part 4** dan "Urutan p
 | **Aset** | `claude/014-aset` | `tools/forma/kit-studio-bolt.mjs`, `tools/forma/kit-pizza-p4.mjs`, baris KIT di `stok-cerita.mjs`, `assets/forma/` kunci baru, `qa/eps001/ASET-014.md`, `lembar-014.*` |
 | **Suara** | `claude/014-suara` | `voice.mp3`, `words.json`, `giliran.json`, `narasi.txt`, `rekaman/` di folder ini, `motion/suara-tokoh.json` (tambah MARV saja), `motion/kit/racikan.py` (tambah bunyi saja), `SUARA.md` di folder ini |
 | **Karakter dan gerak** | `claude/014-gerak` | `engine/tokoh-acara.js` (tambah `marv` saja), `engine/barang-tangan.js` (tambah barang baru saja), `assets/gerak/` klip baru, `tools/tripo/racik/`, `motion/PUSTAKA-GERAK.md`, `docs/GERAK-3D.md`, `motion/episodes/014-pizza-car-p4/tentara.json`, `GERAK.md` di folder ini |
+| **Kamera dan layar** | `claude/014-kamera` | `motion/kit/resep-kamera.js` (tambah enam resep saja, yang lama tidak diubah), `motion/kit/layar-acara.js` (baru), `motion/resep/`, `motion/LEMBAR-KIT.md`, `motion/episodes/uji-kamera/`, `KAMERA.md` di folder ini |
 
 Aturan untuk semua: ikuti `AGENTS.md`. Tanpa kredit Tripo atau ElevenLabs sebelum user mengizinkan di chat itu. Aset dan tokoh yang sudah disetujui tidak diubah. Tanpa merek, logo, bendera. Tidak ada PR dan tidak menyentuh `main`. Kurang sesuatu dari chat lain = pakai pengganti sementara dan catat, jangan membuatkannya. Berkas di luar kolom miliknya perlu diubah = laporkan ke chat Video.
 
@@ -77,3 +78,19 @@ Barang genggam mengikuti kontrak titik pegang `kit-genggam.mjs`. Periksa juga: `
 - Total 90 detik termasuk 3 detik diam. Kalimat terakhir selesai paling lambat detik 87.
 - Bunyi baru: gerinda dan percikan, baut karatan, tutup bagasi lepas, NGIIK per tua, dongkrak dipompa, roda dicopot, rantai derek tegang, oven mendarat dan mobil amblas, KLIK kunci momen, semprotan botol, klik pemantik, dengung kamera CCTV. Sudah ada: `las_listrik`, `semburan_api`, `lampu_padam`, `kunci_angin`, `mobil_amblas`, `alas_bengkel`.
 - Musik montase timelapse (detik 24–40), ketukan kencang, disintesis sendiri, bebas hak cipta.
+
+## Kamera dan tampilan layar
+Enam resep, namanya dipakai `motion/episodes/014-pizza-car-p4/rencana.md`:
+
+| Resep | Gaya | Dipakai adegan |
+|---|---|---|
+| `panggulIkut` | dipanggul, goyang halus, terlambat sedikit mengikuti orang yang jalan | 4, 17 |
+| `panggulZoom` | dipanggul, zoom mendadak ke muka, sedikit kelewatan lalu memperbaiki bingkai dan fokus | 2, 11 |
+| `cctv` | diam di pojok atas, lensa lebar melengkung, gambar buram berbintik, jumlah gambar per detik rendah, jam kecil di sudut | 10 |
+| `aksiMenempel` | menempel di alat yang bergerak (kait derek, gagang kunci), dunia yang berayun | 8, 12 |
+| `wawancara` | kaki tiga setinggi mata, orang di sepertiga layar, latar buram | 13 |
+| `drone` | terbang halus dengan ancang-ancang dan rem, masuk pintu atau naik ke atap | 18 |
+
+Semua dihitung dari waktu `t` (goyangannya pun), jadi gambar di detik yang sama selalu sama.
+
+`layar-acara.js`: jam acara (HH:MM lalu **MIDNIGHT**), uang dan label pengeluaran, `10 MIN LEFT`, nama orang waktu wawancara, tampilan CCTV, tampilan timelapse. Gayanya melanjutkan jam dan uang di video 011, warnanya bisa ikut tema episode. Aman dari subtitle dan tombol YouTube Shorts di 9:16.
