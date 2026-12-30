@@ -31,7 +31,7 @@ Contoh yang dipakai di uji: lihat `BIDIKAN` di `motion/episodes/uji-kamera/ep.sr
 ## Timelapse dan slow motion (bukan resep kamera)
 - **Timelapse = potongan dekat orang yang bekerja**, 1,5–2 detik per pekerjaan, lensa merapat pelan ke tangan (`rel`, fov turun 6–12), klip kerja diputar 1,4–1,75 kali lebih cepat. Bukan orang yang meloncat-loncat dari jauh. Tanda TIMELAPSE lewat `timelapse: [[a, b]]`. `LA.lompat` tetap ada kalau perlu gambar yang meloncat.
 - Alat menempel di tangan: letaknya sudah direkam di klip kerja (`benda`, bertanda `bingkai`). Di `ep.src` disalin ke `REK`, lalu `alat(GERINDA, O.lou, 'genggam-gerinda', w)`. Percikan: `percik(…)`.
-- **Lompatan waktu = matahari terbenam** (`senja`, 2,7 detik): studio dari luar, matahari turun di belakang kota, awan berlari, lampu jendela dan kota menyala, bintang keluar, jam ikut lari. Kodenya `U_SENJA` / `SENJA` di `ep.src`; `k` 0 → 1 = siang ke malam. Langit biasa dimatikan lewat `EP.tanpaLangit`.
+- **Lompatan waktu = matahari terbenam** (`senja`, 2,7 detik): studio dari luar, matahari turun di belakang kota, awan berlari, lampu jendela dan kota menyala, bintang keluar, jam ikut lari. Kodenya `U_SENJA` / `SENJA` di `ep.src`; `k` 0 → 1 = siang ke malam. Langit biasa dimatikan lewat `EP.tanpaLangit`. **Jangan taruh orang di adegan ini** kecuali jalurnya sudah dicek: putaran 2 sempat ada yang berjalan menembus dinding, dan `cek-tembus` tidak menangkapnya (dinding garasi tidak ikut diperiksa).
 - **Slow motion:** `JW = jamLambat({a, b, v: .18})`; api dan orang memakai `JW(t)`, kamera dan tulisan memakai `t`.
 
 ## Tulisan layar (`LA`)
@@ -82,4 +82,5 @@ Letak di 1080 × 1920: uang dan jam y 150–300, TIMELAPSE y 392, nama orang y 1
 | `cek-tembus` | 0 badan menembus benda, 0 tangan tak sampai. Tersisa: 1 "melayang" (montir berlutut, telapaknya memang terangkat; klipnya bertanda `tanpaPijak`) dan 10 orang kurang bergerak (latar, dan orang yang menahan alat) |
 | `cek-titik` | 226 gambar, 0 rusak |
 | `cek-pub` | lulus; tanpa suara karena ini uji gambar |
+| orang melewati dinding | dihitung tiap 0,05 detik di semua adegan: 0 |
 | Belum dicek | kelancaran di HP user; subtitle sungguhan (uji memakai label gaya di letak subtitle) |
