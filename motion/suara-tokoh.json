@@ -4,5 +4,5 @@
  "LOU": {"mesin": "elevenlabs", "suara": "nPczCjzI2devNBz1zQrb", "nama": "Brian", "arahan": "[gruff] + [annoyed] / [firmly] / [alarmed] / [sarcastic]", "_": "kepala montir: paling berat, tegas", "cadangan": {"mesin": "supertonic", "suara": 6, "laju": 1.12, "seru": 1, "sela": 0.25}},
  "DEX": {"mesin": "elevenlabs", "suara": "SOYHLrjzK2X1ezoPC6cr", "nama": "Harry", "arahan": "[ecstatic] [shouting] / [mischievously] [excited]", "_": "montir muda: paling cepat", "cadangan": {"mesin": "supertonic", "suara": 8, "laju": 1.45, "seru": 3, "sela": 0.15}},
  "TONY": {"mesin": "elevenlabs", "suara": "iP95p4xoKVk53GoZ742B", "nama": "Chris", "arahan": "[excited] / [desperate] / [proud] / [determined]", "_": "tamu EP001: ngotot, bersemangat", "cadangan": {"mesin": "supertonic", "suara": 7, "laju": 1.3, "seru": 3, "sela": 0.22}},
- "MARV": {"mesin": "supertonic", "suara": 9, "laju": 1.15, "seru": 1, "sela": 0.22, "_": "vendor suku cadang tetap, 60-an, licin dan ramah menjual. SEMENTARA (014, 30 Des 2026): menunggu user memilih"}
+ "MARV": {"mesin": "elevenlabs", "suara": "pqHfZKP75CvOlQylNhV4", "nama": "Bill", "arahan": "[warmly] [mischievously]", "_": "vendor suku cadang tetap, 60-an, licin dan ramah menjual. 014, 30 Des 2026: menunggu penilaian user", "cadangan": {"mesin": "supertonic", "suara": 9, "laju": 1.15, "seru": 1, "sela": 0.22}}
 }

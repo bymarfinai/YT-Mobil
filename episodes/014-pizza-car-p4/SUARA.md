@@ -1,27 +1,17 @@
 # 014 · Suara: dialog, efek, musik montase
 
-30 Des 2026. Semua gratis dan dibuat sendiri, tanpa kredit. **Belum dinilai user.** Pembuatnya tidak bisa mendengar: angka di bawah hasil ukur, bukan penilaian enak atau tidaknya.
+30 Des 2026. Dialog dari ElevenLabs (izin user 30 Des 2026); efek dan musik dibuat sendiri, tanpa kredit. **Belum dinilai user.** Pembuatnya tidak bisa mendengar: angka di bawah hasil ukur, bukan penilaian enak atau tidaknya.
 
 ## Dialog
-`voice.mp3` 85,7 detik, 16 kalimat, 66 kata, sama dengan `dialog.txt`; keras −19,9 LUFS, puncak −3,7 dBFS. Kalimat terakhir selesai 85,39 (85,79 di layar dengan `at: .4`; batas 87).
+`voice.mp3`, 16 kalimat, 66 kata, sama dengan `dialog.txt`. Kalimat terakhir selesai 86.33 (di layar +0,4 karena `at: .4`; batas 87). Rekaman per kalimat di `rekaman/`, model eleven_v4, 364 kredit untuk satu kali rekam semuanya.
 
-- **Bergeser:** Lou "It's always the same price." 23,12–25,07 (rencana 22,0), karena kalimat Marv 4,5 detik. Selama Marv memakai pilihan A, mulai musik sesudah 25,5 detik layar.
-- Rico, Lou, Dex, Tony memakai suara `cadangan` gratis, bukan suara yang disetujui di 011.
-- "DEX." (48,5) cuma punya 2 rekaman yang lolos dari paling banyak 48 percobaan: paling perlu didengar.
-- Hasil Supertonic acak. Jangan jalankan ulang tanpa alasan: suara dan waktunya berubah.
+- Rico, Lou, Dex, Tony memakai suara ElevenLabs di `suara-tokoh.json`; nada Rico, Lou, dan Tony terukur sekisar dengan Part 1. Dex sekarang juga ElevenLabs (Harry); di Part 1 yang disetujui ia memakai suara gratis, jadi bisa terdengar beda.
+- **Marv: Bill** (`pqHfZKP75CvOlQylNhV4`, tua, jenis suara iklan), arahan `[warmly] [mischievously]`.
+- Jeda di `05-MARV` dan `15-LOU` dipendekkan sesudah direkam; kata-katanya tidak diubah.
+- **Bergeser:** Lou "Those springs..." 15,39 (rencana 15,0); Lou "It's always the same price." 23,30–25,28 (rencana 22,0), jadi masuk 1,3 detik ke montase. Mulai musik sesudah 25,7 detik layar, atau pelan di bawah kalimatnya.
+- Kata dicek dengan Whisper: semua terdengar lengkap.
 
-`dialog-gratis.py` berhenti di "would've" karena Whisper menulisnya "would have", dan sering menolak "Dex" (ditulis "Decks"). Untuk 014 dua kata itu disamakan di salinan sementara di luar repo; alatnya tidak diubah. Usul untuk chat Video: samakan keduanya di fungsi `isi`. Perintahnya juga butuh `--fonem "unbolts=AH N B OW L T S"`.
-
-## Marv: tiga pilihan
-Jarak warna suara = selisih rata-rata bentuk suara (cepstrum) ke tokoh lama yang paling mirip; makin besar makin beda. Sebagai pembanding, antar tokoh lama 4,5–8,4.
-
-| Pilihan | Setelan | Nada tengah | Jarak terdekat | Lama kalimat |
-|---|---|---|---|---|
-| A (dipakai sementara) | Supertonic suara 9; contoh laju 1.35, `voice.mp3` laju 1.15 | 99 Hz, dekat Lou | 4,0 (Tony) | 4,3 dtk |
-| **B (disarankan)** | Kokoro `bm_george`, laju 1.2, seru | 150 Hz, dekat Rico | 4,8 (Tony) | 2,9 dtk |
-| C | Kokoro `am_santa`, laju 1.2, seru | 205 Hz, paling tinggi | 5,1 (Rico) | 2,9 dtk |
-
-B dan C lebih pendek, jadi Lou bisa kembali ke sekitar 22 detik dan montase bersih dari dialog. Kokoro butuh `siap-suara.sh --kokoro`. Sesudah dipilih: ganti baris `MARV` di `motion/suara-tokoh.json`, buat ulang kalimatnya, lalu waktu 18,3–25,1 berubah.
+`dialog-gratis.py` berhenti di "would've" (Whisper menulisnya "would have") dan sering menolak "Dex" waktu memakai suara gratis. Usul untuk chat Video: samakan keduanya di fungsi `isi`. Perintah untuk merakit ulang: `~/kokoro/v/bin/python motion/tools/dialog-gratis.py 014-pizza-car-p4 --fonem "unbolts=AH N B OW L T S"`. Dengan semua rekaman ada, hasilnya tidak acak.
 
 ## Efek baru (`motion/kit/racikan.py`, bagian "bengkel dan studio (014)")
 `C` = meja campur, `t` atau `a, z` = detik layar, `v` keras, `p` kiri-kanan, `b` benih.
@@ -54,7 +44,7 @@ Sudah ada, tidak dibuat ulang: `las_listrik`, `semburan_api`, `lampu_padam`, `ku
 - Dengan efek pakai `v` sekitar .27. Pada campuran contoh (300–5000 Hz, dibanding musik): dongkrak +6,8 dB, KLIK +5,1, per +3,9, baut +2,7, roda +0,6, las −2,9. Las bersifat latar.
 
 ## Yang harus dinilai dengan telinga
-1. Marv: A, B, atau C; terdengar licin dan ramah menjual atau tidak.
+1. Marv (Bill): terdengar licin dan ramah menjual atau tidak; Dex cocok atau tidak.
 2. "Dex." lalu "DEX.": naik jadi bentakan atau tidak.
 3. NGIIK: lucu atau mengganggu. Bagasi, roda, dan oven: terasa berat atau tidak.
 4. Musik: cocok untuk acara modif mobil atau terlalu keras.
@@ -62,4 +52,4 @@ Sudah ada, tidak dibuat ulang: `las_listrik`, `semburan_api`, `lampu_padam`, `ku
 Belum dicek: campuran akhir dengan dialog dan alas bengkel (`suara.sh` di sesi video), dan katalog belum dibangun ulang (milik chat Video).
 
 ## ElevenLabs
-Belum dipakai, menunggu izin user. Dialog 388 huruf; dengan arahan nada perkiraannya 700–900 kredit untuk satu kali rekam semua kalimat. Usul suara Marv: Bill (`pqHfZKP75CvOlQylNhV4`, tua, jenis suara iklan), cadangan Callum (`N2lVS1w4EtoT3dr4eOWO`, serak, licik); keduanya belum dicoba. Akun masih paket gratis: aturan pemakaian komersial dan penyebutan nama harus dicek sebelum terbit.
+Akun sekarang paket Starter. Aturan pemakaian komersial dan penyebutan nama untuk paket ini belum dicek; cek sebelum terbit.

@@ -2,97 +2,97 @@
  {
   "siapa": "tony",
   "mulai": 3.0,
-  "selesai": 5.236,
+  "selesai": 5.234,
   "teks": "Wait! That's Grandpa's trunk!"
  },
  {
   "siapa": "lou",
   "mulai": 6.0,
-  "selesai": 7.834,
+  "selesai": 8.356,
   "teks": "Relax. It unbolts."
  },
  {
   "siapa": "lou",
   "mulai": 9.5,
-  "selesai": 12.777,
+  "selesai": 12.684,
   "teks": "Hinges were stealing six inches. It fits."
  },
  {
   "siapa": "dex",
   "mulai": 13.5,
-  "selesai": 14.427,
+  "selesai": 15.039,
   "teks": "Uh, Lou?"
  },
  {
   "siapa": "lou",
-  "mulai": 15.0,
-  "selesai": 17.737,
+  "mulai": 15.389,
+  "selesai": 17.847,
   "teks": "Those springs were made for suitcases."
  },
  {
   "siapa": "marv",
   "mulai": 18.3,
-  "selesai": 22.773,
+  "selesai": 22.954,
   "teks": "Heavy springs. Steel. Three hundred. Special price!"
  },
  {
   "siapa": "lou",
-  "mulai": 23.123,
-  "selesai": 25.07,
+  "mulai": 23.304,
+  "selesai": 25.276,
   "teks": "It's always the same price."
  },
  {
   "siapa": "lou",
   "mulai": 41.0,
-  "selesai": 42.694,
+  "selesai": 42.771,
   "teks": "Nobody stands under it."
  },
  {
   "siapa": "lou",
   "mulai": 45.0,
-  "selesai": 45.796,
+  "selesai": 45.848,
   "teks": "Dex."
  },
  {
   "siapa": "lou",
   "mulai": 48.5,
-  "selesai": 49.264,
+  "selesai": 49.265,
   "teks": "DEX."
  },
  {
   "siapa": "rico",
   "mulai": 56.0,
-  "selesai": 57.582,
+  "selesai": 57.817,
   "teks": "Did the car just... bow?"
  },
  {
   "siapa": "lou",
   "mulai": 59.5,
-  "selesai": 60.602,
+  "selesai": 60.498,
   "teks": "It's holding."
  },
  {
   "siapa": "tony",
   "mulai": 62.5,
-  "selesai": 64.969,
+  "selesai": 66.375,
   "teks": "Grandpa would've loved it. Or called the police."
  },
  {
   "siapa": "dex",
   "mulai": 69.0,
-  "selesai": 70.604,
+  "selesai": 71.333,
   "teks": "No bubbles, no boom."
  },
  {
   "siapa": "dex",
   "mulai": 74.5,
-  "selesai": 75.81,
+  "selesai": 76.066,
   "teks": "Moment of truth."
  },
  {
   "siapa": "lou",
   "mulai": 83.5,
-  "selesai": 85.394,
+  "selesai": 86.329,
   "teks": "Oven works. Car doesn't."
  }
 ]
