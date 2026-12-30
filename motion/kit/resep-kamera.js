@@ -7,7 +7,7 @@
      benda: fungsi t → Object3D (atau Matrix4, atau 16 angka matrixWorld). Titik lokal dalam meter, +z = depan benda, +y = atas (aturan aset Forma).
      jalur: fungsi w → [x, y, z] (atau Vector3) letak benda di jam dunia. jam: fungsi t → w (mis. JW dari jamLambat), bawaan w = t.
      titik boleh [x, y, z], Vector3, atau fungsi t → salah satunya. a, b = detik awal dan akhir adegan (gerak kamera dihitung dari u = (t - a) / (b - a)).
-     Enam resep terakhir (panggulIkut, panggulZoom, cctv, aksiMenempel, wawancara, drone) dari 014, MENUNGGU PENILAIAN USER; cara pakainya di episodes/014-pizza-car-p4/KAMERA.md. BIDIK harus meneruskan `miring`, dan kit layar-acara (LA) membaca `buram`, `lensa`, `latar`.
+     Enam resep terakhir (panggulIkut, panggulZoom, cctv, aksiMenempel, wawancara, drone) dari 014, disetujui user 30 Des 2026; cara pakainya di episodes/014-pizza-car-p4/KAMERA.md. BIDIK harus meneruskan `miring`, dan kit layar-acara (LA) membaca `buram`, `lensa`, `latar`.
      RK.daftar()  → nama resep;  RK.R[nama].nama / .ket / .asal   keterangan.  Lembar pratinjau: motion/resep/lembar.jpg (motion/resep/pratinjau.sh).
    node motion/kit/resep-kamera.js uji   → cek angka semua resep (tanpa browser) */
 (root => {

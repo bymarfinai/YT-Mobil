@@ -61,5 +61,14 @@
   "benda": "aset < mobil-sedan-87-bongkar",
   "gerak": "tripo:turunkan_oven",
   "besar": false
+ },
+ {
+  "kunci": "amblas|betis|aset < mobil-sedan-87-bongkar|tripo:turunkan_oven",
+  "no": 10,
+  "adegan": "amblas",
+  "bagian": "betis",
+  "benda": "aset < mobil-sedan-87-bongkar",
+  "gerak": "tripo:turunkan_oven",
+  "besar": true
  }
 ]
