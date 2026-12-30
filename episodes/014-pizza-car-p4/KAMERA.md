@@ -1,10 +1,10 @@
 # Kamera dan tampilan layar 014
 
-**Status: MENUNGGU PENILAIAN USER (30 Des 2026).** Enam resep di `motion/kit/resep-kamera.js`, tulisan layar di `motion/kit/layar-acara.js`, contoh jalan di `motion/episodes/uji-kamera/` (56,5 detik, semua gaya; kode contohnya `ep.src`). Angka yang sudah dipilih user nanti ditandai di sini.
+**Status: MENUNGGU PENILAIAN USER (30 Des 2026).** Enam resep di `motion/kit/resep-kamera.js`, tulisan layar di `motion/kit/layar-acara.js`, contoh jalan di `motion/episodes/uji-kamera/` (56,5 detik, semua gaya; kode contohnya `ep.src`).
 
 **Masukan user, putaran 1 (30 Des 2026):** drone kurang halus; timelapse terasa orangnya cuma menonton, sebaiknya zoom ke orang yang sedang kerja dan lompatan waktunya memakai matahari terbenam. Sudah dikerjakan di putaran 2 (bagian "Timelapse" dan `drone` di bawah).
 
-**Disetujui user (30 Des 2026), jangan diubah tanpa izin:** `drone` (masuk dan naik), timelapse close-up orang bekerja, dan lompatan waktu matahari terbenam, dengan setelan di `uji-kamera`. Gaya lain (dipanggul, zoom mendadak, CCTV, menempel, wawancara, slow motion) dan tulisan layar sudah dilihat user tanpa keberatan, tetapi belum disetujui secara tersurat. Barang genggam dan klip kerja pinjaman dinilai di chat Aset dan Gerak.
+**Semua disetujui user (30 Des 2026), jangan diubah tanpa izin:** enam resep kamera, timelapse close-up orang bekerja, lompatan waktu matahari terbenam, slow motion, dan tulisan layar, dengan setelan di `uji-kamera`. Barang genggam dan klip kerja pinjaman dinilai di chat Aset dan Gerak.
 
 ## Pasang di episode
 1. Kit: `drama, tentara, raih, resep-kamera, layar-acara` (lalu `bengkel` dan lainnya).
