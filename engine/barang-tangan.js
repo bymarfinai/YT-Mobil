@@ -64,7 +64,16 @@
     'jepit-aki-merah': { nama: 'Jepit aki merah', sikap: 'tegak', tebal: .02 },
     'jepit-aki-hitam': { nama: 'Jepit aki hitam', sikap: 'tegak', tebal: .02 },
     'struk-kuning': { nama: "Struk kuning Sal's Pizza", sikap: 'tegak', tebal: .008 },
-    'surat-peringatan': { nama: 'Surat peringatan', sikap: 'acung', tebal: .008 }
+    'surat-peringatan': { nama: 'Surat peringatan', sikap: 'acung', tebal: .008 },
+    /* 014 Six Hundred Pounds (gerak kerjanya membawa letak barang sendiri di meta.benda; sikap di sini untuk adegan biasa) */
+    'gerinda': { nama: 'Gerinda tangan', sikap: 'jinjing', tebal: .031 },
+    'stang-las': { nama: 'Stang las', sikap: 'jinjing', tebal: .018 },
+    'topeng-las': { nama: 'Topeng las bergagang', sikap: 'jinjing', tebal: .019 },
+    'kunci-momen': { nama: 'Kunci momen', sikap: 'jinjing', tebal: .0155 },
+    'botol-semprot': { nama: 'Botol semprot sabun', sikap: 'tegak', tebal: .019 },
+    'meteran': { nama: 'Meteran gulung', sikap: 'tegak', tebal: .024 },
+    'per-lama': { nama: 'Per lama', sikap: 'peluk', lebar: .06 },
+    'per-tebal': { nama: 'Per tebal', sikap: 'peluk', lebar: .06 }
   };
 
   /* ---------- siapa memegang apa ---------- (yang pertama = bawaan; tiap isi: [kanan] atau [kanan, kiri]) */

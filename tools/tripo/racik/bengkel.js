@@ -7,7 +7,10 @@
 window.__racik = window.__racik || {};
 (() => {
   const RK = window.__racik, PI = Math.PI, T3 = THREE;
-  const siap = () => { const K = __RK.siap(); K._hz0 = K.P('Hips').z; K._kr = [0, 0]; K._jr = {}; return K; };
+  const siap = () => {
+    if (!__RK._penuh) { __RK._penuh = 1; __RK.siap(); __RK.terap(__RK.diam); for (const k of ['tripo:idle', 'tripo:walk', 'tripo:sit']) if (typeof __K === 'undefined' || __K[k]) { const d = __RK.dur(k); for (let i = 0; i <= Math.ceil(d * 60); i++) __RK.pose(k, i / 60); } }   // semua pose bahan direkam SEBELUM tulang diutak-atik: pemutar klip tidak menulis ulang tulang yang nilainya tidak berubah, jadi sisa IK resep lain bisa ikut terekam
+    __RK.B.Hips.position.copy(__RK.pose('tripo:idle', 0)._h);   // terap() tidak mengembalikan letak pinggul (sisa duduk atau jongkok dari resep sebelumnya)
+    const K = __RK.siap(); K._hz0 = K.P('Hips').z; K._kr = [0, 0]; K._jr = {}; return K; };
   const q = Q => [Q.x, Q.y, Q.z, Q.w];
   const kotak = (u, p, w, o = {}) => ({ bentuk: 'kotak', u, p, w, ...o }), sil = (u, w, o = {}) => ({ bentuk: 'silinder', u, w, ...o });
   const gk = (u, w, nama, o = {}) => ({ bentuk: 'kotak', u, w, gerak: true, nama, uji: false, ...o }), gs = (u, w, nama, o = {}) => ({ bentuk: 'silinder', u, w, gerak: true, nama, uji: false, ...o });
@@ -93,8 +96,8 @@ window.__racik = window.__racik || {};
   // 4. Menarik meteran di bibir bagasi: ujung pita ditahan jari kiri, badan meteran (kanan) ditarik ke samping, dibaca, lalu kembali. 4 dtk
   RK.ukurMeteran = o => { const K = siap(), DUR = 4, ZB = .36, N = 9, tr1 = t => K.sst(.5, 1.5, t) * (1 - K.sst(3.2, 3.75, t)), Y = 1.0;
     const B = [...buntut(ZB), gk([.044, .08, .09], '#d8a520', 'genggam-meteran', { bingkai: 1 }), ...Array.from({ length: N }, () => gk([.06, .003, .022], '#efe2a0', 'pita', { ganti: 1 }))];
-    return rekam(K, DUR, (t, tr) => { const u = tr1(t), xR = K.mix(-.05, -.33, u), Pl = K.V(.15, .943, .435), s = badan(K, t, { turun: tr + .06, z: -.02, x: -.08 * u, condong: .48, guling: 0, yaw: -.16 * u, tapak: kuda(.17, .05) }); const baca = K.sst(1.5, 1.9, t) * (1 - K.sst(3, 3.4, t));
-      tegakkan(K, .48, [0, .35, .35]); kepala(K, .14 + .1 * baca, K.mix(0, -.38, u) , -.06 * baca);
+    return rekam(K, DUR, (t, tr) => { const u = tr1(t), xR = K.mix(-.09, -.34, u), Pl = K.V(.15, .943, .435), s = badan(K, t, { turun: tr + .06, z: -.02, x: -.08 * u, condong: .48, guling: 0, yaw: -.16 * u, tapak: kuda(.17, .05) }); const baca = K.sst(1.5, 1.9, t) * (1 - K.sst(3, 3.4, t));
+      tegakkan(K, .48, [0, .35, .35]); kepala(K, .06 + .08 * baca, K.mix(0, -.38, u) , -.06 * baca);
       telapak(K, 'Left', Pl.clone().add(K.V(0, .016, -.06)), K.V(0, -1, .1), K.V(-.25, 0, 1), { siku: [1, -.3, -.3], lekuk: .2, jempol: .75 }); const C = K.V(xR, Y, .41); pegang(K, 'Right', C, K.V(0, 1, 0), K.V(1, 0, .12), .024, { siku: [-1, -.25, -.45] });   // rumah meteran tegak, pita keluar ke +x (depan barang)
       const Q = Qb(K.V(0, 1, 0), K.V(1, 0, 0)), a = K.V(xR + .045, Y - .028, .41), e = K.V(Pl.x - .03, .95, .41), ps = []; const L = Math.max(0, e.x - a.x - .06); for (let i = 0; i < N; i++) { const f = i / (N - 1), x = a.x + .03 + L * f; ps.push([x, K.mix(a.y, e.y, f), .41, 0, 0, 0, 1]); }
       return { sisa: s, benda: [[], [], taruh(C, Q), ...ps] }; }, { benda: B }); };
@@ -108,8 +111,10 @@ window.__racik = window.__racik || {};
 
   const perB = (w = '#b8452f') => [gs([.06, .26], w, 'genggam-per-tebal', { bingkai: 1, uji: true, abaikan: 'Hand' })];
   // 6. Marv berjalan membawa per tebal seperti barang mahal: alasnya di telapak kanan, tangan kiri menjaga sisinya. Berulang
-  RK.bawaPer = o => { const K = siap(), Ts = 17 / 30, R0 = K.rencanaJalan({ Ts, d: .4, tinggi: .06 });
-    const r = K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], benda: perB() }, geser: t => [0, R0.v * t], pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y, h.z, .05 * sin(t, 2 * Ts), -.02]; },
+  // rata-rata letak pinggul satu putaran: klip jalan dipusatkan di titik 0, supaya letak alat di meta tetap cocok sesudah dipanggang (panggang-tokoh.cjs memusatkan klip yang meleset > 15 cm)
+  const tengahJalan = (R0, T) => { let m = 0; for (let i = 0; i < 24; i++) { const t = T * i / 24; m += R0.pinggulDi(t).z - R0.v * t; } return m / 24; };
+  RK.bawaPer = o => { const K = siap(), Ts = 17 / 30, R0 = K.rencanaJalan({ Ts, d: .4, tinggi: .06 }), Z0 = tengahJalan(R0, 2 * Ts);
+    const r = K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], benda: perB() }, geser: t => [0, R0.v * t + Z0], pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y, h.z, .05 * sin(t, 2 * Ts), -.02]; },
       atas: t => { const u = t / Ts, k = Math.floor(u), s = k % 2 ? 'Left' : 'Right'; return { tau: K.tauWalk(s, u - k), w: .45, wl: 0 }; },
       sesudah: (t, G) => { const C = pusatPer(K, t, R0, G); kepala(K, .02, -.1 + .05 * sin(t, 2 * Ts), .06); tanganPer(K, C); }, benda: (t, G) => { const C = pusatPer(K, t, R0, G); return [[C.x, C.y, C.z, 0, 0, 0, 1]]; } });
     r.catat = 'lengan kurang ' + (K._kr[0] * 100).toFixed(1) + ' cm'; return r; };
@@ -125,9 +130,9 @@ window.__racik = window.__racik || {};
   // 8. Memompa tuas dongkrak-lantai (panjang 1,14 m, poros 13,5 cm dari lantai): dua tangan bertumpuk di ujung tuas, badan ikut menekan. r_tuas.rotation.x = sudut − 0,838. Berulang 1,4 dtk
   const tuas = (K, th, Py, Pz, L) => { const u = K.V(0, Math.sin(th), -Math.cos(th)), P0 = K.V(0, Py, Pz); return { u, di: l => P0.clone().addScaledVector(u, l), c: P0.clone().addScaledVector(u, L / 2) }; };
   const turunNaik = (K, u) => u < .42 ? K.sst(0, .42, u) : 1 - K.sst(.5, 1, u);   // menekan cepat, balik pelan
-  RK.pompaDongkrak = o => { const K = siap(), T = 1.4, L = 1.14, PZ = .92, B = [gs([.0195, L], '#8d1f1a', 'tuas dongkrak', { uji: true, abaikan: 'Hand' }), kotak([.24, .12, .5], [0, .08, PZ + .28], '#8d1f1a', { nama: 'badan dongkrak' })];
-    return rekam(K, T, (t, tr) => { const d = turunNaik(K, (t % T) / T), th = K.mix(1.1, .84, d), S = tuas(K, th, .135, PZ, L), s = badan(K, t, { turun: tr + .02 + .13 * d, z: -.03 - .12 * d, condong: .24 + .4 * d, tapak: { Left: [.16, .1, .2], Right: [-.16, -.12, -.3] }, lutut: [.3, .25, 1] }); tegakkan(K, .5 * d, [0, .4, .4]); kepala(K, .04, -.1);
-      pegang(K, 'Right', S.di(L - .06), S.u, K.V(0, 0, 1), .0195, { siku: [-1, -.4, -.4] }); pegang(K, 'Left', S.di(L - .17), S.u, K.V(0, 0, 1), .0195, { siku: [1, -.5, -.3] });
+  RK.pompaDongkrak = o => { const K = siap(), T = 1.4, L = 1.14, PZ = .925, B = [gs([.0195, L], '#8d1f1a', 'tuas dongkrak', { uji: true, abaikan: 'Hand' }), kotak([.24, .12, .5], [0, .08, PZ + .28], '#8d1f1a', { nama: 'badan dongkrak' })];
+    return rekam(K, T, (t, tr) => { const d = turunNaik(K, (t % T) / T), th = K.mix(1.1, .9, d), S = tuas(K, th, .135, PZ, L), s = badan(K, t, { turun: tr + .02 + .14 * d, z: -.03 - .15 * d, condong: .24 + .24 * d, tapak: { Left: [.16, .1, .2], Right: [-.16, -.12, -.3] }, lutut: [.3, .25, 1] }); tegakkan(K, .5 * d, [0, .4, .4]); kepala(K, -.16, -.1);
+      pegang(K, 'Right', S.di(L - .06), S.u, K.V(0, 0, 1), .0195, { siku: [-1, -.05, 0] }); pegang(K, 'Left', S.di(L - .17), S.u, K.V(0, 0, 1), .0195, { siku: [1, -.05, 0] });
       return { sisa: s, benda: [[S.c.x, S.c.y, S.c.z, ...qArah(S.u)], []] }; }, { benda: B, jenis: 'siklus' }); };
 
   // 9. Memompa tuas derek-mesin (poros 1,13 m, gagang 64 cm dari poros) dengan tangan kanan, tangan kiri di pinggang, mata ke beban di atas. r_tuas.rotation.x = sudut − 0,203. Berulang 1,6 dtk
@@ -145,12 +150,12 @@ window.__racik = window.__racik || {};
 
   // 11. Mengangkat roda dari lantai ke depan perut: setengah jongkok, pegang dua sisi, berdiri. 2,8 dtk
   RK.angkatRoda = o => { const K = siap(), DUR = 2.8, B = RODA();
-    return rekam(K, DUR, (t, tr) => { const w = K.sst(.1, .55, t), n = K.sst(.75, 1.9, t), jd = K.sst(0, .55, t), C = K.V(0, K.mix(.345, .89, n), K.mix(.4, .29, n)), s = badan(K, t, { turun: tr, y: K.mix(K.mix(K.pinggulDiam, .47, jd), K.pinggulDiam - .03, n), z: K.mix(K.mix(0, -.13, jd), -.04, n), condong: K.mix(K.mix(0, .88, jd), -.1, n), tapak: { Left: [.18, 0, .35], Right: [-.18, 0, -.35] }, lutut: [.6, .3, 1] });
-      tegakkan(K, K.mix(.8 * jd, 0, n), [.1, .3, .3]); kepala(K, .1, .06); pegangRoda(K, C, w, K.mix(.35, 0, n)); return { sisa: s, benda: [[C.x, C.y, C.z, ...Rz], [C.x, C.y, C.z, ...Rz]] }; }, { benda: B }); };
+    return rekam(K, DUR, (t, tr) => { const w = K.sst(.02, .5, t), n = K.sst(.75, 1.9, t), jd = K.sst(.03, .58, t), C = K.V(0, K.mix(.345, .89, n), K.mix(.4, .285, n)), s = badan(K, t, { turun: tr, y: K.mix(K.mix(K.pinggulDiam, .47, jd), K.pinggulDiam - .03, n), z: K.mix(K.mix(0, -.13, jd), -.04, n), condong: K.mix(K.mix(0, .88, jd), -.1, n), tapak: { Left: [.18, 0, .35], Right: [-.18, 0, -.35] }, lutut: [.4, .3, 1] });
+      tegakkan(K, K.mix(.8 * jd, 0, n), [.1, .3, .3]); kepala(K, .1, .06); pegangRoda(K, C, w, K.mix(.55, 0, n)); return { sisa: s, benda: [[C.x, C.y, C.z, ...Rz], [C.x, C.y, C.z, ...Rz]] }; }, { benda: B }); };
 
   // 12. Berjalan membawa roda di depan perut, badan condong ke belakang menahan berat. Berulang
-  RK.bawaRoda = o => { const K = siap(), Ts = .6, R0 = K.rencanaJalan({ Ts, d: .3, tinggi: .05 }), C = (t, G) => { const h = R0.pinggulDi(t).sub(G); return K.V(h.x, h.y + .155 + .006 * sin(t, Ts), h.z + .325); };
-    const r = K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], benda: RODA() }, geser: t => [0, R0.v * t], pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y - .02, h.z, 0, -.12, .03 * sin(t, 2 * Ts)]; }, atas: t => { const u = t / Ts, k = Math.floor(u); return { tau: K.tauWalk(k % 2 ? 'Left' : 'Right', u - k), w: .3, wl: 0 }; },
+  RK.bawaRoda = o => { const K = siap(), Ts = .6, R0 = K.rencanaJalan({ Ts, d: .3, tinggi: .05 }), Z0 = tengahJalan(R0, 2 * Ts), C = (t, G) => { const h = R0.pinggulDi(t).sub(G); return K.V(h.x, h.y + .155 + .006 * sin(t, Ts), h.z + .325); };
+    const r = K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], benda: RODA() }, geser: t => [0, R0.v * t + Z0], pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y - .02, h.z, 0, -.12, .03 * sin(t, 2 * Ts)]; }, atas: t => { const u = t / Ts, k = Math.floor(u); return { tau: K.tauWalk(k % 2 ? 'Left' : 'Right', u - k), w: .3, wl: 0 }; },
       sesudah: (t, G) => { kepala(K, .12, .15); pegangRoda(K, C(t, G), 1, 0); }, benda: (t, G) => { const c = C(t, G); return [[c.x, c.y, c.z, ...Rz], [c.x, c.y, c.z, ...Rz]]; } }); r.catat = 'lengan kurang ' + (K._kr[0] * 100).toFixed(1) + ' cm'; return r; };
 
   // 13. Memasang per di dudukan suspensi: berlutut satu kaki, per diangkat tegak dari bawah, didorong masuk, lalu diputar mengunci. 3,6 dtk
@@ -168,13 +173,13 @@ window.__racik = window.__racik || {};
 
   const OVEN = (o = {}) => gk([1.24, 1.37, .53], '#b4583a', 'oven', { uji: true, abaikan: 'Hand', ...o });
   // 15. Menuntun oven yang tergantung (dasarnya 1 m di atas lantai): berjalan pelan, dua telapak menahan sisinya. Berulang
-  RK.tuntunOven = o => { const K = siap(), Ts = .8, R0 = K.rencanaJalan({ Ts, d: .22, tinggi: .055 }), ZF = R0.pinggulDi(.4).z - R0.v * .4 + .4, ay = t => .012 * sin(t, 2 * Ts);
-    const r = K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], benda: [OVEN()] }, geser: t => [0, R0.v * t], pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y, h.z, 0, .12]; }, atas: t => { const u = t / Ts, k = Math.floor(u); return { tau: K.tauWalk(k % 2 ? 'Left' : 'Right', u - k), w: .35, wl: 0 }; },
+  RK.tuntunOven = o => { const K = siap(), Ts = .8, R0 = K.rencanaJalan({ Ts, d: .22, tinggi: .055 }), Z0 = tengahJalan(R0, 2 * Ts), ZF = R0.pinggulDi(.4).z - R0.v * .4 - Z0 + .4, ay = t => .012 * sin(t, 2 * Ts);
+    const r = K.jalan({ DUR: 2 * Ts, kaki: R0.kaki, meta: { jenis: 'siklus', laju: [0, 0, +(R0.v * 2 * Ts).toFixed(4)], benda: [OVEN()] }, geser: t => [0, R0.v * t + Z0], pinggul: t => { const h = R0.pinggulDi(t); return [h.x, h.y, h.z, 0, .12]; }, atas: t => { const u = t / Ts, k = Math.floor(u); return { tau: K.tauWalk(k % 2 ? 'Left' : 'Right', u - k), w: .35, wl: 0 }; },
       sesudah: (t, G) => { kepala(K, -.28, .1 * sin(t, 2 * Ts)); for (const sd of ['Left', 'Right']) { const sg = sd === 'Left' ? 1 : -1; telapak(K, sd, K.V(sg * .2, 1.13 + .01 * sg, ZF + ay(t)), K.V(0, 0, 1), K.V(-sg * .2, 1, 0), { siku: [sg, -.9, -.2], lekuk: .1 }); } }, benda: t => [[0, 1.0 + .685, ZF + .265 + ay(t), 0, 0, 0, 1]] }); r.catat = 'lengan kurang ' + (K._kr[0] * 100).toFixed(1) + ' cm'; return r; };
 
   // 16. Mengarahkan oven turun ke bagasi: dua telapak di sisinya mengikuti turun 40 cm, lalu tersentak waktu mendarat dan mobil amblas. 4 dtk
   RK.turunkanOven = o => { const K = siap(), DUR = 4, Y = t => 1.0 - .42 * K.hermite([[0, 0], [.3, .02], [2.7, 1], [4, 1]], 1, t), am = t => .07 * K.sst(2.62, 2.8, t) - .02 * Math.exp(-(t - 2.8) * 4) * Math.sin((t - 2.8) * 16) * (t > 2.8 ? 1 : 0);
-    const B = [OVEN()]; return rekam(K, DUR, (t, tr) => { const n = K.sst(.3, 2.7, t), j = puls(t, [2.78], .09), s = badan(K, t, { turun: tr + .02 + .15 * n + .03 * j, z: -.02 - .012 * j + .03 * n, condong: .08 - .05 * n - .04 * j, tapak: kuda(.17, .1) }); kepala(K, -.25 + .02 * n, .4 * n + .05 * sin(t, 2)); const y = Y(t) - am(t);
+    const B = [OVEN()]; return rekam(K, DUR, (t, tr) => { const n = K.sst(.3, 2.7, t), j = puls(t, [2.78], .09), s = badan(K, t, { turun: tr + .02 + .15 * n + .03 * j, z: -.02 - .012 * j + .03 * n, condong: .1 - .05 * n - .01 * j, tapak: kuda(.17, .1) }); kepala(K, -.25 + .02 * n, .4 * n + .05 * sin(t, 2)); const y = Y(t) - am(t);
       for (const sd of ['Left', 'Right']) { const sg = sd === 'Left' ? 1 : -1; telapak(K, sd, K.V(sg * .2, y + K.mix(.18, .39, n), .39), K.V(0, 0, 1), K.V(-sg * .2, 1, 0), { siku: [sg, -.9, -.2], lekuk: .1 }); } return { sisa: s, benda: [[0, y + .685, .655, 0, 0, 0, 1]] }; }, { benda: B }); };
 
   // 17. Berdiri di bawah oven, menengadah melongo, tangan setengah terangkat menunjuk ke atas sebentar. Berulang 4 dtk
@@ -214,8 +219,8 @@ window.__racik = window.__racik || {};
   const bagasi = ZB => [...buntut(ZB)];
   // 22. Menyemprot sabun ke selang gas di balik bibir bagasi (0,04; 0,93; ZB+0,065): botol di tangan kanan, pelatuk ditekan tiga kali, tangan kiri di bibir bagasi, kepala mendekat mencari gelembung. Berulang 2,4 dtk
   RK.semprotSabun = o => { const K = siap(), T = 2.4, ZB = .5, B = [...bagasi(ZB), gs([.019, .05], '#e8eef0', 'genggam-botol-semprot', { bingkai: 1 }), gs([.043, .18], '#9fd3e0', 'badan botol', { ganti: 1 }), gk([.028, .04, .1], '#d23a2e', 'kepala semprot', { ganti: 1 }), gs([.01, .16], '#1c1c1e', 'selang gas')];
-    return rekam(K, T, (t, tr) => { const e = puls(t, [.3, .65, 1.0], .06), li = K.sst(1.2, 1.6, t) * (1 - K.sst(2.0, 2.35, t)), s = badan(K, t, { turun: tr + .05, z: -.02, condong: .4 + .1 * li, yaw: .08, tapak: kuda(.16, .1) }); kepala(K, .16, .02, .16 * li);
-      const C = K.V(-.07, 1.0 + .02 * li, .35 - .008 * e), a = K.V(0, 1, .42 - .06 * e).normalize(), d = K.V(.2, -.42, 1), Q = Qb(a, d); pegang(K, 'Right', C, a, d, .019 - .002 * e, { siku: [-1, -.7, -.3] }); telapak(K, 'Left', K.V(.22, .964, ZB + .03), K.V(0, -1, 0), K.V(.1, 0, 1), { siku: [1, -.4, -.4], lekuk: .2, jempol: .75 });
+    return rekam(K, T, (t, tr) => { const e = puls(t, [.3, .65, 1.0], .06), li = K.sst(1.2, 1.6, t) * (1 - K.sst(2.0, 2.35, t)), s = badan(K, t, { turun: tr + .05, z: -.02, condong: .4 + .1 * li, yaw: .08, tapak: kuda(.16, .1) }); tegakkan(K, .4, [0, .35, .35]); kepala(K, .08, .02, .1 * li);
+      const C = K.V(-.08, .985 + .02 * li, .36 - .008 * e), a = K.V(0, 1, .42 - .06 * e).normalize(), d = K.V(.2, -.42, 1), Q = Qb(a, d); pegang(K, 'Right', C, a, d, .019 - .002 * e, { siku: [-1, -.7, -.3] }); telapak(K, 'Left', K.V(.22, .964, ZB + .03), K.V(0, -1, 0), K.V(.1, 0, 1), { siku: [1, -.4, -.4], lekuk: .2, jempol: .75 });
       return { sisa: s, benda: [[], [], taruh(C, Q), taruh(C, Q, [0, -.1, 0]), taruh(C, Q, [0, .048, .013]), [.04, .93, ZB + .15, 0, 0, Math.SQRT1_2, Math.SQRT1_2]] }; }, { benda: B, jenis: 'siklus' }); };
 
   // 23. Menjepit kabel aki ke terminal oven, dari samping mobil: jepit merah (kiri) dulu, lalu jepit hitam (kanan); tersentak kecil waktu tersambung. 3,2 dtk, berakhir ditahan

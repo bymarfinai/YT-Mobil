@@ -341,6 +341,15 @@ Diminta user sesudah kelompok 1–7 disetujui. Resep `tools/tripo/racik/tolong.j
 - Uji 27 Des 2026: 15 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, 59, 66, 74, dan 99. Tokoh 4 (`opa`) masih kena di tiga klip: barang gantung di pinggangnya menembus peti `balut_b` (11 cm) dan kursi `kemudi_a` (4 cm), dan menyentuh tepi geladak di `tarik_air_b` (2 cm). Di adegan, pakai tokoh lain untuk peran itu atau sembunyikan barangnya. Kursi dan peti dibuat dangkal (30 cm) dan memakai `meta.jok` dengan `jokMaks: .14` (galeri boleh mengangkat tokoh tebal sampai 14 cm, bawaannya 7 cm), supaya paha dan betis tokoh tebal tidak ambles. Klip lama (`salaman_a`, `serah_terima_a`, `bopong_a`, `memapah_a`, `angkat_peti_a`, `naik_jip`, `berkuda`) diuji ulang sesudah galeri bisa memutar banyak pasangan, dan hasilnya sama seperti sebelumnya.
 - Batasan: benda masih kotak, silinder, dan bola (pintu, kuas, dahan, pisau cukur, roda kemudi; pakai aset seukuran di titik yang sama). Perban tidak ikut memanjang saat dililit, dan cat tidak menempel di dinding.
 
+### Kelompok 9: gerak bengkel 014 (30 Des 2026, BELUM disetujui user)
+Resep `tools/tripo/racik/bengkel.js`, kelompok galeri `naskah`, 28 klip. Daftar lengkap, letak alat, dan titik sasaran: `episodes/014-pizza-car-p4/GERAK.md`.
+
+- Genggaman baru `pegang()` (menggenggam gagang) dan `telapak()` (menempel di permukaan) menekuk jari ke arah telapak. `K.genggam()` lama menekuk ke samping; klip lama yang sudah disetujui tidak diubah.
+- `meta.benda` punya tanda baru: `bingkai: 1` = letak barang mengikuti kontrak `genggam-*` (titik 0 = genggaman), jadi GLB aslinya bisa dipasang langsung; `ganti: 1` = bentuk pengganti yang disembunyikan kalau GLB dipasang.
+- Klip jalan berulang harus berpusat di titik 0 (`tengahJalan`). Kalau tidak, `panggang-tokoh.cjs` menggesernya dan alat tertinggal 27–51 cm dari tangan.
+- `siap()` di `bengkel.js` merekam semua pose bahan dan mengembalikan pinggul ke pose dasar dulu. Tanpa itu sisa pose resep sebelumnya ikut terbawa dan hasil klip bergantung urutan pembuatan.
+- `tools/tripo/racik/lembar.cjs` membuat lembar pose berurutan dengan tokoh dan GLB asli.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
