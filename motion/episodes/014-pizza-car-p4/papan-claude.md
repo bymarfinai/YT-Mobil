@@ -1,4 +1,4 @@
-# Papan 014 (akhir tahap 1, dinilai sendiri dari lembar potret, bukan juri)
+# Papan 014 (akhir tahap 2, dinilai sendiri dari lembar gerak, bukan juri)
 
-Terkuat: 1 percikan, 8 kait derek, 9 Dex di bawah oven, 11 muka Rico, 16 api, 17 muka oranye.
-Terlemah: 10 CCTV (oven turun terlalu kecil dan buram), 7 rangka diturunkan (jauh, separuh bawah layar kosong), 18 drone (titik api kecil, kru dan mobil di tepi), 5 per tebal terpotong tepi layar. Rinciannya di `lanjut.md`.
+Terkuat: 1 percikan, 7 senja sampai las, 8 kait derek, 9 Dex di bawah oven, 10 oven mendarat, 16 api, 17 muka oranye.
+Terlemah: 15 tombol (jauh di akhir, orang nyaris diam), 13 curhat (satu sudut, awal mirip akhir), 3 ukur (awalnya terlalu dekat), 4 bemper (Dex dari belakang). Rinciannya di `lanjut.md`.

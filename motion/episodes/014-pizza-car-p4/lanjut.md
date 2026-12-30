@@ -1,24 +1,24 @@
-# 014 The Pizza Car P4: catatan lanjut (akhir tahap 1, 30 Des 2026)
+# 014 The Pizza Car P4: catatan lanjut (akhir tahap 2, 30 Des 2026)
 
-18 adegan sudah jadi bentuk kasar. Belum: detail, suara, gerbang GAGAL/LEMAH, pratinjau. Di container baru: PANDUAN §1, `motion/tools/siapkan.sh 014-pizza-car-p4`, `python3 motion/tools/ep-urai.py 014-pizza-car-p4`.
+Pratinjau privat sudah dikirim, menunggu penilaian user. Revisi di container baru: PANDUAN §1, `motion/tools/siapkan.sh 014-pizza-car-p4`, `python3 motion/tools/ep-urai.py 014-pizza-car-p4`, ubah `ep.src`, `intip.sh`, gerbang, `bangun-pub.py`, `simpan.sh`. Suara: `PLAFON=.85 motion/tools/suara.sh 014-pizza-car-p4` (tanpa PLAFON ada satu titik pecah).
 
-## Hasil cek tahap 1
-- `ukur-ruang`: 9 dari 9 MUAT, badan 100%. `cek-alur`: cocok.
-- `cek-tembus` cara ketat: NEMBUS 0. Sisa: KAKU (Lou menggerinda, Dex menahan napas di tombol: sengaja; penonton di belakang), SELIP di pergantian potongan (27,6; 38,3; 69,0), telapak montir 17 cm di atas lantai waktu berlutut (28,3).
-- Jalur jalan terhadap dinding, gerai, dan panggung: bersih.
+## Hasil cek
+- Gerbang: GAGAL 0 di putaran kedua. Putaran pertama 2: bahan jendela senja baru disiapkan waktu main (sekarang di `window.PANAS`), dan resep `drone` tercatat di adegan 17 (jalurnya memang mulai 83,5; `b` jadi 90,6).
+- `cek-tembus` cara ketat: NEMBUS 0. Suara: dialog di atas efek median 14,9 dB, 3 dari 66 kata di bawah 0 dB, 0 titik pecah.
+- LEMAH 8 (user yang memutuskan): 1 dan 5 Lou nyaris diam (menggerinda; berdiri di belakang Marv); 8 `angkat` dan 13 `curhat` awal mirip akhir; 14 satu montir latar diam; 15 `tombol` yang bergerak terutama kamera, Dex menahan napas; 18 `naik` hanya kamera (dua adegan terakhir ini disengaja).
+- Dilihat sendiri, belum dibetulkan: awal `ukur` ±0,7 dtk terlalu dekat ke tangan; Dex dari belakang ±2,3 dtk di `bemper`.
 
-## Untuk tahap 2
-- 10 `amblas`: CCTV lebih dekat, oven dan buntut mobil harus terbaca; pantulannya belum dilihat bergerak.
-- 7 `lompat` (38,3–40,9): lebih dekat, bekas las membara harus kelihatan.
-- 18 `naik`: jalur drone, api lebih jelas, mobil di tengah.
-- 5 `marv`: geser kamera, per tebal jangan terpotong.
-- 6: roda ditarik lepas (28–29,4) belum dicek geraknya. 14: gelembung sabun nyaris tidak kelihatan.
-- 16: gerak lambat dan lampu mobil yang meredup belum dilihat bergerak.
-- Suara: efek dan musik yang disetujui belum dicampur. Musik montase mulai sesudah 25,7 dtk.
-- Ukuran berkas besar (GLB 35 MB, orang 24 MB): kelancaran di HP belum dicoba.
+## Belum dicek
+- Kelancaran di HP (63 MB), bunyi didengar telinga orang, syarat pakai komersial ElevenLabs Starter.
 
 ## Yang diputuskan
+- Lima adegan lemah tahap 1 (5, 7, 10, 14, 18) dibetulkan atas permintaan user 30 Des 2026.
 - Rangka dilas di atas kuda-kuda di pojok las, lalu diturunkan ke bagasi selagi membara.
 - Kuda-kuda, batang sambungan soket, pita meteran berangka, dan kepala baut = bentuk sederhana di `ep.src`.
 - 12 `kunci` memakai kamera baru, bukan `aksiMenempel`: menempel di kunci membuat gambarnya membingungkan.
-- `EP.langsungTerang` baru di `motion/kit/seri.js`: gambar pertama tidak memudar dari hitam. Bawaannya tetap memudar.
+- `EP.langsungTerang` di `motion/kit/seri.js`: gambar pertama tidak memudar dari hitam.
+
+## Alat
+- Dipanen: `motion/kit/realita.js` (percikan, asap tipis, busa sabun, hentakan kamera, langit senja; belum dicoba dari kit), `desir_kamera` dan `rekaman_musik` di `motion/kit/racikan.py`, 13 nama gerak di `katalog/nama.json`.
+- Khusus episode, tidak dipanen: rekaman alat (`REK`), derek, pita meteran, pencahayaan mobil, daftar adegan.
+- `layar-acara.js`: jam sempat menulis 24:00 sekejap sebelum MIDNIGHT, sudah dibetulkan. `bangun-pub.py`: keterangan halaman masih menyebut seri lain, sudah diganti.

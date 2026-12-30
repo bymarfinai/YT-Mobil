@@ -29,6 +29,8 @@ Draf 1, 30 Des 2026, waktunya dari `giliran.json` versi ElevenLabs (`claude/014-
 | 17 | lou: Oven works. Car doesn't. | muka bereaksi | muka kru oranye | tangan yang terangkat turun satu per satu, kamera bergeser dari Dex ke Lou | 5,0 | dipanggul menyusuri kru, berhenti di Lou | - | kru bersorak → kru lemas | muka Lou oranye, mobil gelap di sampingnya | panggulIkut | - |
 | 18 | — | senyap | satu titik api | kamera naik lurus ke atap, kru mengecil, lalu diam | 3,0 | drone di atas bagasi, naik ke rangka atap | - | senyap | titik api kecil di tengah studio gelap | drone | - |
 
+Dilihat besar, awal dan akhir (tahap 2, 30 Des 2026): 1 ✓ 2 ✓ 3 ✓ 4 ✓ 5 ✓ 6 ✓ 7 ✓ 8 ✓ 9 ✓ 10 ✓ 11 ✓ 12 ✓ 13 ✓ 14 ✓ 15 ✓ 16 ✓ 17 ✓ 18 ✓
+
 | Orang | Adegan | Gerak | Tempat | Yang dipegang / di dekatnya |
 |---|---|---|---|---|
 | lou | 1 | gerinda | luas: sisi kiri bagasi | gerinda |

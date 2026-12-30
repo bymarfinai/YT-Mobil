@@ -126,7 +126,7 @@ const BIDIKAN = [
   [72.3, RK.mundurUngkap({a: 72.3, b: 76.7, detail: t => VL([-2.7, 1.13, -.53], [-3.35, 1.2, -.7], sst(73, 75.5, t)), arah: [-.60, .12, .79], jarak: [.42, 5.2], cepat: 1, fov: [44, 55], naik: .1})],
   [76.7, rel([[76.7, [-3.5, 1.42, 3.5], [-3.15, 1.26, -.6], 46], [79.6, [-3.75, 1.38, 3.3], [-3.5, 1.28, -.6], 50], [82, [-3.4, 1.5, 3.9], [-3.0, 1.2, -.6], 54]])],
   [82, RK.panggulIkut({a: 82, b: 87, orang: t => { const k = sst(83.0, 84.1, t); return [LP(-3.62, -4.35, k), .1, LP(-.62, -1.5, k)]; }, mata: 1.4, letak: [.55, 1.42, 2.3], letak2: [.9, 1.42, 2.15], fov: [44, 38]})],
-  [87, RK.drone({a: 83.5, b: 90, lintasan: [[-7.0, 3.2, .9], [-6.7, 4.8, .75], [-6.1, 7.6, .5], [-5.4, 11.4, .25]], lihat: [[-2.7, 1.1, 0], [-2.6, 1.1, 0], [-2.3, 1.0, 0], [-1.9, .9, 0]], fov: [54, 48]})]];
+  [87, RK.drone({a: 83.5, b: 90.6, lintasan: [[-7.0, 3.2, .9], [-6.7, 4.8, .75], [-6.1, 7.6, .5], [-5.4, 11.4, .25]], lihat: [[-2.7, 1.1, 0], [-2.6, 1.1, 0], [-2.3, 1.0, 0], [-1.9, .9, 0]], fov: [54, 48]})]];
 const _bd = bidikanDari(BIDIKAN), _ck = {t: -1};
 BIDIK = t => { if (_ck.t === t && _ck.siap) return _ck.B; siapGerak(t); return _bd(t); };
 /* benda yang ditempeli kamera ditaruh lebih dulu */
@@ -150,6 +150,7 @@ const U_SENJA = {k: {value: 0}, t: {value: 0}}, SENJA = new THREE.Group(); DUNIA
   const tn = tambah(new THREE.CircleGeometry(395, 48), mStd('#34323a', .95), 0, -.05, 0, SENJA); tn.rotation.x = -PI / 2; tn.receiveShadow = false; }
 const JNDL = [...[-7.5, -2.5, 2.5, 7.5].map(z => [-15.09, z, -PI / 2]), [10.09, -12.5, 0], [10.09, 12.5, 0]].map(([a, b, ry]) => { const m = tambah(new THREE.PlaneGeometry(3.5, 1.42), new THREE.MeshBasicMaterial({color: C('#FFC36A'), transparent: true, opacity: 0, side: THREE.DoubleSide}), ry ? a : b, 6.6, ry ? b : a, SENJA); m.rotation.y = ry; m.castShadow = false; return m; });
 const jendelaSenja = t => JNDL.forEach((m, i) => { const k = sst(34.35 + .17 * i, 34.42 + .17 * i, t); m.material.opacity = k; m.visible = k > .01; if (k > .01) SPR.push([m.position.x + (m.rotation.y ? -.3 : 0), 6.6, m.position.z + (m.rotation.y ? 0 : .3)], 5.2, 2.6, '#FFB050', .13 * k, 1.5); });
+window.PANAS = [34.6, 35, 38.5, 53.5, 69.5, 70.6, 81.9]; // detik sesudah potongan di dalam adegan: ikut disiapkan sebelum putar (bangun-pub.py)
 const JAMK = [[0, 17], [18.5, 17.3], [25.8, 17.5], [33, 18.8], [35.7, 20.2], [40.9, 21], [50.5, 22], [58.9, 22.5], [67, 23.6], [72.3, 23 + 50 / 60], [76.7, 23 + 55 / 60], [81.4, 24], [90, 24]];
 const SORE = new Set(['percik', 'lega', 'ukur', 'bemper', 'marv', 'bongkar', 'lompat']);
 /* lampu mobil: hidup sesudah kabel terpasang, redup lalu padam sesudah oven menyala */

@@ -118,5 +118,5 @@ h = h.replace("const go=ev=>{if(tap.disabled)return;ev&&ev.preventDefault&&ev.pr
 if EXTRA: h = re.sub(r'</title>', f' {EXTRA}</title>', h, count=1)
 if 'claude:search' not in h:
     t = re.search(r'<title>(.*?)</title>', h).group(1)
-    h = h.replace('</title>', f'</title>\n<meta name="claude:search" content="{t}. Video animasi vertikal 3D sinematik seri Opa Jenderal dengan narasi, efek suara, dan subtitle per kata. Ketuk untuk memutar.">', 1)
+    h = h.replace('</title>', f'</title>\n<meta name="claude:search" content="{t}. Video animasi vertikal 3D acara modifikasi mobil Bolt by Midnight dengan dialog, efek suara, dan subtitle per kata. Ketuk untuk memutar.">', 1)
 OUT.parent.mkdir(parents=True, exist_ok=True); OUT.write_text(h); print(OUT, OUT.stat().st_size)
