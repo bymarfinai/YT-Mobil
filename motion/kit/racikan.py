@@ -9,7 +9,7 @@ Angka tiap lapis disalin dari episodenya (nomor di keterangan); hanya waktu, ker
 Dengarkan dulu: halaman pratinjau dari motion/resep/pratinjau-suara.py. Cari: node katalog/katalog.cjs cari --jenis suara <kata>."""
 from suara import *
 from suasana import lonceng_baja, dalamair, rms
-from bahan import tembus_pelat, derit_baja, derit_engsel, derit_kayu, seret, teriakan, gumam_orang, langkah_regu, _bentur, _pantul, _badan, _gesek, _butir, _ruang, _geser_baut, _ban, _keramik, _KAIN   # bahan generasi kedua (sesudah penilaian user 27 Des)
+from bahan import tembus_pelat, derit_baja, derit_engsel, derit_kayu, seret, teriakan, gumam_orang, langkah_regu, _bentur, _pantul, _badan, _gesek, _butir, _ruang, _geser_baut, _lekat, _ban, _keramik, _KAIN   # bahan generasi kedua (sesudah penilaian user 27 Des)
 
 # ---------- ledakan, tembakan, peluru ----------
 def bom_jatuh(C, t, v=1., p=0., b=1, besar=1.3): v *= .64; C(t - .62, siul(.60, b), .20 * v, p); C(t, ledak(b + 1, besar), v, p, .18, 'bom jatuh'); C(t, gedebuk(b + 2, 46, .28), v * .6, p); C(t + .25, gemericik(1.3, b + 3, 30), .22 * v, p)   # 048: bom atau peluru meriam jatuh: siulan, ledakan, puing berjatuhan
@@ -165,3 +165,79 @@ def semburan_api(C, t, v=1., b=1, d=2.):  # 011: gas menyala sekaligus (WHOOMP):
     C(t - .16, tutup(saring(der(.16, b), 300, 3000, 1) * np.linspace(0, 1, N(.16)) ** 2, .01, .01), .35 * v, 0, .1, 'gas tersedot'); C(t, ledak(b + 1, .9, .55), v, 0, .25, 'WHOOMP'); C(t, gedebuk(b + 2, 44, .35), .9 * v); C(t + .05, tutup(np.tanh(2 * coklat(d, b + 3, 700)) * lambat(d, b + 4, 12, .5, 1), .08, .5), .42 * v, 0, .15, 'gemuruh api')
 def mobil_amblas(C, t, v=.9, p=0., b=1): C(t, gedebuk(b, 52, .24), v, p, .15, 'oven jatuh ke bagasi'); C(t, _bentur(b + 1, 170, 22, 36, .06, 1., .8), .8 * v, p, .15); C(t + .05, derit_baja(.9, b + 2, 46), .55 * v, p, .12, 'per berderit'); C(t + .28, gedebuk(b + 3, 70, .12), .45 * v, p, .1); bata_jatuh(C, t + .15, .16 * v, b + 4, 5)   # 011: oven bata jatuh ke bagasi, buntut mobil turun
 def angka_uang(C, t, v=.3, p=-.3, b=1): C(t, denting(b, (2090, 4180, 6270), .10), v, p, .12, 'uang keluar'); C(t + .09, denting(b + 1, (2790, 5580), .22), .9 * v, p, .16); C(t, _bentur(b + 2, 900, 9, 12, .012, .7), .4 * v, p, .06)   # 011: angka uang di layar berkurang
+
+# ---------- bengkel dan studio (014, 30 Des 2026) ----------
+def gerinda(C, a, z, v=.45, p=0., b=1, tekan=None):  # 014: gerinda tangan memotong besi: motor melengking, piringan menggigit, percikan berhamburan; tekan = [(mulai, selesai)] detik piringan menempel di besi
+    d = z - a; t = T(d); tekan = [(a + .35, z - .35)] if tekan is None else tekan; m = np.zeros(N(d))
+    for q, r in tekan: m[N(max(0, q - a)):N(max(0, r - a))] = 1
+    w = N(.05); m = np.convolve(m, np.hanning(w) / np.hanning(w).sum(), 'same'); naik = np.clip(t / .30, 0, 1) ** .6 * np.clip((d - t) / .30, 0, 1) ** .5; f = 410 * (.25 + .75 * naik) * (1 - .17 * m * lambat(d, b, 6, .6, 1)); f = np.maximum(20, f)
+    motor = np.tanh(1.6 * sum(nada(f * k, fase=k) / k ** .8 for k in (1, 2, 3, 5, 7, 11))) * naik; gigit = saring(der(d, b + 1), 1700, 9500, 1) * (.65 + .35 * np.sin(TAU * np.cumsum(f * .25) / SR)) * lambat(d, b + 2, 24, .45, 1); badan = reso(der(d, b + 3), [640, 1130, 1980, 3150, 4700], 14) * lambat(d, b + 4, 17, .3, 1)
+    C(a, tutup(norm(.30 * norm(motor) + m * (.62 * norm(gigit) + .55 * norm(badan))), .01, .04), v, p, .12, 'gerinda'); C(a, tutup(norm(saring(_butir(d, b + 5, 260, m), 2600, 12000, 1)), .01, .05), .34 * v, p * .5, .1, 'percikan')
+    for i, (q, r) in enumerate(tekan): C(q, _bentur(b + 9 + i, 950, 9, 16, .02, 1.), .5 * v, p, .1)
+def baut_karatan(C, t, v=.6, p=0., b=1, n=3):  # 014: baut karatan dipaksa: berderit tersangkut-sangkut, KRAK, lalu berputar lepas dan jatuh berdenting
+    for i in range(n): C(t + .42 * i, tutup(norm(_lekat(.30, b + i, 95 + 25 * i, _badan(b + 3, 430, 11, 24, .030), .5, .9)), .01, .04), (.45 + .15 * i) * v, p, .1, '' if i else 'baut karatan')
+    k = t + .42 * n; C(k, _bentur(b + 20, 520, 14, 26, .045, 1., .6), v, p, .12, 'KRAK baut lepas'); [C(k + .16 + .085 * i, _geser_baut(b + 30 + i, .05), .26 * v, p, .06) for i in range(4)]
+    C(k + .66, _pantul(b + 40, lambda s: _bentur(s, 1900, 5, 10, .05, .7, 0, .9), 4, .13, .62, .55), .42 * v, p + .1, .14, 'baut jatuh')
+def bagasi_lepas(C, t, v=.75, p=0., b=1):  # 014: tutup bagasi terangkat utuh: seal lengket lepas, engsel berderit sebentar, pelat lebar bergoyang wob-wob
+    C(t, tutup(norm(saring(_butir(.28, b, 900, np.linspace(.3, 1, N(.28))), 250, 4200, 1)), .01, .02), .40 * v, p, .08, 'karet pintu lepas'); C(t + .02, derit_engsel(.26, b + 1, 120), .55 * v, p, .1); C(t + .27, _bentur(b + 2, 190, 20, 34, .11, .9, .8), .85 * v, p, .16, 'tutup bagasi lepas')
+    d = 1.5; u = T(d); f = 74 * (1 + .16 * np.sin(TAU * 3.1 * u) * np.exp(-u / .8)); pelat = sum(nada(f * k, fase=k * 1.3) / k ** .55 for k in (1, 2.31, 3.9, 5.2, 7.7, 11.3)) * (.35 + .65 * np.abs(np.sin(TAU * 3.1 * u))) * turun(d, .48, .03); C(t + .30, norm(saring(pelat, 60, 2600, 1)), .60 * v, p, .14, 'pelat bergoyang')
+def ngiik_per(C, t, v=.6, p=0., b=1, d=.75, lepas=.55):  # 014: NGIIK: per tua ditekan (nada naik), ditahan sebentar, lalu kembali (nada turun dan lebih pelan); d = lama menekan
+    for i, (s, L, f0, f1, k) in enumerate(((0, d, 330, 760, 1.), (d + .18, lepas, 640, 300, .6))):
+        u = T(L) / L; f = f0 * (f1 / f0) ** (u ** .8) * (1 + .035 * lambat(L, b + i, 14, -1, 1)); s1 = np.tanh(1.8 * sum(nada(f * h, fase=h) / h ** .9 for h in (1, 2, 3, 4, 6))) * (.35 + .65 * lambat(L, b + 5 + i, 34, 0, 1)); s2 = _lekat(L, b + 9 + i, 58, _badan(b + 3, 260, 12, 26, .05), .4, .6)
+        C(t + s, tutup(norm(.75 * norm(saring(s1, 280, 4800, 1)) + .5 * s2) * np.sin(PI_ * np.clip(u, 0, 1) ** .7) ** .5, .03, .06), k * v, p, .12, '' if i else 'NGIIK per tua')
+    C(t + d + .02, gedebuk(b + 20, 92, .05), .30 * v, p, .08)
+def dongkrak_pompa(C, t, v=.5, p=0., b=1, n=4, jeda=.46):  # 014: dongkrak buaya dipompa: tuas berdecit turun, klek katup, minyak terdorong, beban naik sedikit; jeda = detik antar pompa
+    for i in range(n):
+        q = t + jeda * i; r = 1 + .04 * i; C(q, derit_engsel(.15, b + i, 210 * r), .45 * v, p, .08, '' if i else 'dongkrak dipompa'); C(q + .04, tutup(saring(der(.17, b + 20 + i), 260 * r, 1500 * r, 1) * np.hanning(N(.17)), .01, .02) * 1.2, .35 * v, p, .06)
+        C(q + .19, _bentur(b + 40 + i, 300 * r, 15, 26, .035, .9, .5), .85 * v, p, .1); C(q + .22, _lekat(.16, b + 60 + i, 38, _badan(b + 5, 130, 16, 26, .06), .4, .5), .28 * v, p, .1); C(q + .19 + jeda * .5, _bentur(b + 80 + i, 720, 8, 14, .014, .7), .30 * v, p, .08)
+def roda_lepas(C, t, v=.7, p=0., b=1):  # 014: roda dicopot: pelek bergeser dari tromol, ban jatuh berat dan memantul dua kali, dop bergetar
+    C(t, seret(.36, b, 'logam', .6) * np.linspace(.4, 1, N(.36)), .75 * v, p, .08, 'roda ditarik'); C(t + .35, _bentur(b + 1, 240, 17, 28, .06, .8, .4), .55 * v, p, .1)
+    for i, (s, k) in enumerate(((.72, 1.), (1.06, .5), (1.26, .24))): C(t + s, gedebuk(b + 3 + i, 78 + 10 * i, .085), k * v, p, .12, '' if i else 'ban jatuh'); C(t + s, tutup(saring(der(.12, b + 8 + i), 180, 900, 1) * turun(.12, .03, .002), .001, .03), 1.4 * k * v, p, .1); C(t + s + .004, _bentur(b + 12 + i, 330, 12, 22, .07, .6), .26 * k * v, p, .12)
+def rantai_tegang(C, t, v=.6, p=0., b=1, d=1.5):  # 014: rantai derek menegang: mata rantai bergemerincing makin rapat, KLANG kencang, lalu mengerang menahan beban; d = detik sampai kencang
+    g = rg(b); s = 0.; i = 0
+    while s < d - .05: C(t + s, _bentur(b * 7 + i, 900 + 700 * g.random(), 8, 14, .03, .7, 0, .8), (.22 + .35 * s / d) * v * (.7 + .5 * g.random()), p + .2 * (g.random() - .5), .1, '' if i else 'rantai derek'); s += (.15 - .10 * s / d) * (.7 + .6 * g.random()); i += 1
+    C(t + d, _bentur(b + 50, 230, 18, 32, .13, 1., .7), v, p, .2, 'rantai kencang'); C(t + d + .08, derit_baja(1.3, b + 51, 27), .85 * v, p, .16, 'derek menahan beban')
+def oven_mendarat(C, t, v=.95, p=0., b=1):  # 014: oven 270 kilo turun ke rangka: besi bertemu besi, buntut mobil amblas, per tebal mengerang, memantul sekali, berhenti
+    C(t, _bentur(b, 150, 22, 38, .09, 1., .9), .75 * v, p, .16, 'oven menyentuh rangka'); C(t + .02, gedebuk(b + 1, 46, .22), v, p, .16, 'OVEN MENDARAT'); C(t + .05, _lekat(.62, b + 2, np.linspace(78, 34, N(.62)), _badan(b + 3, 120, 18, 34, .10), .3, .5), .60 * v, p, .12, 'buntut amblas')
+    C(t + .62, _lekat(.34, b + 4, np.linspace(40, 70, N(.34)), _badan(b + 3, 130, 18, 30, .08), .3, .5), .32 * v, p, .1, 'memantul'); C(t + .98, gedebuk(b + 5, 62, .12), .48 * v, p, .12); C(t + 1.0, derit_baja(.7, b + 6, 30), .34 * v, p, .12, 'diam'); [C(t + .10 + .07 * i, _bentur(b + 10 + i, 620 + 90 * i, 9, 14, .03, .5), .16 * v, p + (-.2, .2)[i % 2], .1) for i in range(5)]
+def kunci_momen(C, t, v=.6, p=0., b=1, n=7, d=.62):  # 014: kunci momen: gigi berderik sebentar, seret mengencang, KLIK tegas; t = detik KLIK-nya, derik mulai d detik sebelumnya
+    [C(t - d + .055 * i, _bentur(b + i, 1500, 7, 12, .010, .8), .26 * v, p, .06, '' if i else 'gigi kunci') for i in range(n)]; L = d - .055 * n; C(t - L, _lekat(L - .01, b + 20, np.linspace(45, 95, N(L - .01)), _badan(b + 21, 380, 10, 20, .02), .2, .1), .22 * v, p, .06)
+    C(t, _bentur(b + 30, 840, 13, 26, .030, 1., .45), v, p, .13, 'KLIK kunci momen'); C(t + .028, _bentur(b + 31, 1350, 9, 16, .022, 1.), .55 * v, p, .12)
+def semprot_botol(C, t, v=.35, p=0., b=1, n=3, jeda=.42):  # 014: botol semprot: pelatuk plastik, kabut air, pelatuk kembali
+    for i in range(n): q = t + jeda * i; C(q, _bentur(b + i, 620, 8, 12, .008, .5, .1), .45 * v, p, .05, '' if i else 'semprot sabun'); e = np.interp(T(.21), [0, .025, .12, .21], [0, 1, .7, 0]); C(q + .02, norm(saring(der(.21, b + 20 + i), 1900, 10500, 1) + .35 * saring(_butir(.21, b + 30 + i, 900), 1200, 5000, 1)) * e, .85 * v, p, .06); C(q + .25, _bentur(b + 40 + i, 900, 7, 10, .007, .4), .28 * v, p, .05)
+def pemantik(C, t, v=.55, p=0., b=1, n=1, jeda=.34):  # 014: tombol pemantik gas: per ditekan, KLIK, percik listrik kecil; n kali
+    for i in range(n): q = t + jeda * i; C(q - .07, _geser_baut(b + i, .05), .20 * v, p, .05); C(q, _bentur(b + 10 + i, 1150, 10, 18, .014, 1., .3), v, p, .14, '' if i else 'klik pemantik'); C(q + .006, tutup(norm(saring(der(.035, b + 20 + i), 3500, 14000, 1)) * turun(.035, .006, .0003), .0002, .01), .5 * v, p, .12)
+def kamera_cctv(C, a, z, v=.16, p=0., b=1, geser=True):  # 014: gambar CCTV: dengung listrik dan desis tipis, klik pindah gambar di awal; geser = motor kecil kameranya berputar
+    d = z - a; C(a, tutup(norm(np.tanh(1.4 * sum(nada(120 * k, d) / k ** .9 for k in (1, 2, 3, 4, 6, 9))) + .35 * saring(der(d, b), 1200, 6500, 1)), .02, .04), v, p, .02, 'dengung CCTV'); C(a, _bentur(b + 1, 1700, 6, 10, .008, .9), 1.6 * v, p, .03, 'klik CCTV')
+    if geser and d > .9: L = min(1.2, d - .4); u = T(L) / L; f = 345 * np.minimum(1, np.minimum(u, 1 - u) * 9 + .35); C(a + .25, tutup(norm(sum(nada(f * k, fase=k) / k for k in (1, 2, 3, 5)) + .3 * saring(der(L, b + 2), 900, 4000, 1) * (.5 + .5 * np.sin(TAU * np.cumsum(f * .2) / SR))), .04, .05), .75 * v, p, .04, 'motor kamera')
+# ---------- musik (014) ----------
+def ketukan_montase(a, z, laju=150.):  # 014: jarak satu ketuk (detik) dan daftar detik tiap ketuk musik_montase, untuk memotong gambar tepat di ketukan
+    bar = max(2, round((z - a) * laju / 240)); q = (z - a) / (bar * 4); return q, [a + q * i for i in range(bar * 4 + 1)]
+def _senar(f, d, b):  # senar gitar dipetik (Karplus-Strong)
+    from scipy.signal import lfilter
+    m = max(2, int(round(SR / f))); x = np.zeros(N(d)); k = min(m, len(x)); x[:k] = saring(rg(b).standard_normal(m), None, 5200, 1)[:k]; c = np.zeros(m + 2); c[0] = 1; c[m] = -.498; c[m + 1] = -.498; return lfilter([1.], c, x)
+def musik_montase(C, a, z, v=.5, b=1, laju=150.):  # 014: musik montase: tendangan drum, bas kasar, gitar bertumpuk, dan besi bengkel sebagai ketukan; makin penuh, isian sebelum akhir, pukulan penutup tepat di z. Karangan sendiri, bebas hak cipta
+    q, K = ketukan_montase(a, z, laju); bar = (len(K) - 1) // 4; s = q / 4; D = N(z - a + 1.6); lap = {k: np.zeros(D) for k in ('kick', 'snare', 'hat', 'besi', 'bas', 'gitL', 'gitR', 'naik')}
+    def ta(k, t, y, g=1.): i = N(t) if t > 0 else 0; y = y[:max(0, D - i)]; lap[k][i:i + len(y)] += y * g
+    tt = T(.32); kick = norm(np.tanh(2.2 * np.sin(TAU * np.cumsum(47 + 150 * np.exp(-tt / .022)) / SR) * np.exp(-tt / .11)) + .25 * saring(der(.32, b), 1800, 7000, 1) * np.exp(-tt / .004))
+    sn = [norm(.55 * (nada(190, .3) + .6 * nada(287, .3)) * turun(.3, .05, .001) + saring(der(.3, b + 1 + i), 900, 9000, 1) * turun(.3, .085, .001)) for i in range(4)]; hat = [norm(saring(der(.09, b + 9 + i), 7000, 16000, 1) * turun(.09, .016 + .02 * (i == 3), .0005)) for i in range(4)]
+    besi = [_bentur(b + 20 + i, f, 9, 18, .05, 1., .2) for i, f in enumerate((640, 860, 720, 1180))]; E1 = 41.2; AKOR = (0, 0, 3, 5, 0, 0, 7, 5); RIF = {0: 0, 3: 0, 6: 12, 8: 0, 10: 3, 11: 0, 14: 10}
+    for m in range(bar):
+        o = m * 4 * q; akhir = m == bar - 1; ramai = m >= 2; penuh = m >= bar // 2; r = AKOR[m % 8]
+        for i in range(16):
+            t = o + i * s
+            if i in ((0, 4, 8, 12) if not penuh else (0, 3, 4, 8, 11, 12)) and not (akhir and i >= 8): ta('kick', t, kick, 1. if i % 4 == 0 else .7)
+            if ramai and i in (4, 12) and not (akhir and i >= 8): ta('snare', t, sn[i // 4 % 4])
+            if akhir and i >= 8: ta('snare', t, sn[i % 4], .45 + .07 * (i - 8)); ta('besi', t, besi[i % 4], .4 + .05 * (i - 8))
+            if ramai: ta('hat', t, hat[3 if i % 4 == 2 else i % 3], (.55, .25, .8, .3)[i % 4])
+            if i in ((2, 7, 10, 15) if m % 2 else (2, 6, 10)): ta('besi', t, besi[(i + m) % 4], .8 if i % 4 == 2 else .45)
+            if i in RIF: L = s * 1.9; f = E1 * 2 ** ((r + RIF[i]) / 12); y = np.tanh(2.4 * (nada(f, L) + .6 * nada(2 * f, L) + .45 * nada(3 * f, L) + .2 * nada(5 * f, L))) * turun(L, .16, .003); ta('bas', t, tutup(y, .002, .015))
+        if ramai:
+            for i, L in (((0, 2.8), (3, 2.8), (6, 1.8), (8, 5.5), (14, 1.8)) if penuh else ((0, 7.), (8, 3.), (11, 4.))):
+                for k, j in (('gitL', 0), ('gitR', 50)):
+                    n = L * s; x = sum(_senar(E1 * 2 * 2 ** ((r + h) / 12) * (1 + .0015 * (j > 0)), n, b + m * 31 + i + h + j) for h in (0, 7, 12)); ta(k, o + i * s, tutup(saring(np.tanh(9 * norm(saring(x, 90))), 110, 4300, 1), .002, .03))
+    e = z - a; L = min(2 * q * 4, e); ta('naik', e - L, tutup(norm(saring(der(L, b + 60), 1200, 9000, 1) * np.linspace(0, 1, N(L)) ** 2.5), .01, .01))
+    ta('kick', e, kick, 1.2); ta('snare', e, sn[0]); ta('besi', e, _bentur(b + 70, 210, 20, 36, .22, 1., .8), 1.2); f = E1; y = sum(_senar(E1 * 2 * 2 ** (h / 12), 1.5, b + 71 + h) for h in (0, 7, 12)); y = tutup(saring(np.tanh(9 * norm(y)), 110, 4300, 1) * np.exp(-T(1.5) / .5), .002, .3); ta('gitL', e, y); ta('gitR', e, y); ta('bas', e, np.tanh(2 * nada(f, 1.) + nada(2 * f, 1.)) * turun(1., .3, .003))
+    pompa_ = np.ones(D)   # bas dan gitar menunduk sekejap tiap tendangan, supaya ketukannya menonjol
+    for t in K: i = N(t - a) if t > a else 0; w = np.linspace(.35, 1, N(.12))[:D - i]; pompa_[i:i + len(w)] = np.minimum(pompa_[i:i + len(w)], w)
+    for k, g, p in (('kick', .60, 0), ('snare', .72, .05), ('hat', .30, .3), ('besi', .50, -.3), ('bas', .26, 0), ('gitL', .34, -.7), ('gitR', .34, .7), ('naik', .26, 0)): C(a, lap[k] * (pompa_ if k in ('bas', 'gitL', 'gitR') else 1), g * v, p, .05 if k in ('kick', 'bas') else .09, 'musik montase' if k == 'kick' else '')
