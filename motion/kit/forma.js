@@ -159,7 +159,7 @@ const formaBuka = (g, ids, ya = true) => ids.forEach(id => { const p = g.userDat
 function formaAktor(kunci, o = {}) { const g = new THREE.Group(); g.name = kunci; g.userData.parts = {}; g.userData.malam = () => {};
   if (o.pos) g.position.set(...o.pos); if (o.ry) g.rotation.y = o.ry; if (o.s) typeof o.s === 'number' ? g.scale.setScalar(o.s) : g.scale.set(...o.s); if (o.induk) o.induk.add(g);
   FORMA_ANTRE.push(GLB_SIAP.then(() => { const d = GLB[kunci]; if (!d) { console.warn('GLB belum ada di glb.txt: ' + kunci); return; }
-    const isi = d.scene.clone(true); g.add(isi); if (o.tanpa) { const L = []; isi.traverse(m => { if (o.tanpa.some(a => m.name.startsWith(a))) L.push(m); }); L.forEach(m => m.removeFromParent()); }   // tanpa: ['jok_sopir'] = simpul berawalan itu dilepas dari salinan aktor ini (GLB tetap utuh)
+    const isi = d.scene.clone(true); g.add(isi); if (o.tanpa) { const L = []; isi.traverse(m => { if (o.tanpa.some(a => m.name.startsWith(a))) L.push(m); }); L.forEach(m => m.parent && m.parent.remove(m)); }   // tanpa: ['jok_sopir'] = simpul berawalan itu dilepas dari salinan aktor ini (GLB tetap utuh)
     formaDandani(isi, o); g.userData.parts = isi.userData.parts; g.userData.malam = isi.userData.malam; g.userData.trek = isi.userData.trek; if (o.isi) formaIsi(isi, o);
     if (o.hias !== false && typeof FORMA_HIAS !== 'undefined' && FORMA_HIAS[kunci]) { const F = HIAS_FONT();   // tunggu font dulu: tulisan dilukis sekali dengan huruf yang benar
       return Promise.all([document.fonts.load(`400 40px '${F.j}'`), document.fonts.load(`800 40px '${F.s}'`)]).catch(() => {}).then(() => FORMA_HIAS[kunci](isi, o, rng((o.benih ?? 1) * 131 + 7))); } }));
