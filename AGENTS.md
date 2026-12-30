@@ -46,6 +46,8 @@ Alat dipasang di luar repo: `~/alat-aset` (Sculta `sculta-3d@0.5.1` dan pembungk
 | `kit-mobil-bengkel.mjs` (000, set tetap) | `garasi-bengkel`, `roda-undian`, `roda-bonus` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
 | `kit-mobil-sipil.mjs` (001) | `mobil-sedan-87-butut`, `mobil-sedan-87-merah` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
 | `kit-pizza-p1.mjs` (011) | `jok-balap`, `oven-batu-gas`, `troli-oven`, `karpet-jamuran`, `penyedot-debu`, `genggam-struk-kuning`, `genggam-surat-peringatan`, `genggam-kunci-pas`, `genggam-jepit-aki-merah`, `genggam-jepit-aki-hitam` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
+| `kit-studio-bolt.mjs` (set tetap mulai 014) | `studio-bolt` (30 × 20 × 8 m, warna tema bisa diganti) | **Disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya |
+| `kit-pizza-p4.mjs` (014) | `panggung-roda`, `gerai-marv`, `pojok-wawancara`, `ruang-cat`, `lampu-sorot-studio`, `kamera-cctv`, `mobil-sedan-87-bongkar`, `suspensi-belakang`, `dongkrak-lantai`, `jackstand`, `derek-mesin`, `gantungan-oven`, `rangka-bagasi`, `mesin-las`, `genggam-gerinda`, `genggam-stang-las`, `genggam-topeng-las`, `genggam-kunci-momen`, `genggam-botol-semprot`, `genggam-meteran`, `genggam-per-lama`, `genggam-per-tebal` | **Disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya |
 | Stok salinan YT-Perang | lihat `docs/PUSTAKA.md` | Stok, tidak diubah |
 
 ## 4. Video (alur dua tahap YT-Perang)

@@ -17,7 +17,7 @@ Gambar semua benda: [`qa/pustaka/benda.jpg`](../qa/pustaka/benda.jpg). Uji tokoh
 - **Tokoh acara:** Rico, Big Lou, Dex, dan Tony diracik di `engine/tokoh-acara.js`.
 - **Bunyi:** kunci jatuh, jam berdetak, api menyala, dan decit dirender jadi WAV. Berhasil (butuh `pip install numpy scipy`).
 
-## Benda 3D (`assets/forma/`, 45 berkas)
+## Benda 3D (`assets/forma/`)
 
 Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda salinan ada di YT-Perang; generator mobil sipil dan set acara ada di sini (`tools/forma/kit-mobil-sipil.mjs`, `tools/forma/kit-mobil-bengkel.mjs`, `tools/forma/kit-pizza-p1.mjs`). Program kompilasinya (Sculta) dipasang di luar repo, lihat `docs/PANDUAN-ASET.md`.
 
@@ -32,6 +32,10 @@ Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda sali
 | **Bersih-bersih mobil** (EP001 P1) | `karpet-jamuran`, `penyedot-debu` | Disetujui user (29 Des 2026) |
 | **Kertas** (EP001) | `genggam-struk-kuning`, `genggam-surat-peringatan` | Disetujui user (29 Des 2026). Tulisan dan cap merah otomatis dari `FORMA_HIAS`; isi bisa diganti lewat `hias` |
 | **Alat genggam** (EP001 P1) | `genggam-kunci-pas`, `genggam-jepit-aki-merah`, `genggam-jepit-aki-hitam` | Disetujui user (29 Des 2026). Jepit: part `rahang` |
+| **Studio besar (set tetap)** | `studio-bolt`, `panggung-roda`, `gerai-marv`, `pojok-wawancara`, `ruang-cat`, `lampu-sorot-studio`, `kamera-cctv` | Disetujui user (30 Des 2026). 30 × 20 × 8 m; dinding, atap, lampu, rel bisa disembunyikan; warna tema: `qa/eps001/ASET-014.md` |
+| **Mobil Tony versi bongkar** (EP001 P4) | `mobil-sedan-87-bongkar`, `suspensi-belakang` | Disetujui user (30 Des 2026). Selalu dipasang bersama; sembunyikan `perlama` atau `perbaru` |
+| **Alat bongkar pasang** (EP001 P4) | `derek-mesin`, `gantungan-oven`, `rangka-bagasi`, `dongkrak-lantai`, `jackstand`, `mesin-las` | Disetujui user (30 Des 2026). Pose derek dan dongkrak: `poseDerek()`, `poseDongkrak()` di `tools/forma/kit-pizza-p4.mjs` |
+| **Alat genggam** (EP001 P4) | `genggam-gerinda`, `genggam-stang-las`, `genggam-topeng-las`, `genggam-kunci-momen`, `genggam-botol-semprot`, `genggam-meteran`, `genggam-per-lama`, `genggam-per-tebal` | Disetujui user (30 Des 2026). Titik pegang di `DATA` kit |
 | Taksi (cadangan) | `kendaraan-taksi` | Bentuk sederhana tanpa tekstur dan kabin; dipakai sebelum mobil kelas A dibuat |
 | Mobil episode lain | `pikap`, `van` | Pikap: bak bisa dibuka; van: dua pintu bergerak |
 | Jam besar dinding | `jam-dinding-selam-43` | Jarum bergerak: `r_jarumjam_batang`, `r_jarummenit_batang`, `r_jarumdetik_batang` |
