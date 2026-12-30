@@ -1,8 +1,9 @@
 /* Daftar resep gerak racikan (selain tangga biasa), dibaca tools/tripo/racik-gerak.cjs.
    nama klip: [berkas resep di racik/, fungsi di window.__racik, opsi, klip bahan tambahan selain walk + idle] */
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
-const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (27 Des 2026).' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
+const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js');
+const PG = Pk('naskah', 'bengkel.js', '30 Des 2026'), G9 = (fn, nama, c, o = {}, b = []) => r('bengkel.js', fn, o, b, PG(nama, c));   // kelompok 9: bengkel (Bolt by Midnight 014), disetujui user 30 Des 2026
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
   geser_kiri: r('pindah.js', 'samping', { arah: 'kiri' }, [], P('melangkah ke samping kiri', 'Kaki kiri menjauh 28 cm, kaki kanan menyusul (1 dtk per langkah). Berulang di tempat, laju di `laju` (m per klip).')),
@@ -82,4 +83,33 @@ module.exports = {
   kemudi_a: r('tolong.js', 'kemudi', { peran: 'a' }, ['tripo:sit'], P8('menarik kemudi bersama (pilot)', 'Pilot duduk, dua tangan di roda kemudi, menarik tuas ke arah badan sambil bersandar dan menahan tenaga; dua penolong ikut memegang. 4,5 dtk, berakhir ditahan. Pasangannya kemudi_b dan kemudi_c, ketiganya di titik asal yang sama (naskah 057).')),
   kemudi_b: r('tolong.js', 'kemudi', { peran: 'b' }, [], P8('ikut menarik kemudi (penolong kanan)', 'Pasangan kemudi_a: berdiri di kanan depan kursi pilot menghadap ke depan, tangan kiri di atas tanduk kanan roda kemudi, tangan kanan di ujung roda, ikut menarik sambil condong ke belakang.')),
   kemudi_c: r('tolong.js', 'kemudi', { peran: 'c' }, [], P8('ikut menarik kemudi (penolong kiri)', 'Pasangan kemudi_a: berdiri di kiri depan kursi pilot menghadap ke depan, tangan kanan di atas tanduk kiri roda kemudi, tangan kiri di ujung roda, ikut menarik sambil condong ke belakang.')),
+  // kelompok 9: bengkel (014)
+  gerinda: G9('gerinda', 'menggerinda baut engsel bagasi', 'Dari sisi mobil: tangan kanan di badan gerinda, tangan kiri di gagang samping, piringan menempel di baut engsel. Berulang 2 dtk.'),
+  angkat_tutup_a: G9('angkatTutup', 'mengangkat tutup bagasi berdua (tokoh utama)', 'Satu orang di tiap sisi mobil: pegang ujung tutup, angkat 20 cm, geser tiga langkah ke belakang mobil. Pasangannya angkat_tutup_b.', { peran: 'a' }),
+  angkat_tutup_b: G9('angkatTutup', 'mengangkat tutup bagasi berdua (pasangan)', 'Pasangan angkat_tutup_a di sisi mobil seberang (2,3 m).', { peran: 'b' }),
+  lari_tunggu: G9('lariTunggu', 'lari masuk, tangan maju "Tunggu!"', 'Enam langkah lari kecil dengan dua telapak ke depan, mengerem, lalu dua kali mendorong udara.'),
+  ukur_meteran: G9('ukurMeteran', 'menarik meteran di bibir bagasi', 'Ujung pita ditahan tangan kiri di bibir bagasi, rumah meteran ditarik ke kanan, dibaca, lalu kembali.'),
+  tekan_bemper: G9('tekanBemper', 'menekan bemper satu tangan', 'Membungkuk, telapak kanan menekan bemper (53 cm) naik-turun, tangan kiri di lutut. Berulang 1,2 dtk.'),
+  bawa_per: G9('bawaPer', 'berjalan membawa per', 'Per tegak di telapak kanan, tangan kiri menjaga sisinya. Berulang di tempat, laju di `laju`.'),
+  pamer_per: G9('pamerPer', 'memamerkan per', 'Per ditimang di telapak kanan lalu disodorkan, tangan kiri menyapu di sampingnya. Berulang 3 dtk.'),
+  pompa_dongkrak: G9('pompaDongkrak', 'memompa tuas dongkrak', 'Dua tangan bertumpuk di ujung tuas 114 cm, lutut dan badan ikut menekan. Berulang 1,4 dtk.'),
+  pompa_derek: G9('pompaDerek', 'memompa tuas derek', 'Tangan kanan memompa tuas, tangan kiri di pinggang, mata ke beban di atas. Berulang 1,6 dtk.'),
+  copot_roda: G9('copotRoda', 'mencopot roda', 'Berlutut dua kaki, dua tangan di sisi ban, digoyang, lalu ditarik keluar 13 cm.'),
+  angkat_roda: G9('angkatRoda', 'mengangkat roda dari lantai', 'Setengah jongkok, pegang dua sisi ban, berdiri dengan roda di depan perut.'),
+  bawa_roda: G9('bawaRoda', 'berjalan membawa roda', 'Roda di depan perut, badan condong ke belakang. Berulang di tempat, laju di `laju`.'),
+  pasang_per: G9('pasangPer', 'memasang per suspensi', 'Berlutut satu kaki, per diangkat ke dudukannya, didorong masuk, diputar mengunci.'),
+  mengelas: G9('mengelas', 'mengelas jongkok', 'Topeng bergagang di tangan kiri menutup muka, stang las di tangan kanan. Berulang 3 dtk.'),
+  tuntun_oven: G9('tuntunOven', 'menuntun beban tergantung', 'Berjalan pelan, dua telapak menahan sisi oven yang tergantung. Berulang di tempat, laju di `laju`.'),
+  turunkan_oven: G9('turunkanOven', 'mengarahkan beban turun', 'Dua telapak mengikuti oven turun 42 cm, tersentak waktu mendarat (2,75 dtk).'),
+  lihat_atas: G9('lihatAtas', 'menengadah melongo', 'Berdiri menengadah melihat beban di atas. Berulang 4 dtk.'),
+  tarik_teman_a: G9('tarikTeman', 'menarik teman mundur (tokoh utama)', 'Memegang dua bahu teman dari belakang, menyeretnya mundur. Pasangannya tarik_teman_b.', { peran: 'a' }),
+  tarik_teman_b: G9('tarikTeman', 'ditarik mundur (pasangan)', 'Menengadah, lalu terhuyung mundur ditarik dari belakang.', { peran: 'b' }),
+  kencang_momen: G9('kencangMomen', 'mengencangkan baut dengan kunci momen', 'Membungkuk ke bagasi, kunci 50 cm ditarik sampai KLIK (0,97 dtk), tangan kiri menekan kepala kunci. Kunci disambung batang soket ke baut di lantai bagasi. Berulang 1,8 dtk.'),
+  lihat_buntut: G9('lihatBuntut', 'membungkuk melihat buntut mobil', 'Dua tangan di lutut, kepala miring ke kiri lalu ke kanan. Berakhir ditahan.'),
+  wawancara: G9('wawancara', 'duduk bicara ke kamera', 'Duduk di bangku 45 cm, tangan kanan menekankan kata, tangan kiri di paha. Berulang 4 dtk.', {}, ['tripo:sit']),
+  semprot_sabun: G9('semprotSabun', 'menyemprot sabun ke sambungan gas', 'Tiga semprotan, lalu mendekat mencari gelembung. Berulang 2,4 dtk.'),
+  jepit_aki: G9('jepitAki', 'menjepit kabel aki', 'Dari sisi mobil: jepit merah (tangan kiri) lalu hitam (tangan kanan) ke kutubnya. Berakhir ditahan.'),
+  tekan_tombol: G9('tekanTombol', 'menekan tombol pemantik', 'Tangan kanan maju ragu-ragu, lalu menekan (1,55 dtk). Berakhir ditahan.'),
+  kaget_semburan: G9('kagetSemburan', 'terkejut kena semburan', 'Tersentak, dua lengan menutup muka, mundur dua langkah, lengan turun lagi.'),
+  bengong: G9('bengong', 'bengong', 'Bahu jatuh, lengan menggantung, kepala miring pelan. Berulang 4 dtk.'),
 };

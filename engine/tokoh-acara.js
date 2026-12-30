@@ -21,6 +21,11 @@
     // Tamu EP001: pengantar pizza, kemeja merah lengan pendek, celana hitam.
     tony: { nama: 'Tony (tamu EP001)', kulit: '#e6b893', rambut: '#3a2418', gaya: 'acak', baju: '#c42326', atasan: 'kemeja', lengan: 'pendek', kaos: '#f2efe8',
       celana: '#1c1c20', celanaPanjang: true, sabuk: false, kantong: false, sepatu: '#2a2a2e', wajah: { alis: 1.1, hidung: [1.25, 1.05, 1.15], mata: 1.0, pipi: .4 }, kepala: { rahang: .2, lebar: 1.0 }, raut: 'neutral', gemuk: .05 },
+    // Vendor tetap, pemilik gerai suku cadang: 60-an, licin, selalu tersenyum menjual, dulu bangkrut dan ditolong kakek Tony. Setelan hijau toska bergaris, topi fedora
+    // jerami, rambut perak disisir ke belakang, kumis perak melengkung ke atas. Disetujui pemilik repo (30 Des 2026), tanpa kredit Tripo.
+    marv: { nama: 'Marv (vendor suku cadang)', kulit: '#dfa27c', rambut: '#e4e0d8', gaya: 'sisir', topi: 'fedora', warnaTopi: '#d8c08a', pitaTopi: '#2f7d78', baju: '#3f8f7f', warnaPola: '#f0e2b0', pola: 'jarum', atasan: 'jas', kaos: '#f3dfae', dasi: '#c4562f', kancing: '#e0ae3c',
+      celana: '#3f8f7f', celanaPanjang: true, sabuk: false, kantong: false, sepatu: '#8a4a26', kumis: '#e4e0d8', bentukKumis: 'lancip',
+      wajah: { alis: 1.2, alisWarna: '#cfcac0', hidung: [1.0, 1.5, 1.7], kerut: 1, pipi: .6, mata: .92 }, kepala: { lebar: .94, tinggi: 1.06, lancip: .15, dagu: .3 }, raut: 'grin', gemuk: -.02, skala: 1.02 },
   };
   root.YTTokohAcara = TOKOH;
   if (root.YTRagamTripo) Object.assign(root.YTRagamTripo.RESEP, TOKOH);
