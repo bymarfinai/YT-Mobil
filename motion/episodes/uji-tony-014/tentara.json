@@ -1,0 +1,453 @@
+{
+ "_": "Uji Tony baru di video utuh; salinan 014-pizza-car-p4, hanya resep tony yang beda.",
+ "raut": [
+  "neutral",
+  "happy",
+  "stern",
+  "grin",
+  "worried",
+  "shock",
+  "sad",
+  "smirk"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "lari": [
+   "tripo:run",
+   0,
+   0,
+   "grin"
+  ],
+  "geleng": [
+   "tripo:menggeleng",
+   0,
+   2.5,
+   "stern"
+  ],
+  "tengok": [
+   "tripo:look_around",
+   0,
+   0,
+   "neutral"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "menang": [
+   "tripo:victory_celebration",
+   0,
+   0,
+   "grin"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "happy"
+  ],
+  "takut": [
+   "tripo:afraid",
+   0,
+   0,
+   "shock"
+  ],
+  "gerinda": [
+   "tripo:gerinda",
+   0,
+   0,
+   "stern"
+  ],
+  "angkat_tutup_a": [
+   "tripo:angkat_tutup_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_tutup_b": [
+   "tripo:angkat_tutup_b",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tunggu": [
+   "tripo:lari_tunggu",
+   0,
+   0,
+   "shock",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "meteran": [
+   "tripo:ukur_meteran",
+   0,
+   0,
+   "stern"
+  ],
+  "bemper": [
+   "tripo:tekan_bemper",
+   0,
+   0,
+   "neutral"
+  ],
+  "bawa_per": [
+   "tripo:bawa_per",
+   0,
+   0,
+   "grin"
+  ],
+  "pamer_per": [
+   "tripo:pamer_per",
+   0,
+   0,
+   "grin"
+  ],
+  "dongkrak": [
+   "tripo:pompa_dongkrak",
+   0,
+   0,
+   "stern"
+  ],
+  "derek": [
+   "tripo:pompa_derek",
+   0,
+   0,
+   "stern"
+  ],
+  "copot_roda": [
+   "tripo:copot_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "angkat_roda": [
+   "tripo:angkat_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_roda": [
+   "tripo:bawa_roda",
+   0,
+   0,
+   "stern"
+  ],
+  "pasang_per": [
+   "tripo:pasang_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "las": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern"
+  ],
+  "tuntun_oven": [
+   "tripo:tuntun_oven",
+   0,
+   0,
+   "stern"
+  ],
+  "turun_oven": [
+   "tripo:turunkan_oven",
+   0,
+   0,
+   "worried",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "happy"
+  ],
+  "tarik_a": [
+   "tripo:tarik_teman_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tarik_b": [
+   "tripo:tarik_teman_b",
+   0,
+   0,
+   "shock",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "momen": [
+   "tripo:kencang_momen",
+   0,
+   0,
+   "stern"
+  ],
+  "lihat_buntut": [
+   "tripo:lihat_buntut",
+   0,
+   0,
+   "worried",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "wawancara": [
+   "tripo:wawancara",
+   0,
+   0,
+   "neutral"
+  ],
+  "sabun": [
+   "tripo:semprot_sabun",
+   0,
+   0,
+   "happy"
+  ],
+  "aki": [
+   "tripo:jepit_aki",
+   0,
+   0,
+   "happy",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tombol": [
+   "tripo:tekan_tombol",
+   0,
+   0,
+   "grin",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "semburan": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "shock",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bengong": [
+   "tripo:bengong",
+   0,
+   0,
+   "shock"
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lihat_buntut",
+    "wawancara",
+    "semburan",
+    "sorak",
+    "bengong",
+    "menang"
+   ]
+  },
+  "lou": {
+   "resep": "lou",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "gerinda",
+    "angkat_tutup_a",
+    "meteran",
+    "momen",
+    "geleng",
+    "tarik_a",
+    "wawancara",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "dex": {
+   "resep": "dex",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "bemper",
+    "lihat_atas",
+    "tarik_b",
+    "sabun",
+    "aki",
+    "tombol",
+    "wawancara",
+    "semburan",
+    "sorak",
+    "bengong",
+    "menang"
+   ]
+  },
+  "tony": {
+   "resep": "tony-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lari",
+    "tunggu",
+    "tengok",
+    "wawancara",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "marv": {
+   "resep": "marv",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "bawa_per",
+    "pamer_per",
+    "wawancara",
+    "tepuk",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "montir1": {
+   "resep": "mekanik",
+   "klip": [
+    "diam",
+    "jalan",
+    "dongkrak",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "las",
+    "turun_oven",
+    "momen",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "montir2": {
+   "resep": "buruh",
+   "ubah": {
+    "baju": "#c9c2ae",
+    "celana": "#3f6b52",
+    "warnaTopi": "#33402f"
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "angkat_tutup_b",
+    "dongkrak",
+    "angkat_roda",
+    "bawa_roda",
+    "pasang_per",
+    "derek",
+    "tuntun_oven",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "montir3": {
+   "resep": "buruh",
+   "ubah": {
+    "kulit": "#6b4530",
+    "rambut": "#17110f",
+    "topi": "proyek",
+    "warnaTopi": "#f0c43a",
+    "baju": "#5a6a78",
+    "celana": "#59606a",
+    "wajah": {
+     "alis": 1.2,
+     "hidung": [
+      1.5,
+      1.05,
+      1.1
+     ],
+     "mata": 1.0
+    }
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "copot_roda",
+    "angkat_roda",
+    "bawa_roda",
+    "las",
+    "derek",
+    "tuntun_oven",
+    "turun_oven",
+    "momen",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  }
+ }
+}
