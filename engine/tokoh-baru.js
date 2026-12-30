@@ -1,7 +1,7 @@
 /* Bolt by Midnight · tokoh versi BARU (mesh sendiri, muka berekspresi, lima jari, normal + roughness). Resep lama di tokoh-acara.js TIDAK diganti; ini kunci terpisah.
    Pakai di motion/episodes/<EP>/tentara.json:  "tony": {"resep": "tony-baru", "klip": [...]}   → dipanggang tools/tripo/panggang-tokoh-baru.cjs, diputar motion/kit/tokoh-baru.js.
    raut = bobot 19 bentuk muka di GLB: smile smirkL frown jawOpen A I U E O MBP FV browUpL browUpR browDown browSad blinkL blinkR wide squint. Nama raut sama dengan muka lama, jadi naskah tidak perlu diubah.
-   STATUS: tony-baru MENUNGGU PENILAIAN USER. */
+   STATUS: tony-baru disetujui pemilik repo 30 Des 2026; belum dites di video utuh. */
 (function (root) {
   const RAUT = {
     neutral: {}, happy: { smile: .85, squint: .25, browUpL: .25, browUpR: .25 }, smirk: { smirkL: 1, browUpL: .55, squint: .35, browDown: .15 }, grin: { smile: 1, E: .55, squint: .4, browUpL: .3, browUpR: .3 },

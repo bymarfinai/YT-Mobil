@@ -60,7 +60,7 @@ Disalin dari jalur motion YT-Perang (29 Des 2026), aturannya di `motion/PANDUAN.
 
 ## 5. Tokoh
 
-Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (**disetujui pemilik repo 29 Des 2026**), `marv` (**disetujui 30 Des 2026**); jangan ubah tampilannya. Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
+Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (**disetujui pemilik repo 29 Des 2026**), `marv` (**disetujui 30 Des 2026**); jangan ubah tampilannya. Tony berwajah hidup: kunci `tony-baru` di `engine/tokoh-baru.js` (**disetujui 30 Des 2026**), cara pakainya di `motion/PANDUAN.md` §7. Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
 
 ## 6. Status per episode
 
