@@ -1,0 +1,305 @@
+{
+ "judul": "Aset 014: Six Hundred Pounds",
+ "lajur": 3,
+ "isi": [
+  {
+   "nama": "Studio: merah–kuning (siang)",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.t1.jpg"
+  },
+  {
+   "nama": "Studio yang sama: biru–oranye (malam)",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.t2.jpg"
+  },
+  {
+   "nama": "Studio yang sama: hijau–krem",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.t3.jpg"
+  },
+  {
+   "nama": "Studio yang sama: ungu–toska (malam)",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.t4.jpg"
+  },
+  {
+   "nama": "Dari atas: semua area",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.atas.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Pintu geser besar terbuka",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.pintu.jpg"
+  },
+  {
+   "nama": "Derek mengangkat oven dari troli",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.d1.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Oven lewat di atas bibir bagasi",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.d2.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Oven turun di rangka bagasi",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.d3.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Oven duduk, dilihat dari belakang",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.d4.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Engsel dan baut tutup bagasi",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.e1.jpg"
+  },
+  {
+   "nama": "Mobil naik, bertumpu di jackstand",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.j1.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Per lama terpasang",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.p1.jpg"
+  },
+  {
+   "nama": "Per tebal terpasang",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.p2.jpg"
+  },
+  {
+   "nama": "Gerai Marv",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.g1.jpg"
+  },
+  {
+   "nama": "Pojok wawancara",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.w1.jpg",
+   "utuh": 1
+  },
+  {
+   "nama": "Ruang cat",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.c1.jpg"
+  },
+  {
+   "nama": "Panggung roda dan jam",
+   "tag": "BARU",
+   "gambar": "qa/eps001/lembar-014.pg.jpg"
+  },
+  {
+   "nama": "Derek",
+   "tag": "BARU",
+   "kunci": "derek-mesin",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Gantungan oven",
+   "tag": "BARU",
+   "kunci": "gantungan-oven",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Rangka bagasi, baut, dan penjepit",
+   "tag": "BARU",
+   "kunci": "rangka-bagasi",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Dongkrak lantai",
+   "tag": "BARU",
+   "kunci": "dongkrak-lantai",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Jackstand",
+   "tag": "BARU",
+   "kunci": "jackstand",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Suspensi belakang (per lama)",
+   "tag": "BARU",
+   "kunci": "suspensi-belakang",
+   "opsi": [
+    "--buka",
+    "1",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Mesin las",
+   "tag": "BARU",
+   "kunci": "mesin-las",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Lampu sorot",
+   "tag": "BARU",
+   "kunci": "lampu-sorot-studio",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Kamera CCTV",
+   "tag": "BARU",
+   "kunci": "kamera-cctv",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Gerinda",
+   "tag": "BARU",
+   "kunci": "genggam-gerinda",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Stang las",
+   "tag": "BARU",
+   "kunci": "genggam-stang-las",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Topeng las",
+   "tag": "BARU",
+   "kunci": "genggam-topeng-las",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Kunci momen",
+   "tag": "BARU",
+   "kunci": "genggam-kunci-momen",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Botol semprot",
+   "tag": "BARU",
+   "kunci": "genggam-botol-semprot",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Meteran",
+   "tag": "BARU",
+   "kunci": "genggam-meteran",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Per lama",
+   "tag": "BARU",
+   "kunci": "genggam-per-lama",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Per tebal",
+   "tag": "BARU",
+   "kunci": "genggam-per-tebal",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Mobil versi bongkar (luar sama)",
+   "tag": "BARU",
+   "kunci": "mobil-sedan-87-bongkar",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  }
+ ]
+}
