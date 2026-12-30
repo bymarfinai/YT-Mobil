@@ -1,6 +1,6 @@
 # Aset 014: Six Hundred Pounds (30 Des 2026)
 
-Status: **menunggu penilaian pemilik repo.** Lembar gambar: `lembar-014.jpg` (susunan `lembar-014.json`; foto rakitan `lembar-014.<kode>.jpg`).
+Status: **disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya. Lembar gambar: `lembar-014.jpg` (susunan `lembar-014.json`; foto rakitan `lembar-014.<kode>.jpg`).
 Generator: `tools/forma/kit-studio-bolt.mjs` (studio, dipakai semua episode) dan `tools/forma/kit-pizza-p4.mjs` (sisanya).
 
 | Adegan | Kunci | Bagian bergerak |
