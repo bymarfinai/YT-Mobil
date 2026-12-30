@@ -7,6 +7,7 @@
      benda: fungsi t → Object3D (atau Matrix4, atau 16 angka matrixWorld). Titik lokal dalam meter, +z = depan benda, +y = atas (aturan aset Forma).
      jalur: fungsi w → [x, y, z] (atau Vector3) letak benda di jam dunia. jam: fungsi t → w (mis. JW dari jamLambat), bawaan w = t.
      titik boleh [x, y, z], Vector3, atau fungsi t → salah satunya. a, b = detik awal dan akhir adegan (gerak kamera dihitung dari u = (t - a) / (b - a)).
+     Enam resep terakhir (panggulIkut, panggulZoom, cctv, aksiMenempel, wawancara, drone) dari 014, MENUNGGU PENILAIAN USER; cara pakainya di episodes/014-pizza-car-p4/KAMERA.md. BIDIK harus meneruskan `miring`, dan kit layar-acara (LA) membaca `buram`, `lensa`, `latar`.
      RK.daftar()  → nama resep;  RK.R[nama].nama / .ket / .asal   keterangan.  Lembar pratinjau: motion/resep/lembar.jpg (motion/resep/pratinjau.sh).
    node motion/kit/resep-kamera.js uji   → cek angka semua resep (tanpa browser) */
 (root => {
@@ -24,6 +25,14 @@
   const samping = d => { const s = silang(d, [0, 1, 0]); return pj(s) < 1e-4 ? [1, 0, 0] : sat(s); };   // kanan benda kalau menghadap d
   const jadi = (p, s, fov, o, tambah = {}) => Object.assign({p, s, fov, goyang: o.goyang ?? .01, bebas: 1}, tambah);
 
+  // ---- alat bersama enam resep reality show (014). Semua dari t: detik yang sama = gambar yang sama ----
+  const gy = (t, n) => (Math.sin(t * 2.1 + n * 1.7) + .6 * Math.sin(t * 3.7 + n * 4.1) + .35 * Math.sin(t * 6.3 + n * 2.3) + .15 * Math.sin(t * 11.9 + n * 5.9)) / 2.1;   // goyang tangan -1..1: ayun pelan + getar kecil
+  const pegas = (x, hz = 1.6, redam = 3.2) => x <= 0 ? 0 : 1 - Math.exp(-redam * x) * (Math.cos(2 * PI * hz * x) + redam / (2 * PI * hz) * Math.sin(2 * PI * hz * x));   // 0 → 1, kelewatan sedikit, lalu tenang
+  const tinggal = (f, t, telat, n = 8) => { let q = [0, 0, 0]; for (let i = 0; i < n; i++) q = tb(q, ar(f(t - telat * 2 * (i + .5) / n))); return kl(q, 1 / n); };   // letak rata-rata sesaat yang lalu: mulai dan berhentinya ikut halus
+  const spl = (K, x) => { const n = K.length - 1; if (x <= 0) return tb(K[0], kl(kr(K[1], K[0]), x)); if (x >= n) return tb(K[n], kl(kr(K[n], K[n - 1]), x - n)); const i = Math.min(n - 1, Math.floor(x)), u = x - i, A = K[Math.max(0, i - 1)], B = K[i], C = K[i + 1], D = K[Math.min(n, i + 2)];
+    return B.map((b, j) => b + .5 * u * (C[j] - A[j] + u * (2 * A[j] - 5 * b + 4 * C[j] - D[j] + u * (3 * (b - C[j]) + D[j] - A[j])))); };
+  const rata = K => { const n = (K.length - 1) * 40, L = [0]; let q = spl(K, 0); for (let i = 1; i <= n; i++) { const r = spl(K, i / 40); L.push(L[i - 1] + pj(kr(r, q))); q = r; } const P = L[n] || 1; return u => { if (u <= 0 || u >= 1) return (K.length - 1) * u; const c = u * P; let i = 1; while (L[i] < c) i++; return (i - 1 + (c - L[i - 1]) / ((L[i] - L[i - 1]) || 1)) / 40; }; };   // laju rata sepanjang jalur
+  const punuk = x => x <= 0 || x >= 1 ? 0 : Math.sin(PI * x) ** 2;
   const R = {
     // ---------- di dalam dan menempel di pesawat ----------
     mataPilot: { nama: 'Dari mata pilot', ket: 'Kamera di mata pilot menghadap kaca depan, panel dan bingkai kanopi di layar, cakrawala ikut miring saat pesawat berbelok', asal: '052 hook, serbu3, tebing',
@@ -94,12 +103,46 @@
     potongan: { nama: 'Potongan: dalam dan luar sekaligus', ket: 'Kamera tegak lurus ke bidang potong (dinding tank, tangki kapal): luar kena tembak, dalam orangnya selamat', asal: '047 dinding tank, 041 irisan tangki',
       f: o => t => { const u = halus(uu(o, t)), c = nilai(o.pusat, t), n = sat(nilai(o.normal ?? [1, 0, 0], t)), r = samping(kl(n, -1));
         return jadi(tb(tb(c, kl(n, o.jarak ?? 6)), tb([0, o.naik ?? .8, 0], kl(r, (o.geser ?? .6) * (u - .5)))), c, fovU(o.fov ?? [40, 36], u), Object.assign({goyang: .006}, o)); } },
+    // ---------- gaya reality show (014): dipanggul, CCTV, menempel, wawancara, drone ----------
+    panggulIkut: { nama: 'Dipanggul mengikuti orang jalan', ket: 'Kamera panggul mengikuti orang yang jalan: goyang halus, badan kamera naik turun ikut langkah, bingkainya terlambat sedikit lalu menyusul', asal: '014 kamera (uji-kamera)',
+      f: o => t => { const u = halus(uu(o, t)), g = o.guncang ?? 1, tl = o.telat ?? .32, q = tinggal(o.orang, t, tl), s = tinggal(o.orang, t, tl * .45), v = pj(kr(ar(o.orang(t - tl + .1)), ar(o.orang(t - tl - .1)))) / .2, jl = jepit(v / 1.1), f = (o.hz ?? 1.75) * 2 * PI * t;
+        const L = cp(o.letak ?? [.5, 1.5, 2.2], o.letak2 ?? o.letak ?? [.5, 1.5, 2.2], u), p = tb(tb(q, L), [g * (.022 * gy(t, 1) + .012 * jl * Math.sin(f / 2)), g * (.016 * gy(t, 2) + .016 * jl * Math.cos(f)), g * .022 * gy(t, 3)]);
+        const S = tb(tb(s, [0, o.mata ?? 1.38, 0]), [g * .035 * gy(t + 9, 4), g * (.03 * gy(t + 9, 5) - .012 * jl * Math.cos(f + .7)), g * .035 * gy(t + 9, 6)]);
+        return jadi(p, S, fovU(o.fov ?? [50, 47], u), Object.assign({goyang: 0}, o), {miring: g * .014 * gy(t, 7)}); } },
+    panggulZoom: { nama: 'Dipanggul lalu zoom mendadak ke muka', ket: 'Kamera panggul melihat kejadian, lalu lensa zoom mendadak ke muka orang: kelewatan sedikit, bingkai meleset, lalu dibetulkan bersama fokusnya', asal: '014 kamera (uji-kamera)',
+      f: o => t => { const g = o.guncang ?? 1, z = o.zoom ?? o.a + (o.b - o.a) * .35, lm = o.lama ?? .3, x = t - z, F = o.fov ?? [50, 17], k = pegas(x, .5 / lm, 1.3 / lm), kb = pegas(x + .05, .5 / lm, 1.7 / lm), be = halus((x - lm * 1.5) / .45), l = nilai(o.luas, t), m = nilai(o.muka, t), p0 = nilai(o.letak ?? [0, 1.5, 3], t);
+        const j = pj(kr(m, p0)), mel = (o.meleset ?? .035) * j * halus(x / lm) * (1 - be), r = samping(sat(kr(m, p0))), c = tb(cp(l, m, kb), tb(kl(r, mel), [0, -.6 * mel, 0])), am = j * (.0125 - .006 * jepit(k));   // goyangannya sudut, jadi terasa lebih besar waktu lensa sudah sempit
+        const p = tb(p0, [g * .018 * gy(t, 1), g * .014 * gy(t, 2), g * .018 * gy(t, 3)]), s = tb(c, [g * am * gy(t + 5, 4), g * am * gy(t + 5, 5), g * am * gy(t + 5, 6)]);
+        const buram = Math.max(.75 * punuk(x / (lm * 1.7)), .55 * punuk((x - lm * 1.5) / .5));
+        return jadi(p, s, F[0] * Math.pow(F[1] / F[0], k), Object.assign({goyang: 0}, o), {miring: g * .012 * gy(t, 7), buram}); } },
+    cctv: { nama: 'Kamera pengawas di pojok atas', ket: 'Diam di pojok atas, lensa lebar melengkung, gambar buram berbintik dan tersendat, jam kecil di sudut. Lengkung, bintik, dan jamnya dari kit layar-acara (LA)', asal: '014 kamera (uji-kamera)',
+      f: o => t => { const u = uu(o, t), p = nilai(o.pojok, t), l = nilai(o.lihat, t), a = (o.geser ?? 0) * Math.sin(PI * (u - .5)), d = kr(l, p), s = tb(p, [d[0] * Math.cos(a) - d[2] * Math.sin(a), d[1], d[0] * Math.sin(a) + d[2] * Math.cos(a)]);
+        return jadi(p, s, fovU(o.fov ?? 88, u), Object.assign({goyang: 0}, o), {miring: o.miring ?? .035, lensa: 'cctv'}); } },
+    aksiMenempel: { nama: 'Menempel di alat yang bergerak', ket: 'Kamera kecil dijepit di kait derek, gagang kunci, atau dongkrak: alatnya diam di layar, dunianya yang berayun dan berputar', asal: '014 kamera (uji-kamera)',
+      f: o => t => { const e = matriks(o.benda, t), u = halus(uu(o, t)), g = (o.getar ?? 1) * .0035, p = tb(ke(e, o.pasang ?? [0, .1, 0]), [g * gy(t * 3, 1), g * gy(t * 3, 2), g * gy(t * 3, 3)]); let s = ke(e, o.arah ?? [0, -1, 0]), f = sat(kr(s, p)); if (Math.abs(f[1]) > .9995) { s = tb(s, [0, 0, .04 * pj(kr(s, p))]); f = sat(kr(s, p)); }
+        const lp = o.atas ?? (() => { const q = sat(kr(o.arah ?? [0, -1, 0], o.pasang ?? [0, .1, 0])); return Math.abs(q[1]) > .7 ? [0, 0, -1] : [0, 1, 0]; })(), U = arahK(e, lp), r = samping(f), up = silang(r, f), th = Math.atan2(-(U[0] * r[0] + U[1] * r[1] + U[2] * r[2]), U[0] * up[0] + U[1] * up[1] + U[2] * up[2]);
+        return jadi(p, s, fovU(o.fov ?? [84, 78], u), Object.assign({goyang: 0}, o), {miring: th * (o.ikut ?? 1)}); } },
+    wawancara: { nama: 'Wawancara menghadap kamera', ket: 'Kaki tiga setinggi mata, orangnya di sepertiga layar, latar buram, kamera merapat pelan sekali', asal: '014 kamera (uji-kamera)',
+      f: o => t => { const u = uu(o, t), m = ar(typeof o.muka === 'function' ? o.muka(o.a) : o.muka), h = sat(ar(o.hadap ?? [0, 0, 1])), jr = (o.jarak ?? 2) * (1 - (o.rapat ?? .035) * u), fv = fovU(o.fov ?? 36, u), tg = 2 * jr * Math.tan(fv * PI / 360), r = samping(kl(h, -1)), g = (o.sisi ?? -1) * tg * (o.rasio ?? 9 / 16) * (o.pertiga ?? 1 / 6);
+        const p = tb(tb(m, kl(h, jr)), kl(r, -g)), s = tb(tb(m, kl(r, -g)), [0, -tg * (o.turun ?? .13), 0]); return jadi(p, s, fv, Object.assign({goyang: .0012}, o), {latar: {jarak: jr + (o.tebal ?? .55), kuat: o.latar ?? 1}}); } },
+    drone: { nama: 'Drone masuk pintu atau naik ke atap', ket: 'Terbang halus sepanjang jalur: mundur sedikit untuk ancang-ancang, melaju, mengerem, dan badannya miring waktu berbelok', asal: '014 kamera (uji-kamera)',
+      f: o => { const K = o.lintasan.map(ar), lj = rata(K), P = u => spl(K, lj(u)), l = o.lihat, LK = Array.isArray(l) && Array.isArray(l[0]) ? l.map(ar) : null, an = o.ancang ?? .02, di = o.diam ?? .1, maju = t => { const x = uu(o, t) / (1 - di), y = jepit((x - .1) / .9), e = y * y * y * (y * (6 * y - 15) + 10); return e - an * punuk(x / .32) + an * .5 * punuk((x - .86) / .22); };
+        return t => { const m = maju(t), p = P(m), h = .12, a = P(maju(t - h)), b = P(maju(t + h)), A = kl(kr(tb(a, b), kl(p, 2)), 1 / (h * h)), s = LK ? spl(LK, jepit(m) * (LK.length - 1)) : nilai(l, t), r = samping(sat(kr(s, p))), bl = jepit((A[0] * r[0] + A[1] * r[1] + A[2] * r[2]) / 9.8, -.3, .3);
+          return jadi(tb(p, [.012 * gy(t * .5, 1), .016 * gy(t * .6, 2), .012 * gy(t * .5, 3)]), s, fovU(o.fov ?? [64, 58], halus(uu(o, t))), Object.assign({goyang: 0}, o), {miring: -(o.belok ?? .6) * bl}); }; } },
   };
   const RK = { R, daftar: () => Object.keys(R), dipakai: {} };   // dipakai: 'nama|a|b' → [nama, a, b], dibaca lembar-juri.cjs untuk mencocokkan rencana dengan kode
   for (const [k, v] of Object.entries(R)) RK[k] = o => { if (!o || o.a === undefined || o.b === undefined) throw new Error('RK.' + k + ': butuh {a, b} (detik awal dan akhir adegan)'); RK.dipakai[k + '|' + o.a + '|' + o.b] = [k, o.a, o.b]; return v.f(o); };
   root.RK = RK;
   if (typeof process !== 'undefined' && process.argv && /resep-kamera\.js$/.test(process.argv[1] || '') && process.argv[2] === 'uji') {
-    const M = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 50, -2, 1], jalur = w => [w * 20, 4 + Math.sin(w), w * 5], benda = () => M, umum = {a: 0, b: 3, benda, penembak: benda, jalur, sasaran: [0, 50, 0], mulut: [0, 1, 0], celah: [0, 1, 0], lihat: [0, 1, 5], kaca: [0, 1.2, 0], muka: [0, 1.3, -.4], titik: [0, 0, 0], pusat: [0, 0, 0], dari: [0, 0, 0], atas: [0, 3, 0], bawah: [0, -2, 0], detail: [0, 1, 0], lewat: 1.5, kepala: [0, 1.6, 0]};
+    const M = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 50, -2, 1], jalur = w => [w * 20, 4 + Math.sin(w), w * 5], benda = () => M, umum = {a: 0, b: 3, benda, penembak: benda, jalur, sasaran: [0, 50, 0], mulut: [0, 1, 0], celah: [0, 1, 0], lihat: [0, 1, 5], kaca: [0, 1.2, 0], muka: [0, 1.3, -.4], titik: [0, 0, 0], pusat: [0, 0, 0], dari: [0, 0, 0], atas: [0, 3, 0], bawah: [0, -2, 0], detail: [0, 1, 0], lewat: 1.5, kepala: [0, 1.6, 0],
+      orang: w => [w, 0, .3 * w], luas: [1, 1, 0], pojok: [-5, 3.4, -4], hadap: [0, 0, 1], lintasan: [[0, 1.5, 9], [0, 1.8, 3], [2, 3, -1]]};
     let salah = 0; for (const k of RK.daftar()) { const f = RK[k](umum); for (const t of [0, 1.1, 3]) { const B = f(t), ok = [...B.p, ...B.s, B.fov].every(Number.isFinite) && pj(kr(B.p, B.s)) > 1e-3; if (!ok) { salah++; console.log('SALAH', k, t, JSON.stringify(B)); } } }
+    /* sifat khas enam resep reality show, bukan cuma angkanya sah */
+    { const cek = (n, ok, k = '') => { if (!ok) { salah++; console.log('SALAH', n, k); } }, B6 = ['panggulIkut', 'panggulZoom', 'cctv', 'aksiMenempel', 'wawancara', 'drone'], O = {a: 0, b: 6, ...{benda, orang: w => [1.2 * jepit(w - 1, 0, 3), 0, 0], luas: [1, 1, 0], muka: [0, 1.6, 0], letak: undefined, zoom: 2, pojok: [-5, 3.4, -4], lihat: [0, .5, 0], hadap: [0, 0, 1], lintasan: umum.lintasan}};
+      for (const k of B6) { const f = RK[k](O), g = RK[k](O); let lp = 0, ls = 0; for (let i = 0; i <= 360; i++) { const t = i / 60, A = f(t), Q = g(t); if (JSON.stringify(A) !== JSON.stringify(Q)) { cek(k, false, 'detik sama, gambar beda'); break; } if (![A.miring ?? 0, A.buram ?? 0].every(Number.isFinite)) cek(k, false, 'miring/buram ' + t); if (i) { const Z = f(t - 1 / 60); lp = Math.max(lp, pj(kr(A.p, Z.p)) * 60); ls = Math.max(ls, Math.abs(A.fov - Z.fov)); } } cek(k, lp < 12, 'kamera meloncat ' + lp.toFixed(1) + ' m/dtk'); cek(k, ls < 9, 'fov meloncat ' + ls.toFixed(1)); }
+      const F = Array.from({length: 361}, (_, i) => RK.panggulZoom(O)(i / 60)); cek('panggulZoom', Math.min(...F.map(x => x.fov)) < 16.8, 'tidak kelewatan'); cek('panggulZoom', Math.abs(F[300].fov - 17) < .3, 'tidak tenang lagi'); cek('panggulZoom', Math.max(...F.map(x => x.buram)) > .5 && F[60].buram === 0 && F[300].buram === 0, 'fokus');
+      const I = RK.panggulIkut({...O, guncang: 0}), tt = 1.6; cek('panggulIkut', I(tt).p[0] - .5 < O.orang(tt)[0] - .1 && Math.abs(I(6).p[0] - .5 - 3.6) < .02, 'telat lalu menyusul');
+      const D = RK.drone(O); cek('drone', D(.75).p[2] > D(0).p[2] + .02, 'ancang-ancang'); cek('drone', pj(kr(D(5.98).p, D(5.86).p)) < .012, 'tidak mengerem');
+      const W = RK.wawancara(O)(0); cek('wawancara', Math.abs(W.p[1] - 1.6) < 1e-6 && Math.abs(W.p[0]) > .05 && W.latar.jarak > 2, 'letak'); }
     console.log(RK.daftar().length + ' resep kamera, ' + (salah ? salah + ' salah' : 'semua angka sah')); if (salah) process.exit(1); }
 })(typeof window !== 'undefined' ? window : globalThis);

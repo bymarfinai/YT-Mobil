@@ -2,9 +2,11 @@
 
 **Status: disetujui user (27 Des 2026).** Jangan ubah angka resep yang ada tanpa izin user; resep baru boleh ditambah (catat asalnya). Lembar pratinjau: `kamera.jpg` (21 resep) dan `suasana.jpg` (25 resep). Buat ulang dengan `motion/resep/pratinjau.sh`.
 
+**Tambahan 30 Des 2026, menunggu penilaian user:** enam resep kamera gaya reality show dari 014 (`panggulIkut`, `panggulZoom`, `cctv`, `aksiMenempel`, `wawancara`, `drone`), jadi seluruhnya 27. Gambarnya `kamera-014.jpg`, contoh jalannya `motion/episodes/uji-kamera/`, cara pakainya `episodes/014-pizza-car-p4/KAMERA.md`. Belum dipetakan di `asal.json` karena belum dipakai episode.
+
 | Berkas | Isi |
 |---|---|
-| `motion/kit/resep-kamera.js` | 21 sudut khas dari BIDIKAN episode 039–053 yang disetujui, jadi fungsi `RK.<nama>({a, b, …})` yang mengembalikan `t → {p, s, fov, goyang, bebas, miring}` untuk `bidikanDari`. Cek angka: `node motion/kit/resep-kamera.js uji` |
+| `motion/kit/resep-kamera.js` | 21 sudut khas dari BIDIKAN episode 039–053 yang disetujui (ditambah enam dari 014), jadi fungsi `RK.<nama>({a, b, …})` yang mengembalikan `t → {p, s, fov, goyang, bebas, miring}` untuk `bidikanDari`. Cek angka: `node motion/kit/resep-kamera.js uji` |
 | `motion/kit/resep-suasana.js` | 25 suasana: baris PALET yang disalin dari episode asal, laut (tampak, tinggi ombak), kit yang perlu dipasang, salju/api/asap, dan `bunyi`. `RS.pasang()` lalu `EP.pal = n => 'malam-laut'` |
 | `motion/kit/racikan.py`, `pratinjau-suara.py` + `.html` | 89 bunyi per kejadian hasil panen 043–055 (`tembok_runtuh(C, t)`, `detak(C, a, z)`, …); halaman untuk mendengar dan menilai semua 158 bunyi |
 | `motion/kit/suasana.py` | bunyi latar per resep: `latar(C, 'malam-laut', a, z)`, plus bunyi hasil panen 043–053 (dengung torpedo, bilah heli, tank jalan, lonceng baja, …) |

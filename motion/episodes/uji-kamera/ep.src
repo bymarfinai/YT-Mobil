@@ -1,0 +1,118 @@
+//@@JUDUL
+Uji kamera: gaya reality show, Bolt by Midnight
+//@@GAYA
+#gaya{position:absolute;left:0;right:0;top:1440px;z-index:8;text-align:center;font:800 50px/1.15 'Schibsted Grotesk',sans-serif;color:#F6F3EA;text-shadow:0 3px 6px rgba(5,8,12,.95),0 0 30px rgba(5,8,12,.9)}
+#gaya small{display:block;margin:8px 130px 0;font-size:34px;font-weight:700;color:#FFD9A0}
+//@@BODY
+<div id="gaya"></div>
+//@@KEPALA
+/* Panggung uji enam gaya kamera reality show + timelapse, gerak lambat, dan tulisan layar (bukan video). Garasi, mobil, dan tokoh stok yang sudah disetujui. */
+const ADEGAN = [[0, 'masuk'], [5.5, 'ikut'], [11.5, 'zoom'], [15.5, 'cctv'], [21, 'cepat'], [27, 'kait'], [32, 'kunci'], [36, 'wawancara'], [41, 'lambat'], [46.5, 'naik']];
+const TOTAL = 52;
+const GAYA = {masuk: ['Drone', 'masuk lewat pintu'], ikut: ['Dipanggul', 'mengikuti orang jalan'], zoom: ['Zoom mendadak', 'dipanggul, meleset lalu dibetulkan'], cctv: ['CCTV', 'kamera pengawas di pojok atas'], cepat: ['Timelapse', 'kerja berjam-jam dalam enam detik'], kait: ['Menempel di kait derek', 'studionya yang berayun'], kunci: ['Menempel di kunci pas', 'studionya yang berputar'], wawancara: ['Wawancara', 'kaki tiga, latar buram'], lambat: ['Slow motion', 'api oven menyembur pelan, lalu normal'], naik: ['Drone', 'naik ke atap']};
+const PAL = {zenit: '#2C2C34', tengah: '#55525A', cakrawala: '#8A847C', matahari: '#FFF0D2', kabut: '#3A3A40', kabutMatahari: '#6A5E50', teks: '#F6F3EA', aksen: '#FFB02E', label: '#FFF4DA'};
+const FONT = {judul: 'Gloock', sub: 'Schibsted Grotesk'};
+const SL = {a: 42.5, b: 44.7, v: .18};
+//@@PALET
+  sore: {zen: '#26304a', mid: '#8a6a5c', hor: '#e0a070', sun: '#FFB870', kb: '#3a302c', ks: '#6a4c38', arah: [-.35, .8, .45], sI: 2.3, isi: .5, hem: .55, kd: 0, kh: 10},
+  malam: {zen: '#0c1020', mid: '#182038', hor: '#2c3450', sun: '#BFD0FF', kb: '#14161e', ks: '#20242e', arah: [-.35, .8, .45], sI: 1.0, isi: .34, hem: .5, kd: 0, kh: 10},
+  redup: {zen: '#080b16', mid: '#101828', hor: '#1c2438', sun: '#8fa4d8', kb: '#0e1016', ks: '#161a22', arah: [-.35, .8, .45], sI: .55, isi: .2, hem: .3, kd: 0, kh: 10},
+  padam: {zen: '#05070d', mid: '#0a0e18', hor: '#10141e', sun: '#7088c0', kb: '#0a0b10', ks: '#10121a', arah: [-.35, .8, .45], sI: .16, isi: .05, hem: .12, kd: 0, kh: 10},
+//@@ISI
+/*@KIT drama*/
+/*@KIT tentara*/
+/*@KIT raih*/
+/*@KIT resep-kamera*/
+/*@KIT layar-acara*/
+let T_NOW = 0; TANAH = () => 0;
+const JW = jamLambat(SL), LP = (a, b, k) => a + (b - a) * k, VL = (a, b, k) => a.map((x, i) => LP(x, b[i], k));
+const texApi = kanvasTex(128, 128, (x, w, h) => { const g = x.createRadialGradient(64, 66, 4, 64, 66, 60); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+/*@KIT bengkel*/
+if (!THREE.Object3D.prototype.removeFromParent) THREE.Object3D.prototype.removeFromParent = function () { if (this.parent) this.parent.remove(this); return this; };   // three r128 belum punya; dipakai opsi `tanpa` di kit forma
+/* ---------- tempat ---------- */
+const BK = (k, x, z, ry = 0, y = 0, o = {}) => formaAktor(k, Object.assign({induk: DUNIA, pos: [x, y, z], ry: ry * DEG}, o)), CAR = [-3, 0, -.3], dm = (x, y, z) => [CAR[0] + x, y, CAR[2] + z];
+const GARASI = BK('garasi-bengkel', 0, 0, 0, 0, {tanpa: ['neon_'], poros: {pintua: [0, 3.25, 5.0], pintub: [0, 3.25, 5.0]}});
+const POROS_M = {kap: [0, .87, .98], bagasi: [0, .955, -1.83]}, MOBIL = BK('mobil-sedan-87-butut', CAR[0], CAR[2], 0, 0, {poros: POROS_M});
+const LATAR = [BK('jam-dinding-selam-43', 0, -4.97, 0, 3.0, {s: 3.2}), BK('perabot-meja-bengkel-kayu', -.9, -4.5), BK('barang-rak', 2.2, -4.6), BK('perabot-rak-besi', 5.65, .8, -90), BK('perabot-meja-kantor', 4.5, -2.6, 90), BK('barang-drum-merah', 5.4, 3.9), BK('barang-drum', 5.45, 3.25), BK('barang-tangga', -5.85, 3.2, 90)];
+const KARDUS = [BK('barang-kardus', -1.15, 3.3, 10), BK('barang-kardus', -1.1, 3.3, -5, .32), BK('barang-kardus', -1.7, 3.4, 4)];
+const TROLI = BK('troli-oven', 0, 0), OVEN = BK('oven-batu-gas', 0, 0, 180), KURSI = BK('perabot-kursi', 1.3, 1.9, 55), JOK = BK('jok-balap', -.95, .1, 20), ROK = BK('barang-kardus', 5.3, 2.2, 10);
+const LUARG = tambah(new THREE.PlaneGeometry(60, 40), mStd('#3c3a3a', .95), 0, -.02, 25.2, DUNIA); LUARG.rotation.x = -PI / 2; LUARG.receiveShadow = true;
+/* derek pengganti (aset dereknya dibuat chat Aset): kait, tali baja, dan sabuk oven; semuanya satu kelompok yang berayun dari gantungannya di langit-langit */
+const GANT = V3(2.9, 4.4, -.3), DEREK = new THREE.Group(); DUNIA.add(DEREK); DEREK.position.copy(GANT); const KAIT = new THREE.Group(); DEREK.add(KAIT);
+{ const b = mStd('#c9a227', .5, .4), s = mStd('#8b8f96', .35, .8), h = mStd('#24262a', .7); tambah(new THREE.BoxGeometry(.2, .2, .14), b, 0, 0, 0, KAIT); tambah(new THREE.TorusGeometry(.07, .018, 10, 24, PI * 1.6), s, 0, -.16, 0, KAIT); [[-.44, .3], [.44, .3], [-.44, -.3], [.44, -.3]].forEach(([x, z]) => { const a = V3(0, -.23, 0), c = V3(x, -1.02, z), m = tambah(new THREE.CylinderGeometry(.007, .007, a.distanceTo(c), 8), h, ...a.clone().add(c).multiplyScalar(.5).toArray(), KAIT); m.quaternion.setFromUnitVectors(V3(0, 1, 0), a.clone().sub(c).normalize()); }); }
+const TALIB = tambah(new THREE.CylinderGeometry(.011, .011, 1, 8), mStd('#70747a', .4, .8), 0, 0, 0, DEREK);
+/* baut di pelat besi dan kunci pas untuk adegan kunci */
+const PELAT = new THREE.Group(); DUNIA.add(PELAT); PELAT.position.set(1.4, 0, 1.6); const BAUT = [0, 1.15, .06];
+{ const b = mStd('#5b6068', .5, .6); tambah(new THREE.BoxGeometry(.5, .06, .4), b, 0, .03, 0, PELAT); [-.2, .2].forEach(x => tambah(new THREE.BoxGeometry(.05, 1.14, .05), b, x, .6, 0, PELAT)); tambah(new THREE.BoxGeometry(.46, .09, .03), mStd('#8a4a32', .8, .3), 0, 1.15, 0, PELAT); const m = tambah(new THREE.CylinderGeometry(.018, .018, .03, 6), mStd('#a9adb3', .3, .9), 0, 1.15, .03, PELAT); m.rotation.x = PI / 2; }
+const PAS = BK('genggam-kunci-pas', 0, 0), RIG = new THREE.Group(); DUNIA.add(RIG);
+const mNeon = new THREE.MeshBasicMaterial({color: C('#ffffff'), fog: false}), NEON = [-3, 3].flatMap(x => [3, 1, -1, -3].map(z => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.2, 8), mNeon); m.rotation.x = PI / 2; m.position.set(x, 4.2, z); DUNIA.add(m); return m; })), LN = [[-2.6, 3.7, 1.6], [-2.6, 3.7, -2.4], [2.4, 3.7, .6]].map(p => { const l = new THREE.PointLight(C('#DCE6FF'), 0, 14, 1.6); l.position.set(...p); DUNIA.add(l); return l; }), LAPI = new THREE.PointLight(C('#FF8A2E'), 0, 11, 1.6); DUNIA.add(LAPI);
+/* ---------- orang ---------- */
+const TG = {rico: 1.76, lou: 1.82, dex: 1.74, tony: 1.74, montir1: 1.72, montir2: 1.76, montir3: 1.78}, O = Object.fromEntries(Object.entries(TG).map(([k, h]) => [k, tentara(k, {induk: DUNIA, tinggi: h, senapan: false})]));
+const FASE = {rico: 0, lou: 1.7, dex: 3.1, tony: 4.4, montir1: 5.2, montir2: 2.3, montir3: .9}, P = (o, klip, t, p) => { const f = FASE[o], g = p.tengok || [0, 0]; return O[o].pose(klip, t + (klip === 'diam' ? f : 0), Object.assign({}, p, klip === 'diam' || klip === 'bicara' ? {ry: (p.ry || 0) + .05 * Math.sin(T_NOW * 1.6 + f), tengok: [g[0] + .06 * Math.sin(T_NOW * 1.4 + f), g[1] + .04 * Math.sin(T_NOW * 2 + f)]} : {})); };
+const kepala = (o, dy = .06) => { const p = O[o].tulang('Head'); return [p.x, p.y + dy, p.z]; }, arahKe = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);
+/* ---------- gerak yang dipakai kamera dan orang bersama ---------- */
+const jalanRico = t => { const d = O.rico.maju ? O.rico.maju('jalan', Math.max(0, Math.min(t, 10.1) - 5.5)) : 0; return [4.1 - d, 0, 2.95 - .02 * d]; };   // berhenti di 10,1
+const ayun = t => [.16 * Math.sin((t - 27) * 1.75) * Math.min(1, .5 + (t - 27) * .4), .06 * Math.sin((t - 27) * 1.3 + 1)], tinggiKait = t => LP(2.15, 1.55, sst(27.2, 30.5, t));
+const putarKunci = t => { const x = (t - 32) / 1.25, n = Math.floor(x), u = x - n; return -.62 + 1.24 * (u < .55 ? sst(0, .55, u) : 1 - sst(.55, 1, u)); };
+const trZ = t => LP(3.6, -.9, clamp((t - 15.5) / 5.2));
+/* ---------- kamera: enam resep baru ---------- */
+const BIDIKAN = [
+  [0, RK.drone({a: 0, b: 5.5, lintasan: [[-3.1, 1.7, 11.5], [-3.0, 1.75, 6.2], [-2.7, 2.35, 2.9], [-.3, 2.7, 2.1], [1.6, 2.3, 1.2]], lihat: [[-3, 1.5, 0], [-3, 1.1, 0], [-3, .9, -.4], [-3, .9, -.6], [-2.9, 1, -.5]]})],
+  [5.5, RK.panggulIkut({a: 5.5, b: 11.5, orang: jalanRico, letak: [-2.3, 1.5, .75], letak2: [-1.75, 1.52, 1.35]})],
+  [11.5, RK.panggulZoom({a: 11.5, b: 15.5, letak: [.35, 1.5, 3.9], luas: [-2.5, 1.0, 1.9], muka: [-1.7, 1.42, 2.34], zoom: 12.75, fov: [50, 19]})],
+  [15.5, RK.cctv({a: 15.5, b: 21, pojok: [-5.7, 4.15, -4.6], lihat: [-.6, .3, .4]})],
+  [21, rel([[21, [.55, 1.5, 4.3], [-2.35, .85, .7], 62], [27, [.4, 1.46, 4.2], [-2.35, .85, .7], 60]])],
+  [27, RK.aksiMenempel({a: 27, b: 32, benda: () => KAIT, pasang: [.02, -.06, .36], arah: [0, -1.6, -.6]})],
+  [32, RK.aksiMenempel({a: 32, b: 36, benda: () => RIG, pasang: [.06, .14, .52], arah: [0, -.02, -.5], atas: [0, 1, 0], fov: [84, 80]})],
+  [36, RK.wawancara({a: 36, b: 41, muka: () => [1.48, 1.3, 2.07], hadap: [.82, 0, .57], jarak: 2.35, sisi: -1})],
+  [41, rel([[41, [-.55, 1.2, -3.95], [-3.5, 1.15, -3.75], 56], [44.7, [-.7, 1.22, -3.95], [-3.6, 1.2, -3.75], 54], [46.5, [-.62, 1.24, -4.0], [-3.6, 1.2, -3.75], 56]])],
+  [46.5, RK.drone({a: 46.5, b: 52, lintasan: [[-2.2, 2.0, -4.5], [-2.5, 3.6, -4.1], [-2.7, 6.4, -3.5], [-2.8, 9.2, -3.1]], lihat: [[-3, 1, -2.4], [-3, .8, -2.0], [-2.9, .6, -1.5]], fov: [58, 54]})]];
+const _bd = bidikanDari(BIDIKAN), _ck = {t: -1};
+BIDIK = t => { if (_ck.t === t && _ck.siap) return _ck.B; siapGerak(t); const B = _bd(t); return B; };   // miring, buram, lensa, latar diteruskan apa adanya
+/* benda yang ditempeli kamera ditaruh dulu */
+function siapGerak(t) { const [ax, az] = ayun(t), y = tinggiKait(t); DEREK.rotation.set(az, .25 * Math.sin((t - 27) * .7), ax); KAIT.position.set(0, -y, 0); TALIB.position.set(0, -y / 2, 0); TALIB.scale.y = y; const a = putarKunci(t); RIG.position.set(1.4, 1.15, 1.68); RIG.rotation.set(0, 0, a); DEREK.updateMatrixWorld(true); RIG.updateMatrixWorld(true); }
+const NAMA = t => ADEGAN[adegan(t)][1], jamCepat = t => LA.antar(JAMK, t);
+const JAMK = [[0, 17], [21, 17.2], [26.6, 21], [27, 21.1], [32, 22.5], [36, 22.6], [41, 23 + 49 / 60], [44.6, 23 + 58 / 60], [44.7, 24], [52, 24]];
+EP = {meja: new Set(), sambung: new Set(ADEGAN.map(a => a[1])), pal: n => ['masuk', 'ikut', 'zoom'].includes(n) || (n === 'cepat' && T_NOW < 24) ? 'sore' : n === 'naik' || (n === 'lambat' && T_NOW > 45.6) ? 'padam' : n === 'lambat' ? 'redup' : 'malam', dekat: () => [.03, 200], bayang: B => [B.s[0], B.s[1], B.s[2], 7, 40], pasca: () => ({ex: 1.02, hangat: .25, tilt: .12, bl: .42, vig: .42}), subY: () => H * .745, mejaAdegan() {},
+  dunia(t, nama) { DRAMA.awal(); SPR.awal(); siapGerak(t);
+    { const L = t => LA.lompat(t, 21, .25).n, k = nama === 'cepat' ? sst(22.4, 25.2, t) : 0; if (nama === 'cepat') { matahari.color.copy(C('#FFB870')).lerp(C('#BFD0FF'), k); matahari.intensity = LP(2.3, 1.0, k); isi.intensity = LP(.5, .34, k); hemi.intensity = LP(.55, .5, k); } const mlm = EP.pal(nama) === 'malam' ? 1 : 0, pd = EP.pal(nama) === 'padam', nn = nama === 'cepat' ? LP(.45, 1, k) : pd ? 0 : nama === 'lambat' ? .3 : mlm || .45; LN.forEach(l => { l.intensity = 1.5 * nn; }); mNeon.color.setScalar(LP(.25, 2.6, nn)); }
+    const G = GARASI.userData.parts, M = MOBIL.userData.parts; if (G.pintua) G.pintua.rotation.x = nama === 'masuk' ? 1.5 : 0;
+    const atas = nama === 'naik'; for (const k in G) if (/^(atap|neon|lampu)/.test(k)) G[k].visible = !atas; NEON.forEach(n => { n.visible = !atas; });
+    if (M.kap) M.kap.rotation.x = nama === 'zoom' ? -1.05 * sst(12.5, 12.62, t) + .1 * Math.exp(-(Math.max(0, t - 12.6)) * 5) * Math.sin((t - 12.6) * 26) * (t > 12.6 ? 1 : 0) : nama === 'cepat' ? (LA.lompat(t, 21, .25).n % 24 < 13 ? -1.05 : 0) : 0;
+    const tb = nama === 'lambat' || nama === 'naik' || nama === 'cctv'; if (M.bagasi) M.bagasi.visible = !tb;
+    [TROLI, OVEN, KURSI, JOK, DEREK, PELAT, PAS].forEach(o => { o.visible = false; }); KARDUS.forEach(o => { o.visible = false; }); LAPI.intensity = 0; DEREK.visible = nama === 'kait'; ROK.visible = nama !== 'wawancara'; LATAR[1].visible = nama !== 'lambat';
+    OVEN.rotation.set(0, PI, 0); OVEN.position.set(0, 0, 0); if (OVEN.parent !== DUNIA) DUNIA.add(OVEN);
+    if (nama === 'kait') { KAIT.add(OVEN); OVEN.visible = true; OVEN.position.set(0, -1.02 - 1.0, 0); OVEN.rotation.y = 0; }
+    if (nama === 'cctv') { TROLI.visible = OVEN.visible = true; TROLI.position.set(-.2, 0, trZ(t)); TROLI.rotation.y = 0; OVEN.position.set(-.2, .97, trZ(t)); OVEN.rotation.y = 0; }
+    if (tb && nama !== 'cctv') { OVEN.visible = true; OVEN.position.set(...dm(0, .47, -2.28)); } }};
+/* ---------- orang per adegan ---------- */
+const lompatDi = (t, i, L) => { const n = LA.lompat(t, 21, .25).n; return L[Math.floor((n + i * 1.7) / 3) % L.length]; };
+const AD = {
+  masuk(t) { P('lou', 'diam', t, {x: -1.4, z: -.1, ry: -1.6, raut: 'stern', tengok: [0, .2]}); P('rico', 'bicara', t, {x: -4.75, z: 1.9, ry: 1.0, raut: 'grin', lirik: 1}); P('tony', 'diam', t, {x: -4.75, z: -.3, ry: 1.2, raut: 'worried'}); P('dex', 'diam', t, {x: -1.2, z: -1.3, ry: -1.3, raut: 'grin'}); O.montir1.jalan('jalan', t, {x: 3.6, z: 1.6, ry: PI, raut: 'neutral'}); O.montir2.jalan('jalan', t, {x: 1.9, z: -3.3, ry: .1, raut: 'stern'}); P('montir3', 'diam', t, {x: -.9, z: -3.75, ry: PI, raut: 'stern'}); },
+  ikut(t) { const p = jalanRico(t), st = sst(9.8, 10.35, t), s = Math.min(t, 10.1) - 5.5; O.rico.pose('jalan', s, {x: p[0], z: p[2], ry: LP(-PI / 2 + .02, -.95, sst(10.0, 10.9, t)), raut: 'grin', campur: ['bicara', Math.max(0, t - 9.4), st], tengok: [LP(.35 * Math.sin(t * 1.1), -.1, st), 0], lirik: t > 6.2 && Math.sin(t * 9) > -.3 ? 1 : 0});
+    O.montir1.jalan('jalan', t - 5.5, {x: 2.7, z: -2.4, ry: .15, raut: 'neutral'}); P('lou', 'diam', t, {x: -1.5, z: .3, ry: -1.5, raut: 'stern', tengok: [0, .25]}); raih(O.lou, 'Right', [-2.05, .96, .5], {telapak: [0, -1, 0]}); P('dex', 'diam', t, {x: 1.0, z: -.6, ry: .5, raut: 'grin'}); P('montir3', 'diam', t, {x: 4.7, z: .9, ry: PI / 2, raut: 'stern'}); P('montir2', 'diam', t, {x: 2.2, z: -3.7, ry: PI, raut: 'neutral'}); },
+  zoom(t) { const k = sst(12.55, 12.75, t); P('tony', 'diam', t, {x: -1.72, z: 2.32, ry: LP(-1.75, .72, sst(12.62, 12.95, t)), raut: k > .4 ? 'shock' : 'neutral', tengok: [LP(0, .28, k), LP(.12, -.02, k)]}); tekuk(O.tony, -.16 * sst(12.55, 12.75, t) * (1 - .6 * sst(13.2, 13.9, t)) + .03 * Math.sin(t * 2)); P('dex', 'diam', t, {x: -4.55, z: 1.1, ry: 1.5, raut: k > .4 ? 'shock' : 'grin', tengok: [0, .15]}); if (k < .3) raih(O.dex, 'Left', [-3.82, .9, 1.4], {telapak: [0, -1, 0]}); P('montir1', 'diam', t, {x: -4.9, z: -1.2, ry: .9, raut: 'neutral'}); P('lou', 'diam', t, {x: -3.9, z: 3.05, ry: 2.7, raut: 'worried'});
+    for (let i = 0; i < 26; i++) { const t0 = 12.55 + i * .035, u = t - t0; if (u < 0 || u > 2.6) continue; const q = u / 2.6, a = hash(i * 3.1) * 6.28; SPR.push([-3 + Math.cos(a) * .5 * q + (hash(i) - .5) * .7, .95 + 1.7 * Math.pow(q, .7), 1.1 + Math.sin(a) * .4 * q], .35 + 1.0 * q, .35 + 1.0 * q, '#d8d4cc', .34 * (1 - q) * Math.min(1, u * 9), .8, {asap: 1}); } },
+  cctv(t) { const z = trZ(t), lg = (3.6 - z) / .85; [['montir1', .26, .4, .12], ['montir2', -.3, -.12, -.4]].forEach(([k, x, r, l], i) => { P(k, 'dorong', lg + i * .37, {x: -.2 + x, z: z + 1.05, ry: PI, raut: 'stern'}); pegang(O[k], 'Right', [-.2 + r, .855, z + .58], [-1, 0, 0], {tebal: .018}); pegang(O[k], 'Left', [-.2 + l, .855, z + .58], [1, 0, 0], {tebal: .018}); });
+    P('lou', 'diam', t, {x: -1.45, z: -3.2, ry: .5, raut: 'stern'}); P('dex', 'tunjuk', Math.min(2.9, Math.max(0, t - 16.5)), {x: 1.5, z: -1.4, ry: -.6, raut: 'grin'}); O.tony.jalan('jalan', t - 15.5, {x: 4.2, z: -3.4, ry: -1.45, raut: 'worried'}); P('montir3', 'diam', t, {x: 1.6, z: 1.8, ry: -1.4, raut: 'neutral'}); },
+  cepat(t) { const n = LA.lompat(t, 21, .25).n; KARDUS.forEach((o, i) => { o.visible = n < 5 + i * 3; }); JOK.visible = n >= 14 && n < 21; const q = (o, i, L) => { const [x, z, ry, tk, rt] = lompatDi(t, i, L); P(o, 'diam', n * 1.37 + i, {x, z, ry, raut: rt || 'stern'}); if (tk) { turun(O[o], tk * .3); tekuk(O[o], tk); } return [x, z]; };
+    q('lou', 0, [[-1.6, 1.35, -1.9, .5], [-1.5, .2, -1.6, .2], [-3.1, 2.75, PI, .55], [-1.6, 1.2, -1.8, .5], [-1.0, 2.2, -2.2, 0]]); q('montir1', 1, [[-4.5, 1.3, 1.7, .45], [-4.55, 2.3, 2.3, .1], [-3.7, 2.8, 2.9, .5], [-1.5, 2.1, -2.3, .3]]); q('montir2', 2, [[-1.45, -.4, -1.6, .4], [-.55, .9, -1.8, .3], [-2.4, 2.85, -2.8, .5], [-4.6, .7, 1.5, .4]]); q('montir3', 3, [[-.5, -.4, -1.2, .1], [-2.3, 2.9, 3.0, .3], [-1.5, -.9, -1.6, .35], [-.35, 1.6, -1.9, 0]]); q('dex', 4, [[-.6, .2, -1.6, 0, 'grin'], [-4.7, 1.9, 1.6, 0, 'grin'], [-.8, 1.4, -1.7, .2, 'grin']]); },
+  kait(t) { const K = [[2.35, .95, 2.75, 'montir1'], [2.15, -1.55, .5, 'lou'], [2.95, -1.85, 0, 'dex'], [3.75, -1.5, -.6, 'montir2'], [3.5, 1.05, -2.7, 'rico']]; K.forEach(([x, z, ry, k], i) => { P(k, 'diam', t, {x, z, ry, raut: ['worried', 'stern', 'grin', 'worried', 'shock'][i], tengok: [.1 * Math.sin(t * 1.75 + .5), -.42]}); }); P('tony', 'diam', t, {x: .2, z: -1.1, ry: 1.4, raut: 'worried', tengok: [0, -.3]}); },
+  kunci(t) { const a = putarKunci(t), d = [Math.sin(-a), Math.cos(a)], b = [1.4, 1.15, 1.68]; PELAT.visible = PAS.visible = true; PELAT.rotation.y = 0; PAS.position.set(b[0] - d[0] * .13, b[1] - d[1] * .13, b[2] + .02); PAS.rotation.set(0, 0, a);
+    P('lou', 'diam', 1.2 + (t - 32) * .5, {x: 1.42, z: 1.21, ry: .02, raut: Math.abs(a) > .35 ? 'stern' : 'worried', tengok: [.05 * Math.sin(t * 5), .28]}); const g = [b[0] - d[0] * .22, b[1] - d[1] * .22, b[2] + .02]; pegang(O.lou, 'Right', g, [d[0], d[1], 0], {tebal: .012}); P('montir1', 'diam', t, {x: -.6, z: -.2, ry: .7, raut: 'neutral'}); P('dex', 'diam', t, {x: 2.6, z: -.7, ry: -.3, raut: 'grin'}); },
+  wawancara(t) { KURSI.visible = true; KURSI.position.set(1.3, 0, 1.95); KURSI.rotation.y = .963; P('tony', 'duduk', 1 + .5 * Math.sin((t - 36) * .8), {x: 1.42, z: 2.03, y: .15, ry: .963 + .03 * Math.sin(t * .9), raut: t < 38.6 ? 'happy' : 'worried', tengok: [t < 38.8 ? .12 * Math.sin(t * 1.9) : LP(0, -.35, sst(38.8, 39.2, t)) + .33 * sst(40, 40.3, t),   .04 + .08 * Math.sin(t * 2.7)], lirik: (t < 38.4 || t > 39.6) && Math.sin(t * 11) + .5 * Math.sin(t * 17) > -.2 ? 1 : 0}); tekuk(O.tony, .05 + .045 * Math.sin(t * 1.7)); { const k = sst(36.7, 37.1, t) * (1 - sst(38.2, 38.7, t)); if (k > 0) raih(O.tony, 'Right', [1.42 + .03 * Math.sin(t * 6), .98 + .05 * Math.sin(t * 5), 2.38], {k, telapak: [0, 1, .3], jari: [.6, .2, .6]}); } O.montir2.jalan('jalan', t - 36, {x: -.6, z: -3.3, ry: .55, raut: 'neutral'}); P('lou', 'diam', t, {x: -1.4, z: -.1, ry: -1.5, raut: 'stern', tengok: [0, .2]}); P('dex', 'diam', t, {x: -1.3, z: 1.2, ry: -2, raut: 'grin'}); P('montir1', 'diam', t, {x: -.9, z: -3.8, ry: PI, raut: 'stern'}); },
+  lambat(t) { const w = JW(t), nyala = JW(42.1), u = w - nyala, m = [-3, .47 + .72, CAR[2] - 2.28 - .37], ka = sst(0, .25, u); P('dex', 'diam', w, {x: -4.5, z: -3.95, ry: 1.2, raut: ka > .3 ? 'shock' : 'grin', tengok: [-.35, .05]}); tekuk(O.dex, -.2 * ka); P('tony', 'diam', w, {x: -4.35, z: -4.6, ry: .9, raut: ka > .5 ? 'shock' : 'worried', tengok: [-.3, 0]}); tekuk(O.tony, -.16 * ka); P('lou', 'diam', w, {x: -5.4, z: -4.35, ry: 1.1, raut: ka > .5 ? 'grin' : 'stern', tengok: [-.2, 0]});
+    apiSembur(u, m, LP(1.05, .4, sst(1.6, 2.4, u))); if (u > .8) apiOven(w, m); LAPI.position.set(-3, 1.5, -3.7); LAPI.intensity = 1.5 * sst(0, .2, u) * (1 - .6 * sst(1.6, 2.4, u)) * (.9 + .1 * Math.sin(w * 31)); },
+  naik(t) { const m = [-3, 1.19, CAR[2] - 2.65]; apiOven(t, m); LAPI.position.set(-3, 1.45, -3.35); LAPI.intensity = .6 * (.92 + .08 * Math.sin(t * 23)); [['dex', -4.3, -3.4, 1.1, 'shock'], ['tony', -4.7, -4.2, .9, 'sad'], ['lou', -1.6, -3.5, -1.2, 'stern'], ['rico', -1.35, -4.3, -.9, 'worried'], ['montir1', -4.9, -2.2, 1.4, 'worried'], ['montir2', -1.1, -2.4, -1.4, 'worried']].forEach(([k, x, z, ry, r]) => P(k, 'diam', t * .6, {x, z, ry, raut: r, tengok: [0, .12]})); }};
+window.KARAKTER = (t, nama) => { for (const k in O) O[k].sembunyi(); AD[nama](t); SPR.akhir(); DRAMA.akhir(); };
+LA.pasang({jam: JAMK, uang: [[0, 1500], [23.4, 1200, 'SPRINGS & STEEL']], hari: 'DAY 1', muncul: .6, timelapse: [[21, 27]], nama: [[36.4, 40.6, 'TONY', 'It was his grandpa’s car']], cctv: {cam: 'CAM 04'}});
+let _g = ''; const gy_ = document.getElementById('gaya');
+seriSiap(Object.fromEntries(ADEGAN.map(a => [a[1], GAYA[a[1]][0]])));
+const SCENE = {
+  dur: TOTAL,
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: [], y: () => ({x: W / 2, y: subY})},
+  audio: {vo: [], sfx: [], music: null},
+  muat: () => Promise.all([document.fonts.load(`400 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`), formaSiap()]),
+  build(tl) { grainOn(.06); pasangJudul(tl); },
+  frame(t) { T_NOW = LA.waktu(t); LA.gambar(t); const n = NAMA(t); if (_g !== n) { _g = n; gy_.innerHTML = `${GAYA[n][0]}<small>${GAYA[n][1]}</small>`; } }
+};

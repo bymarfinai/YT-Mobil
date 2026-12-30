@@ -1,0 +1,16 @@
+garasi-bengkel
+mobil-sedan-87-butut
+jam-dinding-selam-43 @1024
+perabot-meja-bengkel-kayu @512
+barang-rak @512
+perabot-rak-besi @512
+perabot-meja-kantor @512
+perabot-kursi @512
+barang-drum-merah @512
+barang-drum @512
+barang-kardus @512
+barang-tangga @512
+jok-balap @1024
+oven-batu-gas
+troli-oven @1024
+genggam-kunci-pas
