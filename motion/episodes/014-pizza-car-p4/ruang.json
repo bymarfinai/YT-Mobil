@@ -1,0 +1,319 @@
+{
+ "orang": {
+  "rico": {
+   "tinggi": 1.76
+  },
+  "lou": {
+   "tinggi": 1.82
+  },
+  "dex": {
+   "tinggi": 1.74
+  },
+  "tony": {
+   "tinggi": 1.74
+  },
+  "marv": {
+   "tinggi": 1.76
+  },
+  "montir1": {
+   "tinggi": 1.72
+  },
+  "montir2": {
+   "tinggi": 1.76
+  },
+  "montir3": {
+   "tinggi": 1.78
+  }
+ },
+ "adegan": [
+  {
+   "ad": "2 tutup",
+   "orang": "lou",
+   "gerak": "angkat_tutup_a",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -2.26,
+    -1.17
+   ],
+   "hadap": 0,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.4,
+    1.5,
+    3
+   ]
+  },
+  {
+   "ad": "2 tutup",
+   "orang": "montir2",
+   "gerak": "angkat_tutup_b",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -2.26,
+    -1.17
+   ],
+   "hadap": 0,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.4,
+    1.5,
+    3
+   ]
+  },
+  {
+   "ad": "3 ukur",
+   "orang": "lou",
+   "gerak": "meteran",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -3.05,
+    0.4
+   ],
+   "hadap": 90,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.4,
+    1.2,
+    2
+   ]
+  },
+  {
+   "ad": "4 bemper",
+   "orang": "dex",
+   "gerak": "bemper",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -3.03,
+    0.42
+   ],
+   "hadap": 90,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "ad": "6 roda",
+   "orang": "montir1",
+   "gerak": "copot_roda",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.138,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi",
+    "r_rl"
+   ],
+   "dekat": [
+    -1.45,
+    1.176
+   ],
+   "hadap": 180,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.2,
+    1,
+    2.5
+   ]
+  },
+  {
+   "ad": "12 kunci",
+   "orang": "lou",
+   "gerak": "momen",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    },
+    {
+     "kunci": "oven-batu-gas",
+     "x": -2.28,
+     "y": 0.519,
+     "z": 0,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -3.09,
+    0.79
+   ],
+   "hadap": 90,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0,
+    0.6,
+    1.2
+   ]
+  },
+  {
+   "ad": "14 aki",
+   "orang": "dex",
+   "gerak": "aki",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    },
+    {
+     "kunci": "oven-batu-gas",
+     "x": -2.28,
+     "y": 0.519,
+     "z": 0,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -2.34,
+    1.2
+   ],
+   "hadap": 180,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.3,
+    1.5,
+    3
+   ]
+  },
+  {
+   "ad": "14 sabun",
+   "orang": "dex",
+   "gerak": "sabun",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    },
+    {
+     "kunci": "oven-batu-gas",
+     "x": -2.28,
+     "y": 0.519,
+     "z": 0,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -3.27,
+    -0.26
+   ],
+   "hadap": 90,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.3,
+    1,
+    1.5
+   ]
+  },
+  {
+   "ad": "15 tombol",
+   "orang": "dex",
+   "gerak": "tombol",
+   "tempat": [
+    {
+     "kunci": "mobil-sedan-87-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    },
+    {
+     "kunci": "oven-batu-gas",
+     "x": -2.28,
+     "y": 0.519,
+     "z": 0,
+     "ry": -90
+    }
+   ],
+   "tanpa": [
+    "r_bagasi"
+   ],
+   "dekat": [
+    -3.27,
+    -0.57
+   ],
+   "hadap": 90,
+   "lantai": 0,
+   "tetap": true,
+   "detik": [
+    0.8,
+    1.36
+   ]
+  }
+ ]
+}

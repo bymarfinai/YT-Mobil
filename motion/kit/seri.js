@@ -325,7 +325,8 @@ function gambar(t) {
   const fokus = proyeksiDunia(...BK.s)[1], U = AKHIR.uniforms, P = Object.assign({tilt: diMeja ? .6 : .4, ex: diMeja ? 1.0 : 1.08, bl: .5, sat: .98, vig: .5, hangat: .4}, EP.pasca ? EP.pasca(nama) : {});
   U.tS.value = RT.texture; U.tB1.value = B4a.texture; U.tB2.value = B8a.texture; U.tR.value = RRAY.texture; U.tT.value = RTS.texture;
   U.ry.value = ry; U.fok.value = 1 - clamp(fokus, 0, H) / H; U.tilt.value = P.tilt; U.ex.value = P.ex; U.bl.value = P.bl; U.sat.value = P.sat; U.vig.value = P.vig; U.hangat.value = P.hangat;
-  let g = 1 - sstep(0, .35, t); g = Math.max(g, sstep(TOTAL - .7, TOTAL, t)); BATAS.forEach(b => { g = Math.max(g, .93 * (t < b ? sstep(b - .14, b, t) : 1 - sstep(b, b + .2, t))); });
+  let g = EP.langsungTerang ? 0 : 1 - sstep(0, .35, t);   /* EP.langsungTerang: gambar pertama tidak memudar dari hitam (014) */
+  g = Math.max(g, sstep(TOTAL - .7, TOTAL, t)); BATAS.forEach(b => { g = Math.max(g, .93 * (t < b ? sstep(b - .14, b, t) : 1 - sstep(b, b + .2, t))); });
   U.gelap.value = g; lewat(AKHIR, null);
   aturJudul(t);
   subY = EP.subY ? EP.subY(nama, diMeja) : diMeja ? H * .76 : H * .72;

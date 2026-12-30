@@ -1,5 +1,5 @@
 {
- "_": "014: empat tokoh tetap, Marv, tiga montir dari 011. Gerak kerja racikan baru (racik/bengkel.js), tanpa kredit, MENUNGGU PENILAIAN USER. Letak alat tiap frame: meta benda di klipnya, lihat episodes/014-pizza-car-p4/GERAK.md.",
+ "_": "014: empat tokoh tetap, Marv, tiga montir dari 011. Gerak kerja racikan baru (racik/bengkel.js), tanpa kredit, disetujui user 30 Des 2026. Letak alat tiap frame: meta benda di klipnya, lihat episodes/014-pizza-car-p4/GERAK.md.",
  "raut": ["neutral", "happy", "stern", "grin", "worried", "shock", "sad", "smirk"],
  "klip": {
   "diam": ["tripo:idle", 0, 6, "neutral"],
@@ -43,7 +43,7 @@
  },
  "orang": {
   "rico": {"resep": "rico", "klip": ["diam", "bicara", "jalan", "lihat_buntut", "wawancara", "semburan", "sorak", "bengong", "menang"]},
-  "lou": {"resep": "lou", "klip": ["diam", "bicara", "jalan", "gerinda", "angkat_tutup_a", "meteran", "geleng", "tarik_a", "wawancara", "semburan", "sorak", "bengong"]},
+  "lou": {"resep": "lou", "klip": ["diam", "bicara", "jalan", "gerinda", "angkat_tutup_a", "meteran", "momen", "geleng", "tarik_a", "wawancara", "semburan", "sorak", "bengong"]},
   "dex": {"resep": "dex", "klip": ["diam", "bicara", "jalan", "bemper", "lihat_atas", "tarik_b", "sabun", "aki", "tombol", "wawancara", "semburan", "sorak", "bengong", "menang"]},
   "tony": {"resep": "tony", "klip": ["diam", "bicara", "jalan", "lari", "tunggu", "tengok", "wawancara", "semburan", "sorak", "bengong"]},
   "marv": {"resep": "marv", "klip": ["diam", "bicara", "jalan", "bawa_per", "pamer_per", "wawancara", "tepuk", "semburan", "sorak", "bengong"]},

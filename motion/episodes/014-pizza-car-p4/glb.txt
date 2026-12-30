@@ -1,0 +1,36 @@
+studio-bolt
+panggung-roda
+gerai-marv
+pojok-wawancara
+ruang-cat @1024
+lampu-sorot-studio @512
+kamera-cctv @512
+mobil-sedan-87-bongkar
+suspensi-belakang
+dongkrak-lantai @1024
+jackstand @512
+derek-mesin @1024
+gantungan-oven @1024
+rangka-bagasi @1024
+mesin-las @1024
+oven-batu-gas
+troli-oven @1024
+roda-undian @1024
+genggam-gerinda
+genggam-stang-las @1024
+genggam-topeng-las @1024
+genggam-kunci-momen
+genggam-botol-semprot
+genggam-meteran
+genggam-per-lama
+genggam-per-tebal
+genggam-jepit-aki-merah
+genggam-jepit-aki-hitam
+perabot-papan-tulis @512
+perabot-meja-bengkel-kayu @512
+perabot-rak-besi @512
+barang-rak @512
+barang-drum-merah @512
+barang-drum @512
+barang-tangga @512
+barang-kardus @512

@@ -1,0 +1,65 @@
+[
+ {
+  "kunci": "bawah|paha|orang |tripo:walk",
+  "no": 9,
+  "adegan": "bawah",
+  "bagian": "paha",
+  "benda": "badan orang lain",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "bawah|batok kepala|aset < oven-batu-gas|tripo:walk",
+  "no": 9,
+  "adegan": "bawah",
+  "bagian": "batok kepala",
+  "benda": "aset < oven-batu-gas",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "bawah|batok kepala|aset < gantungan-oven|tripo:walk",
+  "no": 9,
+  "adegan": "bawah",
+  "bagian": "batok kepala",
+  "benda": "aset < gantungan-oven",
+  "gerak": "tripo:walk",
+  "besar": true
+ },
+ {
+  "kunci": "bongkar|barang di tangan (r_tuas)|aset < mobil-sedan-87-bongkar|tripo:pompa_dongkrak",
+  "no": 6,
+  "adegan": "bongkar",
+  "bagian": "barang di tangan (r_tuas)",
+  "benda": "aset < mobil-sedan-87-bongkar",
+  "gerak": "tripo:pompa_dongkrak",
+  "besar": false
+ },
+ {
+  "kunci": "kunci|lengan bawah|aset < oven-batu-gas|tripo:kencang_momen",
+  "no": 12,
+  "adegan": "kunci",
+  "bagian": "lengan bawah",
+  "benda": "aset < oven-batu-gas",
+  "gerak": "tripo:kencang_momen",
+  "besar": false
+ },
+ {
+  "kunci": "kunci|lengan atas|aset < genggam-kunci-momen|tripo:kencang_momen",
+  "no": 12,
+  "adegan": "kunci",
+  "bagian": "lengan atas",
+  "benda": "aset < genggam-kunci-momen",
+  "gerak": "tripo:kencang_momen",
+  "besar": true
+ },
+ {
+  "kunci": "lompat|lengan bawah|aset < mobil-sedan-87-bongkar|tripo:turunkan_oven",
+  "no": 7,
+  "adegan": "lompat",
+  "bagian": "lengan bawah",
+  "benda": "aset < mobil-sedan-87-bongkar",
+  "gerak": "tripo:turunkan_oven",
+  "besar": false
+ }
+]
