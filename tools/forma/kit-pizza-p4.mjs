@@ -321,7 +321,7 @@ buat('rangka-bagasi', { nama: 'Rangka besi bagasi', kelompok: P4, acuan: 'rangka
   const dua = fn => DUA.map(([s]) => (s > 0 ? fn(1) : fn(-1)));
   const rentang = (s, r, a, b) => (s > 0 ? arch(r, a, b) : arch(r, -b, -a));
   buat('mobil-sedan-87-bongkar', { nama: 'Sedan 1987 cat pudar, versi bongkar', kelompok: P4, acuan: asal.acuan, tahun: 1987, ukuran: asal.ukuran, halus: asal.halus, kotor: asal.kotor,
-    lukis: { ...lukisAsal, awalan: 0, bagian: { ...lukisAsal.bagian, rumah_roda: { pola: 'cat', aus: 0 }, r_bautengsel_kepala: { karat: .9 }, engsel_dudukan: { karat: .5 }, r_bagasi_engsel: { karat: .4 } } } }, K => {
+    lukis: { ...lukisAsal, px: 2048, awalan: 0, bagian: { ...lukisAsal.bagian, rumah_roda: { pola: 'cat', aus: 0 }, r_bautengsel_kepala: { karat: .9 }, engsel_dudukan: { karat: .5 }, r_bagasi_engsel: { karat: .4 } } } }, K => {
     dariStok(K, 'mobil-sedan-87-butut', { data: { poros: asal.poros, gerak: asal.gerak, anak: asal.anak, titik: asal.titik },
       buang: /^(per_belakang|gandar_belakang|arch_dalam1)/,
       ganti: (b, n) => {
@@ -621,7 +621,7 @@ buat('gerai-marv', { nama: 'Gerai suku cadang Marv', kelompok: P4, acuan: 'gerai
   DUA.forEach(([s, sd]) => { [.6, 1.3, 2.0].forEach((y, i) => { K.add(`gantung_${sd}_tali_${i}`, silinder(.003, .55, s * X, y, zt - .275, 'z', 6), BAJA_GELAP); }); K.ulang(`gantung_${sd}_dop`, `${bubut([[0, .035], [.05, .03], [.1, .04], [.16, .025], [.18, .005], [.18, 0], [0, .02]], 28)} | rot(0,${s * 90},0)`, [.6, 1.3, 2.0].map(y => [s * X, y, zt - .72]), KROM); });
   ban(K, 'samping_ban', [[-3.78, .55, 0, 0], [-3.76, .57, .22, 25], [-3.79, .54, .44, 60], [-3.77, .56, .66, 10], [3.76, .3, 0, 0], [3.78, .32, .22, 35], [3.76, .3, .44, 5]], .33, .22);
   K.add('samping_peti', gab([kotak(.56, .5, .02, 3.72, 1.3, .02), ...[-1, 1].flatMap(s => [.07, .19, .31, .43].flatMap(zz => [kotak(.56, .02, .09, 3.72, 1.3 + s * .24, zz, .002), kotak(.02, .46, .09, 3.72 + s * .27, 1.3, zz, .002)]))]), KAYU); K.ulang('samping_peti_per', perKeong(.0085, .06, 0, .28, 5.2, 14, 8), [[3.58, 1.18, .28], [3.75, 1.22, .3], [3.86, 1.4, .27], [3.62, 1.42, .29]], MERAH, [[8, 6, 0], [-9, 0, 0], [0, 12, 0], [6, -10, 0]]);
-  Object.assign(K.titik, { berdiri: [[1.35, 0, -1.25, 0, 'Marv di balik meja'], [-1.2, 0, .1, 0, 'Marv di celah tirai kiri meja'], [.4, 0, 1.6, 180, 'pembeli di karpet']], taruh: [[-1.7, .013, 1.75, 0, 'tempat oven dipajang, di karpet']], tulisan: [[0, 3.66, .53, 0, 'papan nama kosong 3,96 × 0,66 m, muka ke +z']], lampu: [-2.4, -.8, .8, 2.4].map(x => [x, 2.78, .2, 0, 'lampu sorot kecil']), kamera: [[-2.6, 1.6, 5.2, .4, 1.6, -1], [2.8, 1.5, 2.6, .9, 1.3, -.8]] });
+  Object.assign(K.titik, { berdiri: [[1.35, 0, -1.25, 0, 'Marv di balik meja'], [-1.2, 0, .1, 0, 'Marv di celah tirai kiri meja'], [.4, 0, 1.6, Math.PI, 'pembeli di karpet']], taruh: [[-1.7, .013, 1.75, 0, 'tempat oven dipajang, di karpet']], tulisan: [[0, 3.66, .53, 0, 'papan nama kosong 3,96 × 0,66 m, muka ke +z']], lampu: [-2.4, -.8, .8, 2.4].map(x => [x, 2.78, .2, 0, 'lampu sorot kecil']), kamera: [[-2.6, 1.6, 5.2, .4, 1.6, -1], [2.8, 1.5, 2.6, .9, 1.3, -.8]] });
 });
 
 buat('panggung-roda', { nama: 'Panggung roda undian dan jam besar', kelompok: P4, acuan: 'panggung acara TV 7,6 × 4 m (perkiraan)', ukuran: [7.9, 4.2, 4.75], halus: 28, kotor: 0, lukis: { besar: true } }, K => {
@@ -647,7 +647,7 @@ buat('panggung-roda', { nama: 'Panggung roda undian dan jam besar', kelompok: P4
   K.add('r_jamjam_jarum', prismaY([[-.024, -.1], [.024, -.1], [.032, .3], [0, .42], [-.032, .3]].map(([x, zz]) => [jx + x, jz + zz]), jy - .082, jy - .074), HITAM); poros(K, 'jamjam', jx, jy - .078, jz, ['z', -6.283, 0]);
   K.add('r_jammenit_jarum', prismaY([[-.016, -.14], [.016, -.14], [.02, .5], [0, .62], [-.02, .5]].map(([x, zz]) => [jx + x, jz + zz]), jy - .098, jy - .09), HITAM); poros(K, 'jammenit', jx, jy - .094, jz, ['z', -6.283, 0]);
   K.add('jam_poros', geser('cyl(.035,.06,segs=20,axis=y)', jx, jy - .085, jz), MERAH);
-  Object.assign(K.titik, { taruh: [[-1.5, hp, -.35, 0, 'roda-undian (skala 1) berdiri di sini'], [1.45, hp, -.3, 0, 'roda-bonus bila dua-duanya dipakai']], berdiri: [[.35, hp, .55, 0, 'Rico di sebelah roda'], [0, 0, 2.7, 180, 'peserta di depan panggung']], jam: [[jx, jz, -(jy - .078), 0, 'jam Ø 1,5 m; kedua jarum tegak = 12:00; putar z = −sudut']], kamera: [[0, 1.6, 5.6, 0, 2, 0], [-2.8, 1.2, 3.8, .2, 2.2, -.6]] });
+  Object.assign(K.titik, { taruh: [[-1.5, hp, -.35, 0, 'roda-undian (skala 1) berdiri di sini'], [1.45, hp, -.3, 0, 'roda-bonus bila dua-duanya dipakai']], berdiri: [[.35, hp, .55, 0, 'Rico di sebelah roda'], [0, 0, 2.7, Math.PI, 'peserta di depan panggung']], jam: [[jx, jz, -(jy - .078), 0, 'jam Ø 1,5 m; kedua jarum tegak = 12:00; putar z = −sudut']], kamera: [[0, 1.6, 5.6, 0, 2, 0], [-2.8, 1.2, 3.8, .2, 2.2, -.6]] });
 });
 
 buat('pojok-wawancara', { nama: 'Pojok wawancara', kelompok: P4, acuan: 'set wawancara 4,6 m di sudut bengkel (perkiraan)', ukuran: [5.6, 2.8, 2.85], halus: 28, kotor: .15,
@@ -702,7 +702,7 @@ buat('ruang-cat', { nama: 'Ruang cat', kelompok: P4, acuan: 'bilik cat 6,4 × 5,
   K.add('kereta', gab([kotak(.7, .42, .03, -2.35, 2.25, .3, .004), kotak(.7, .42, .03, -2.35, 2.25, .82, .004), ...[-1, 1].flatMap(s => [-1, 1].map(t => kotak(.03, .03, .8, -2.35 + s * .33, 2.25 + t * .19, .45)))]), BAJA_GELAP); K.ulang('kereta_roda', silinder(.045, .03, 0, 0, .045, 'x', 16), [-1, 1].flatMap(s => [-1, 1].map(t => [-2.35 + s * .33, 2.25 + t * .19, 0])), PLASTIK_HITAM);
   [['#c22a22', -2.56, 2.33, .836], ['#e0a922', -2.34, 2.33, .836], ['#2a5fa8', -2.13, 2.33, .836], ['#efefe8', -2.5, 2.2, .316], ['#1d1f22', -2.24, 2.25, .316]].forEach(([w, x, y, z], i) => { K.add(`kaleng_${i}`, gab([silinder(.088, .19, x, y, z + .095, 'z', 24)]), BAJA); K.add(`kaleng_${i}_cat`, gab([silinder(.09, .11, x, y, z + .095, 'z', 24), silinder(.078, .01, x, y, z + .19, 'z', 24)]), CAT(w, .35)); });
   K.add('pistol', gab([kotak(.03, .15, .035, -2.35, 2.12, .97, .008), kotak(.026, .035, .1, -2.35, 2.17, .91, .008), silinder(.012, .04, -2.35, 2.03, .972, 'y', 12)]), BAJA); K.add('pistol_cawan', geser(bubut([[0, 0], [.02, 0], [.04, .02], [.042, .09], [0, .09]], 20), -2.35, 2.12, .985), KROM);
-  Object.assign(K.titik, { mobil: [[0, .02, 0, 0, 'mobil 5,4 m masuk, moncong ke +z atau −z (panjang bilik 5,8 m, pas-pasan)']], berdiri: [[1.6, .045, 1.2, -90, 'tukang cat']], lampu: [[-2.0, 1.3, -.55, 0, 'pemanas kiri'], [2.0, 1.3, .2, 0, 'pemanas kanan']], kamera: [[0, 1.6, 6.2, 0, 1.4, 0], [2.6, 1.7, 5.2, -.8, 1.2, 0]] });
+  Object.assign(K.titik, { mobil: [[0, .02, 0, 0, 'mobil 5,4 m masuk, moncong ke +z atau −z (panjang bilik 5,8 m, pas-pasan)']], berdiri: [[1.6, .045, 1.2, -Math.PI / 2, 'tukang cat']], lampu: [[-2.0, 1.3, -.55, 0, 'pemanas kiri'], [2.0, 1.3, .2, 0, 'pemanas kanan']], kamera: [[0, 1.6, 6.2, 0, 1.4, 0], [2.6, 1.7, 5.2, -.8, 1.2, 0]] });
 });
 
 buat('lampu-sorot-studio', { nama: 'Lampu sorot studio berkaki', kelompok: P4, acuan: 'lampu fresnel di kaki tiga, tinggi 2,5 m', ukuran: [1.1, 1.0, 2.6], halus: 30, kotor: 0, lukis: { px: 1024, lepas: 1 } }, K => {

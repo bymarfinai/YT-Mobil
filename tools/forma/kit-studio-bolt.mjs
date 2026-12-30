@@ -158,8 +158,8 @@ buat('studio-bolt', { nama: 'Studio Bolt by Midnight', kelompok: 'Set tetap acar
   const e = ([x, y, z]) => [x, z, -y];
   Object.assign(K.titik, {
     lampu: LP.map(q => [...e(q), 0, 'lampu gantung']), sorot: sor.map(q => [...e(q), 0, 'lampu sorot rel']),
-    area: [[0, 0, 0, 90, 'mobil: moncong +x (ry 90)'], [0, 0, -7.3, 0, 'panggung-roda'], [-10.2, 0, -6.3, 0, 'gerai-marv'], [10.2, 0, -6.7, 0, 'Lou dan papan rencana'], [-11.2, 0, 1.4, 90, 'area las'], [11.2, 0, 1, -90, 'ruang-cat (mulut ke −x)'], [-11.2, 0, 7.7, 180, 'pojok-wawancara (mulut ke −z)'], [11.2, 0, 7.7, 180, 'alat dan mesin']],
-    cctv: [[-14.6, 4.6, -9.6, 45, 'pojok'], [14.6, 4.6, -9.6, -45, 'pojok'], [-14.6, 4.6, 9.3, 135, 'pojok'], [14.6, 4.6, 9.3, -135, 'pojok']],
+    area: [[0, .012, 0, Math.PI / 2, 'mobil: moncong +x (ry 90°), di atas alas 1,2 cm'], [0, 0, -7.3, 0, 'panggung-roda'], [-10.2, 0, -6.3, 0, 'gerai-marv'], [10.2, 0, -6.7, 0, 'Lou dan papan rencana'], [-11.2, 0, 1.4, Math.PI / 2, 'area las'], [11.2, 0, 1, -Math.PI / 2, 'ruang-cat (mulut ke −x)'], [-11.2, 0, 7.7, Math.PI, 'pojok-wawancara (mulut ke −z)'], [11.2, 0, 7.7, Math.PI, 'alat dan mesin']],
+    cctv: [[-14, 4.6, -9.99, 0, 'pojok; putar y 0,75, kepala x 0,35'], [14, 4.6, -9.99, 0, 'putar −0,75'], [-14, 4.6, 9.99, Math.PI, 'putar −0,75'], [14, 4.6, 9.99, Math.PI, 'putar 0,75']],
     kamera: [[7, 2.2, 8.4, -1, 1, 0], [-7.5, 5, 8.5, 1, .8, -1], [0, 1.7, 9, 0, 1.6, 0]],
   });
 });
