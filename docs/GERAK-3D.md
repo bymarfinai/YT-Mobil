@@ -163,7 +163,7 @@ Pengganti klip kaget tanpa senapan, supaya senapan tidak hilang sebentar saat di
 ## Gerak racikan (tanpa kredit Tripo)
 Gerak yang tidak ada di preset Tripo dibuat dari klip Tripo yang sudah ada: `node tools/tripo/racik-gerak.cjs [nama]`. Resepnya di `tools/tripo/racik/*.js`, dijalankan di halaman galeri, lalu dipanggang ke format `padat.mjs` (`assets/gerak/tripo/<nama>.json`). Jadi galeri, `uji-gerak.cjs`, dan `panggang-tokoh.cjs` langsung bisa membacanya (`tripo:<nama>`). Di `preset.json` entrinya ditandai `"racik"`, dan `padat.mjs` melewatinya.
 
-**Status: kelompok 1–8 disetujui user sebagai stok (27 Des 2026)**: pakai ini dulu sebelum membuat gerak baru, dan jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Kelompok sesudahnya belum disetujui sampai dinyatakan.
+**Status: kelompok 1–8 disetujui user sebagai stok (27 Des 2026), kelompok 9 disetujui 30 Des 2026**: pakai ini dulu sebelum membuat gerak baru, dan jangan ubah geraknya tanpa izin user. Pratinjau adegannya tetap harus disetujui sebelum dipasang ke episode. Kelompok sesudahnya belum disetujui sampai dinyatakan.
 
 | Klip | Isi | Dari |
 |---|---|---|
@@ -341,7 +341,7 @@ Diminta user sesudah kelompok 1–7 disetujui. Resep `tools/tripo/racik/tolong.j
 - Uji 27 Des 2026: 15 klip lulus di cetakan, `pejuang`, `inggris`, `baret`, 59, 66, 74, dan 99. Tokoh 4 (`opa`) masih kena di tiga klip: barang gantung di pinggangnya menembus peti `balut_b` (11 cm) dan kursi `kemudi_a` (4 cm), dan menyentuh tepi geladak di `tarik_air_b` (2 cm). Di adegan, pakai tokoh lain untuk peran itu atau sembunyikan barangnya. Kursi dan peti dibuat dangkal (30 cm) dan memakai `meta.jok` dengan `jokMaks: .14` (galeri boleh mengangkat tokoh tebal sampai 14 cm, bawaannya 7 cm), supaya paha dan betis tokoh tebal tidak ambles. Klip lama (`salaman_a`, `serah_terima_a`, `bopong_a`, `memapah_a`, `angkat_peti_a`, `naik_jip`, `berkuda`) diuji ulang sesudah galeri bisa memutar banyak pasangan, dan hasilnya sama seperti sebelumnya.
 - Batasan: benda masih kotak, silinder, dan bola (pintu, kuas, dahan, pisau cukur, roda kemudi; pakai aset seukuran di titik yang sama). Perban tidak ikut memanjang saat dililit, dan cat tidak menempel di dinding.
 
-### Kelompok 9: gerak bengkel 014 (30 Des 2026, BELUM disetujui user)
+### Kelompok 9: gerak bengkel 014 (**disetujui user 30 Des 2026**; jangan ubah geraknya tanpa izin)
 Resep `tools/tripo/racik/bengkel.js`, kelompok galeri `naskah`, 28 klip. Daftar lengkap, letak alat, dan titik sasaran: `episodes/014-pizza-car-p4/GERAK.md`.
 
 - Genggaman baru `pegang()` (menggenggam gagang) dan `telapak()` (menempel di permukaan) menekuk jari ke arah telapak. `K.genggam()` lama menekuk ke samping; klip lama yang sudah disetujui tidak diubah.

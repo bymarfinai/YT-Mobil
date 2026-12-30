@@ -1,6 +1,6 @@
 # 014 · Karakter dan gerak
 
-30 Des 2026. **Status: menunggu penilaian user** (Marv dan 28 gerak baru). Tanpa kredit Tripo. Tampilan Rico, Lou, Dex, dan Tony tidak diubah.
+30 Des 2026. **Status: Marv dan 28 gerak baru disetujui user (30 Des 2026)**; jangan diubah tanpa izin. `cek-gerak` di adegan jadi belum dijalankan. Tanpa kredit Tripo. Tampilan Rico, Lou, Dex, dan Tony tidak diubah.
 
 - Delapan orang: `motion/episodes/014-pizza-car-p4/tentara.json` (`rico`, `lou`, `dex`, `tony`, `marv`, `montir1`–`3`). Panggang: `node tools/tripo/panggang-tokoh.cjs 014-pizza-car-p4`.
 - Resep: `tools/tripo/racik/bengkel.js`. Gambar berurutan: `node tools/tripo/racik/lembar.cjs`.
