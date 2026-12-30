@@ -1,6 +1,6 @@
 # Rencana 014 · The Pizza Car, Part 4 "Six Hundred Pounds"
 
-Draf 1, 30 Des 2026, waktunya dari `giliran.json` versi ElevenLabs (`claude/014-suara`, 7a45405; belum dinilai user, jadi masih bisa bergeser). **Belum lolos `cek-alur.py`:** enam resep kamera bertanda * belum ada di `resep-kamera.js`, dan `ukur-ruang` menunggu aset serta gerak.
+Draf 1, 30 Des 2026, waktunya dari `giliran.json` versi ElevenLabs (`claude/014-suara`, 7a45405; disetujui user 30 Des 2026, waktunya tetap). **Belum lolos `cek-alur.py`:** enam resep kamera bertanda * belum ada di `resep-kamera.js`, dan `ukur-ruang` menunggu aset serta gerak.
 
 - **Benda pengikat:** bagasi mobil kakek Tony: tertutup → terbuka → berangka besi → terisi oven → menyala. Tampil di 16 dari 18 adegan.
 - **Gambar pertama ↔ gambar terakhir:** percikan gerinda di bagasi, studio terang dan ramai ↔ satu titik api di bagasi yang sama, studio gelap dilihat dari atas.
