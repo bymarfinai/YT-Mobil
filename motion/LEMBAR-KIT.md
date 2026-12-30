@@ -54,7 +54,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `mundurUngkap` · `bendaKeLensa` | mundur dari detail · benda lewat dekat lensa | `detail`, `arah`, `jarak` · `jalur`, `lewat`, `jam` |
 | `mataPelaku` · `potongan` | dari mata pelakunya · dalam dan luar sekaligus | `kepala`, `lihat` · `pusat`, `normal`, `jarak` |
 
-Gaya reality show (014, `drone` **disetujui user 30 Des 2026**, lima lainnya belum disetujui secara tersurat; setelan lengkap `episodes/014-pizza-car-p4/KAMERA.md`). `BIDIK` meneruskan hasilnya apa adanya, `miring` juga:
+Gaya reality show (014, **disetujui user 30 Des 2026**; setelan lengkap `episodes/014-pizza-car-p4/KAMERA.md`). `BIDIK` meneruskan hasilnya apa adanya, `miring` juga:
 
 | Nama | Yang dilihat | Yang diisi |
 |---|---|---|
@@ -62,7 +62,7 @@ Gaya reality show (014, `drone` **disetujui user 30 Des 2026**, lima lainnya bel
 | `cctv` · `aksiMenempel` | pojok atas · menempel di alat yang bergerak | `pojok`, `lihat` · `benda`, `pasang`, `arah` |
 | `wawancara` · `drone` | setinggi mata, latar buram · masuk pintu atau naik ke atap | `muka`, `hadap`, `jarak` · `lintasan`, `lihat` |
 
-## Tulisan layar acara: `layar-acara` (LA, **menunggu penilaian user**)
+## Tulisan layar acara: `layar-acara` (LA, **disetujui user 30 Des 2026**)
 | Tulis | Artinya |
 |---|---|
 | `LA.pasang({jam: [[t, 17], …], uang: [[t, 1500], [t, 1200, 'LABEL']], hari, nama: [[a, b, 'TONY', 'keterangan']], timelapse: [[a, b]], cctv: {cam}, warna, aksen})` | sekali, sesudah `BIDIK`, `EP`, dan `window.KARAKTER` |
