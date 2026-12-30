@@ -1,6 +1,6 @@
 # 014 · Suara: dialog, efek, musik montase
 
-30 Des 2026. Dialog dari ElevenLabs (izin user 30 Des 2026); efek dan musik dibuat sendiri, tanpa kredit. **Belum dinilai user.** Pembuatnya tidak bisa mendengar: angka di bawah hasil ukur, bukan penilaian enak atau tidaknya.
+30 Des 2026. Dialog dari ElevenLabs (izin user 30 Des 2026); efek dan musik dibuat sendiri, tanpa kredit. **Dialog disetujui user 30 Des 2026 ("okk"). Efek dan musik belum dinilai.** Aturan user: efek suara selalu dibuat sendiri, jangan dari ElevenLabs. Pembuatnya tidak bisa mendengar: angka di bawah hasil ukur, bukan penilaian enak atau tidaknya.
 
 ## Dialog
 `voice.mp3`, 16 kalimat, 66 kata, sama dengan `dialog.txt`. Kalimat terakhir selesai 86.33 (di layar +0,4 karena `at: .4`; batas 87). Rekaman per kalimat di `rekaman/`, model eleven_v4, 364 kredit untuk satu kali rekam semuanya.
@@ -44,10 +44,8 @@ Sudah ada, tidak dibuat ulang: `las_listrik`, `semburan_api`, `lampu_padam`, `ku
 - Dengan efek pakai `v` sekitar .27. Pada campuran contoh (300–5000 Hz, dibanding musik): dongkrak +6,8 dB, KLIK +5,1, per +3,9, baut +2,7, roda +0,6, las −2,9. Las bersifat latar.
 
 ## Yang harus dinilai dengan telinga
-1. Marv (Bill): terdengar licin dan ramah menjual atau tidak; Dex cocok atau tidak.
-2. "Dex." lalu "DEX.": naik jadi bentakan atau tidak.
-3. NGIIK: lucu atau mengganggu. Bagasi, roda, dan oven: terasa berat atau tidak.
-4. Musik: cocok untuk acara modif mobil atau terlalu keras.
+1. NGIIK: lucu atau mengganggu. Bagasi, roda, dan oven: terasa berat atau tidak.
+2. Musik: cocok untuk acara modif mobil atau terlalu keras.
 
 Belum dicek: campuran akhir dengan dialog dan alas bengkel (`suara.sh` di sesi video), dan katalog belum dibangun ulang (milik chat Video).
 
