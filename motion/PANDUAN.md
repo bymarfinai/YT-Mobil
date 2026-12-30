@@ -255,6 +255,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 
 **Tokoh baru berwajah hidup (kunci `*-baru`; `tony-baru` disetujui pemilik repo 30 Des 2026, dipakai utuh di 014; hasil ujinya `motion/episodes/uji-tony-014/catatan.md`)**
 - Klip `wawancara` (duduk): tangan kirinya masuk ke paha dan `cek-tembus` tidak menangkapnya. Pakai `pahaTony()` dari 014, dan lihat potret dekatnya.
+- **Curhat atau wawancara jangan di depan dinding** (catatan user 014): dudukkan orangnya di tengah studio, di belakangnya kru yang benar-benar kerja di dua atau tiga jarak (mengelas, membaut, lewat membawa barang). Latar buram secukupnya (`latar.kuat` ±.3) supaya kerjanya masih terbaca, kamera bergeser pelan, dua sudut kalau lebih dari 3 dtk, orangnya di seberang papan nama. Contoh: `curhat` di 014.
 - Senyum bertahan waktu bicara (raut dengan `smile` > 0,3); raut lain tidak berubah.
 - Di `tentara.json` tulis `"resep": "tony-baru"`; `panggang-tokoh.cjs` memanggil pemanggangnya sendiri. Daftar resep dan rautnya di `engine/tokoh-baru.js`.
 - Pasang kit `tokoh-baru.js` sesudah kit `tentara.js`, lalu ganti `tentara('tony', …)` dengan `tokohBaru('tony', …)`. Panggilan dan nama raut lama tetap jalan. Tambahannya: `raut` campuran, `mata`, `medan: true` untuk jalan di tanah tidak rata.

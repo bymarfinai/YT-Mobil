@@ -34,3 +34,4 @@ barang-drum-merah @512
 barang-drum @512
 barang-tangga @512
 barang-kardus @512
+barang-bangku @512

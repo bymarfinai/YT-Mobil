@@ -7,4 +7,4 @@ Satu baris per video (= satu Part). Tanpa juri AI: tulis kata user, jumlah GAGAL
 | 011 The Pizza Car P1 | tahap 2 jadi (29 Des 2026), pratinjau privat dikirim, **menunggu penilaian user**. User: "Benerin yg masih lemah, trus lanjut tahap 2. Sesuai rekomendasi dan kebutuhan lu" (montir latar dan mobil tanpa atap di adegan 8 dan 10 dipakai atas dasar ini) | 66,4 dtk | 0 | 4 | `motion/episodes/011-pizza-car-p1/lanjut.md` |
 | 012 The Pizza Car P2 | naskah saja | ±63 dtk | - | - | |
 | 013 The Pizza Car P3 | naskah saja | ±58 dtk | - | - | |
-| 014 The Pizza Car P4 | tahap 2 jadi (30 Des 2026), pratinjau privat dikirim, **menunggu penilaian user**. User: "benerin yg lemah abis itu lanjut tahap 2" | 90 dtk | 0 | 8 | `motion/episodes/014-pizza-car-p4/lanjut.md` |
+| 014 The Pizza Car P4 | tahap 2 jadi (30 Des 2026), pratinjau privat dikirim, **menunggu penilaian user**. User: "benerin yg lemah abis itu lanjut tahap 2"; "Betulkan 4 yang lemah"; "iya yg wawancara terlalu flat, background jg gabagus. gada depth camera nya" (dibetulkan, pratinjau baru dikirim) | 90 dtk | 0 | 6 | `motion/episodes/014-pizza-car-p4/lanjut.md` |
