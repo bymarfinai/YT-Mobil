@@ -64,7 +64,7 @@ Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony`. **Disetujui pemi
 
 | Episode | Naskah | Aset | Video |
 |---|---|---|---|
-| 001 The Pizza Car | Draf revisi 2 | Part 1 lengkap, Part 2–3 sebagian: `qa/eps001/ASET-001.md`; garasi, roda, mobil, dan benda Part 1 disetujui | 011 (P1): suara versi 6 disetujui (Rico, Lou, Tony ElevenLabs; Dex Supertonic), video tahap 2 jadi, pratinjau menunggu penilaian. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
+| 001 The Pizza Car | Draf revisi 2 (3 Part). **Versi baru 8 Part draf 1 menunggu penilaian:** `episodes/001-pizza-car/naskah-8part.md`, pilihannya di `adu-naskah.md` | Part 1 lengkap, Part 2–3 sebagian: `qa/eps001/ASET-001.md`; garasi, roda, mobil, dan benda Part 1 disetujui | 011 (P1): suara versi 6 disetujui (Rico, Lou, Tony ElevenLabs; Dex Supertonic), video tahap 2 jadi, pratinjau menunggu penilaian. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
 
 ## 7. Susunan folder
 
