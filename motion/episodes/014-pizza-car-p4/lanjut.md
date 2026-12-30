@@ -6,6 +6,7 @@ Pratinjau privat sudah dikirim, menunggu penilaian user. Revisi di container bar
 - Gerbang: GAGAL 0 di putaran kedua. Putaran pertama 2: bahan jendela senja baru disiapkan waktu main (sekarang di `window.PANAS`), dan resep `drone` tercatat di adegan 17 (jalurnya memang mulai 83,5; `b` jadi 90,6).
 - `cek-tembus` cara ketat: NEMBUS 0. Suara: dialog di atas efek median 14,9 dB, 3 dari 66 kata di bawah 0 dB, 0 titik pecah.
 - LEMAH 8 (user yang memutuskan): 1 dan 5 Lou nyaris diam (menggerinda; berdiri di belakang Marv); 8 `angkat` dan 13 `curhat` awal mirip akhir; 14 satu montir latar diam; 15 `tombol` yang bergerak terutama kamera, Dex menahan napas; 18 `naik` hanya kamera (dua adegan terakhir ini disengaja).
+- **Pergelangan seperti tulang (catatan user setelah pratinjau pertama), dibetulkan di `motion/kit/tentara.js`:** kulit lengan bawah dapat ruas bantu, siku ikut meluruskan lengan, tekukan tangan bebas dibatasi 88°, lengan dicampur lewat induknya waktu ganti gerak (dulu memendek dan robek). Per pose: `{siku: false}` (gerinda) atau `{siku: 25}` (tombol). Tangan yang ikut bicara sekarang mulus (`ramaiBicara`; dulu meloncat 3 cm tiap 3 frame). Sisa di atas 100°: `derek`, `momen`, `meteran`, `gerinda`, `turun_oven`, karena tangannya memegang benda. Warna lengan bawah Dex lebih pucat dari tangannya: bagian tampilan yang disetujui, belum diubah, diserahkan ke sesi upgrade karakter.
 - Dilihat sendiri, belum dibetulkan: awal `ukur` ±0,7 dtk terlalu dekat ke tangan; Dex dari belakang ±2,3 dtk di `bemper`.
 
 ## Belum dicek

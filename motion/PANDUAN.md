@@ -215,7 +215,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 
 **Gerak dan pegangan: ada di library = pakai, tidak ada = lapor.** Gerak tidak dikarang di sesi video; user membuatkannya di sesi tersendiri supaya fokus dan masuk library.
 1. Cari di `PUSTAKA-GERAK.md` dan katalog (`cari --jenis gerak <kata>`). Yang sering dipakai acara ini: `tripo:idle`, `tripo:bicara_tangan`, `tripo:menunjuk_arah`, `tripo:sit`, gerak kerja dan dorong di `PUSTAKA-GERAK.md`.
-2. Boleh disetel di `tentara.json`: potong `dari`/`sampai`, ubah `fps`, opsi `{duduk}` / `{pegang}`. Tangan yang **diam** memegang atau menyentuh benda: `pegang()` / `raih()`.
+2. Boleh disetel di `tentara.json`: potong `dari`/`sampai`, ubah `fps`, opsi `{duduk}` / `{pegang}`. Tangan yang **diam** memegang atau menyentuh benda: `pegang()` / `raih()`. Pergelangan diurus mesin (`tentara.js`): tekukan > 75° diluruskan lewat siku. Kalau lengan masih menyiku seperti tulang, beri `siku: 25` di `pose()`; kalau sikunya masuk benda, `siku: false`. Lihat selalu potret dekat tangannya.
 3. Selain itu (membaut, menyedot lantai, mendorong troli, menyambung kabel, memutar roda undian, mengecat dengan kuas, …) masuk laporan. Satu laporan untuk seluruh video, di langkah 3:
 
    | KURANG | Dipakai | Badan | Tangan | Benda | Tempat |
