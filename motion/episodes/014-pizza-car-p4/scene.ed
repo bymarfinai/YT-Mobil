@@ -18,6 +18,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT seri*/
 /*@KIT drama*/
 /*@KIT tentara*/
+/*@KIT tokoh-baru*/
 /*@KIT raih*/
 /*@KIT resep-kamera*/
 /*@KIT layar-acara*/
@@ -64,7 +65,7 @@ const percik = (t, a, o, d, n, laju, lb = .0019) => { SPR.push(o, .3, .3, '#FF9A
 /* api kit bengkel menyembur ke -z; mulut oven di sini menghadap -x, jadi titiknya diputar seperempat lingkaran di sekitar mulut */
 const putarApi = (p, fn) => { const asli = SPR.push; SPR.push = (q, ...r) => asli([p[0] + (q[2] - p[2]), q[1], p[2] - (q[0] - p[0])], ...r); try { fn(); } finally { SPR.push = asli; } };
 /* ---------- orang ---------- */
-const TG = {rico: 1.76, lou: 1.82, dex: 1.74, tony: 1.74, marv: 1.76, montir1: 1.72, montir2: 1.76, montir3: 1.78}, O = Object.fromEntries(Object.entries(TG).map(([k, h]) => [k, tentara(k, {induk: DUNIA, tinggi: h, senapan: false})])), SK = Object.fromEntries(Object.entries(TG).map(([k, h]) => [k, h / 1.76]));
+const TG = {rico: 1.76, lou: 1.82, dex: 1.74, tony: 1.74, marv: 1.76, montir1: 1.72, montir2: 1.76, montir3: 1.78}, O = Object.fromEntries(Object.entries(TG).map(([k, h]) => [k, (k === 'tony' ? tokohBaru : tentara)(k, {induk: DUNIA, tinggi: h, senapan: false})])), SK = Object.fromEntries(Object.entries(TG).map(([k, h]) => [k, h / 1.76]));
 const ngomong = (o, t) => GILIR.some(([a, b, k]) => k === o && t >= a - .02 && t <= b) && bicara(t) > .45 ? 1 : 0, FASE = {rico: 0, lou: 1.7, dex: 3.1, tony: 4.4, marv: 2.9, montir1: 5.2, montir2: 2.3, montir3: .9};
 /* tangan ikut bicara: naik turun halus menurut giliran bicaranya, bukan kedipan mulutnya (dulu tangan meloncat 3 cm tiap 3 frame) */
 const ramaiBicara = (o, t) => GILIR.reduce((m, [a, b, k]) => k === o ? Math.max(m, sst(a - .35, a + .15, t) * (1 - sst(b - .1, b + .5, t))) : m, 0) * .15;
@@ -74,6 +75,8 @@ const ke = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);   // arah hadap dari 
 const rekam = (k, w) => { const R = REK[k], n = R.f.length; if (n === 2) return R.f[0].slice(); let x = w * 15; if (R.sik) { const N = n - 1; x = (x % N + N) % N; } x = Math.max(0, Math.min(n - 1.001, x)); const i = Math.floor(x), u = x - i, a = R.f[i], b = R.f[i + 1], s = a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6] < 0 ? -1 : 1; return a.map((v, j) => v + (b[j] * (j > 2 ? s : 1) - v) * u); };
 const diO = (L, p) => { const s = SK[L.o], c = Math.cos(L.ry || 0), d = Math.sin(L.ry || 0); return [L.x + s * (p[0] * c + p[2] * d), (L.y || 0) + s * p[1], L.z + s * (-p[0] * d + p[2] * c)]; }, _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), SB_Y = V3(0, 1, 0);
 const alat = (g, L, k, w) => { const q = rekam(k, w); g.visible = true; g.position.set(...diO(L, q)); _qa.setFromAxisAngle(SB_Y, L.ry || 0); _qb.set(q[3], q[4], q[5], q[6]).normalize(); g.quaternion.copy(_qa).multiply(_qb); g.updateMatrixWorld(true); return q; };
+/* Tony baru: tangan kiri klip wawancara masuk ke paha (lengannya lebih panjang). Telapaknya ditaruh di atas paha; waktu klipnya mengangkat tangan, dilepas */
+const pahaTony = () => { const A = O.tony, a = A.tulang('LeftUpLeg').clone(), b = A.tulang('LeftLeg').clone(), f = b.clone().sub(a).normalize(), c = a.lerp(b, .74); c.y += .078; const k = 1 - sst(0, .3, A.tulang('LeftHand').y - c.y); if (k > .001) raih(A, 'Left', c, {k, jari: [f.x, f.y - .12, f.z], telapak: [0, -1, 0]}); };
 const kerja = (L, klip, w, p) => P(L.o, klip, w, Object.assign({x: L.x, z: L.z, ry: L.ry}, p));
 /* ---------- mobil dan derek ---------- */
 const dm = (x, y, z, a = 0) => { const c = Math.cos(a), s = Math.sin(a), Y = y * c - z * s + 1.55 * s, Z = y * s + z * c + 1.55 * (1 - c); return [Z, Y + KAR.position.y, -x]; };   // titik di mobil (x kanan, z moncong) → dunia; a = miringnya bodi
@@ -206,7 +209,7 @@ const AD = {
     kerja({o: 'montir2', x: DEREK.position.x - .95, z: -.088, ry: HX}, 'derek', t < 53.4 ? 0 : 0, {raut: 'worried'}); const kg = sst(53.5, 53.75, t), md2 = .35 * sst(53.55, 54.1, t); [['lou', -3.7, -1.9, .75, 'stern'], ['dex', .1, -2.0, -1.2, 'grin'], ['rico', -4.3, 1.0, 1.6, 'grin'], ['tony', -1.2, -1.75, -.9, 'worried'], ['marv', -5.0, -2.9, .9, 'grin']].forEach(([o, x, z, ry, r]) => { P(o, 'diam', t, {x: x - Math.sin(ry) * md2, z: z - Math.cos(ry) * md2, ry, raut: kg > .5 ? 'shock' : r, tengok: [0, .08]}); tekuk(O[o], -.16 * kg * (1 - .6 * sst(54.3, 55, t))); }); },
   bungkuk(t) { const w = .5 + (t - 56.1) * 1.35; P('rico', 'lihat_buntut', w, {x: -3.4, z: 1.05, ry: 1.05, raut: 'shock', lirik: ngomong('rico', t)}); SMN(t, [['lou', -3.6, -1.7, .7, 'stern', [0, .12]], ['tony', -.8, 2.3, -2.3, 'worried', [0, .15]], ['dex', -1.4, -2.0, -.9, 'worried', [0, .15]], ['montir3', -2.2, -1.95, 0, 'worried', [0, .15]], ['montir1', -4.4, 1.5, 1.4, 'worried', [0, .2]]]); },
   kunci(t) { const w = wMomen(t); kerja(TP12, 'momen', w, {raut: t < 59.9 ? 'stern' : 'smirk', lirik: ngomong('lou', t)}); BATANG.visible = true; const q = rekam('batang', w); BATANG.position.set(...diO(TP12, q)); SMN(t, [['dex', -3.7, -1.1, 1.3, 'grin', [0, .1]], ['tony', -1.5, 1.95, -2.5, 'worried', [0, .1]], ['montir1', -4.9, 1.6, 1.3, 'neutral'], ['rico', -4.6, -2.2, .8, 'smirk']]); },
-  curhat(t) { P('tony', 'wawancara', t - 62.4, {x: TP13.x, y: TP13.y, z: TP13.z, ry: TP13.ry, raut: t < 64.6 ? 'happy' : t < 65.4 ? 'neutral' : 'worried', lirik: ngomong('tony', t)}); },
+  curhat(t) { P('tony', 'wawancara', t - 62.4, {x: TP13.x, y: TP13.y, z: TP13.z, ry: TP13.ry, raut: t < 64.6 ? 'happy' : t < 65.4 ? 'neutral' : 'worried', lirik: ngomong('tony', t)}); pahaTony(); },
   sabun(t) { if (t < 69) { const w = .2 + (t - 67) * 1.5; kerja(TP14A, 'aki', w, {raut: 'stern'}); const kl = Math.max(pulsa(t - 67.75, .12), pulsa(t - 68.6, .12)); if (kl > .02) { SPR.push([-2.34, 1.12, .61], .3 * kl, .3 * kl, '#BFD8FF', kl, 2.4); } SMN(t, [['tony', -.9, 2.2, -2.3, 'worried', [0, .1]], ['lou', -4.0, -1.7, .9, 'stern'], ['montir2', 1.2, 2.8, -2.2, 'neutral']]); return; }
     const w = t < 70.35 ? t - 69 : 1.35 + (t - 70.35) * .25, kd = sst(70.2, 71, t); kerja(TP14B, 'sabun', w % 2.4, {raut: t < 71.3 ? 'stern' : 'grin', lirik: ngomong('dex', t), tengok: [LP(-.05, -.30, kd), LP(.18, .05, kd)]}); tekuk(O.dex, .12 * kd); alat(BOTOL, TP14B, 'botol', w % 2.4); const nz_ = BOTOL.localToWorld(V3(0, .054, .08)), kena = [-2.60, 1.09, -.425]; [69.3, 69.65, 70.0].forEach((a, i) => { const u = t - a; if (u > 0 && u < .35) for (let j = 0; j < 9; j++) { const e = u / .35 * (.7 + .5 * hash(j + i * 9)); SPR.push([LP(nz_.x, kena[0], e), LP(nz_.y, kena[1], e) + (hash(j * 3 + i) - .5) * .07 * e, LP(nz_.z, kena[2], e) + (hash(j * 5 + i) - .5) * .07 * e], .03, .03, '#EAF6FF', .5 * (1 - u / .35), 1, {asap: 1}); } });
     busa(t); SMN(t, [['lou', -4.7, -1.5, 1.0, 'stern', [0, .05]], ['montir1', -1.4, -1.9, -.9, 'neutral', [0, .1]], ['tony', -4.4, -2.5, .8, 'worried', [0, .05]]]); },

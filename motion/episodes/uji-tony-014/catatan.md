@@ -8,7 +8,7 @@ Salinan 014 dengan satu beda: `"tony": {"resep": "tony-baru"}`, kit `tokoh-baru`
 | Tinggi berdiri | 1,70 m (Lou 1,73, Dex 1,75; Tony lama 1,74 karena kepalanya besar) |
 | Kaki | 2–3 mm dari lantai (Tony lama 14–17 mm) |
 | Duduk (`wawancara`) | pantat di bangku; telapak kaki 2 cm di atas lantai karena bangkunya 0,47 m, sama dengan Tony lama, di luar bingkai |
-| Mulut waktu bicara | Mengikuti dialog dan berhenti waktu diam. **Kurang:** raut `happy` hilang waktu bicara, sudut bibir turun, jadi kalimat bercandanya terbaca cemas; bukaan mulutnya juga kecil |
+| Mulut waktu bicara | Mengikuti dialog dan berhenti waktu diam. Raut `happy` tadinya hilang waktu bicara dan kalimat bercandanya terbaca cemas (senyum diredam 45%). **Sudah dibetulkan** di `tokoh-baru.js`: senyum dipertahankan, alis naik, rahang membuka lebih lebar |
 | Tembus benda | `cek-tembus --ketat` semua 18 adegan: 0. Episode bernama `uji-*` tanpa `--ketat` dicek longgar |
 | Waktu gambar | 1,63 dtk per gambar (lama) dan 1,70 (baru); `tentara-data.js` +1,5 MB |
 | Tangan | **Cacat:** klip `wawancara`, tangan kiri masuk ke paha dan jempolnya tembus. `cek-tembus` tidak menangkapnya. Di sini ditutup di adegan: `raih(A, 'Left', …)` ke atas paha |

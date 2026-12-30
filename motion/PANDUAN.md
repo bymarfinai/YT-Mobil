@@ -253,7 +253,9 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Masuk dan keluar mobil: jejaknya di luar badan mobil sepanjang gerak, periksa 6 gambar per detik; pintunya dibuka dulu (`userData.parts`).
 - Tokoh tambahan ikut disembunyikan di awal tiap frame (masukkan ke daftar orang adeganmu).
 
-**Tokoh baru berwajah hidup (kunci `*-baru`; `tony-baru` disetujui pemilik repo 30 Des 2026, dites di dua adegan 014: `motion/episodes/uji-tony-014/catatan.md`)**
+**Tokoh baru berwajah hidup (kunci `*-baru`; `tony-baru` disetujui pemilik repo 30 Des 2026, dipakai utuh di 014; hasil ujinya `motion/episodes/uji-tony-014/catatan.md`)**
+- Klip `wawancara` (duduk): tangan kirinya masuk ke paha dan `cek-tembus` tidak menangkapnya. Pakai `pahaTony()` dari 014, dan lihat potret dekatnya.
+- Senyum bertahan waktu bicara (raut dengan `smile` > 0,3); raut lain tidak berubah.
 - Di `tentara.json` tulis `"resep": "tony-baru"`; `panggang-tokoh.cjs` memanggil pemanggangnya sendiri. Daftar resep dan rautnya di `engine/tokoh-baru.js`.
 - Pasang kit `tokoh-baru.js` sesudah kit `tentara.js`, lalu ganti `tentara('tony', …)` dengan `tokohBaru('tony', …)`. Panggilan dan nama raut lama tetap jalan. Tambahannya: `raut` campuran, `mata`, `medan: true` untuk jalan di tanah tidak rata.
 - Barang di `bawa` belum ikut digambar; pasang barangnya di adegan dengan `pegang()`.
