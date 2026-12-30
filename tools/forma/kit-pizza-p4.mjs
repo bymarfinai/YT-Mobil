@@ -23,6 +23,8 @@ const poros = (K, id, x, y, z, gerak) => { K.poros[id] = [x, z, -y]; K.gerak[id]
 const P = (...a) => `(${a.map(f).join(',')})`;
 const lembar = (g, t) => `sheet([${g.map(b => `[${b.map(q => P(...q)).join(',')}]`).join(',')}], t=${f(t)})`;
 const cincin = (R, r, seg = 24) => `torus(${f(R)},${f(r)},segs=${seg})`;
+// setir pajangan: palang lebar mendatar + dua batang tegak ke bawah + bantalan kotak. Jangan tiga jari 120° (mirip lambang merek mobil).
+const setirT = r => `${cincin(r, .014, 36)} | add(box(${f(2 * r)},.034,.012) | move(0,.012,0)) | add(${gab([-.026, .026].map(x => `box(.018,${f(r)},.012) | move(${x},${f(-r / 2)},0)`))}) | add(box(.15,.1,.036) | bevel(sharp,.012))`;
 const RAD = Math.PI / 180;
 function halus(cp, n = 5, tutup = false) {
   const o = [], N = cp.length, g = i => (tutup ? cp[(i + N) % N] : cp[Math.max(0, Math.min(N - 1, i))]);
@@ -604,7 +606,7 @@ buat('gerai-marv', { nama: 'Gerai suku cadang Marv', kelompok: P4, acuan: 'gerai
   K.add('isi_knalpot', gab([0, 1, 2].map(i => `${silinder(.075, .5, -.55 + i * .55, RY + (i % 2) * .04, z(0) + .078, 'x', 22)} | scale(1,1,1) | add(${silinder(.022, .72, -.55 + i * .55, RY + (i % 2) * .04 - .02, z(0) + .078, 'x', 12)})`)), BAJA_LAS);
   K.ulang('isi_peti', gab([kotak(.6, .36, .26, 0, 0, .13, .006)]), [[-.55, RY, z(0) + .16], [.55, RY, z(0) + .16]].map(q => q), KAYU_TUA);
   K.ulang('isi_kotak_b', kotak(.26, .3, .22, 0, 0, .11, .004), [-.8, -.5, .2, .52, .82].map(x => [x, RY, z(3)]), ORANYE, [3, -2, 4, -5, 2].map(q => [0, 0, q])); K.ulang('isi_kotak_b_muka', kotak(.18, .302, .1, 0, 0, .12), [-.8, -.5, .2, .52, .82].map(x => [x, RY, z(3)]), KREM, [3, -2, 4, -5, 2].map(q => [0, 0, q]));
-  K.add('isi_setir', `${cincin(.17, .014, 34)} | add(cyl(.045,.03,segs=20)) | add(${gab([0, 120, 240].map(q => `box(.025,.15,.01) | move(0,.09,0) | rot(0,0,${q})`))}) | rot(78,0,0) | move(-.15,${f(RY + .05)},${f(z(3) + .18)})`, KAYU);
+  K.add('isi_setir', `${setirT(.17)} | rot(78,0,0) | move(-.15,${f(RY + .05)},${f(z(3) + .18)})`, KAYU);
   // rak kanan: dop, aki, selang, kardus, ban
   K.ulang('isi_dop', bubut([[0, .035], [.05, .03], [.1, .04], [.16, .025], [.18, .005], [.18, 0], [0, .02]], 30), [1.4, 1.79, 2.18, 2.57, 2.95].map(x => [x, RY + .1, z(2) + .19]), KROM, [0, 1, 2, 3, 4].map(() => [80, 0, 0]));
   K.ulang('isi_aki', gab([kotak(.22, .16, .16, 0, 0, .08, .008), kotak(.224, .164, .025, 0, 0, .165, .005)]), [1.36, 1.64, 1.92].map(x => [x, RY - .06, z(1)]), GELAP); K.ulang('isi_aki_kutub', gab([silinder(.012, .025, -.07, -.04, .19, 'z', 10), silinder(.012, .025, .07, -.04, .19, 'z', 10)]), [1.36, 1.64, 1.92].map(x => [x, RY - .06, z(1)]), TEMBAGA);
@@ -665,7 +667,7 @@ buat('pojok-wawancara', { nama: 'Pojok wawancara', kelompok: P4, acuan: 'set waw
   K.add('papan_alat_gergaji', gab([kt(-1.14, yb - .058, 1.5, .4, .012), pipaH([[-1.33, yb - .06, 1.505], [-1.33, yb - .06, 1.6], [-.96, yb - .06, 1.6], [-.95, yb - .06, 1.505]], .007, 8)]), BAJA_GELAP);
   // dop dan setir digantung di kanan, neon garis
   K.ulang('latar_dop', `${bubut([[0, .035], [.05, .03], [.1, .04], [.16, .025], [.18, .005], [.18, 0], [0, .02]], 30)} | rot(90,0,0)`, [[1.0, yb - .02, 2.2], [1.46, yb - .02, 2.32], [1.9, yb - .02, 2.12]], KROM);
-  K.add('latar_setir', `${cincin(.19, .014, 36)} | add(cyl(.05,.03,segs=20)) | add(${gab([0, 120, 240].map(q => `box(.028,.17,.01) | move(0,.1,0) | rot(0,0,${q})`))}) | rot(90,0,0) | move(1.42,${f(yb - .04)},1.72)`, GELAP);
+  K.add('latar_setir', `${setirT(.19)} | rot(90,0,0) | move(1.42,${f(yb - .04)},1.72)`, GELAP);
   K.add('neon_pipa', gab([2.42, 2.54].map(z => silinder(.013, 1.3, 0, yb - .06, z, 'x', 12))), M('skyglass', hex('#ff5a3c'), .2)); K.add('neon_kaki', gab([-.55, .55].flatMap(x => [2.42, 2.54].map(z => silinder(.02, .05, x * 1.2, yb - .06, z, 'x', 12))).concat([-.5, .5].map(x => kotak(.03, .05, .2, x, yb - .035, 2.48, .004)))), BAJA_GELAP);
   // bangku: papan kayu di atas dua kotak perkakas logam
   K.add('bangku_papan', gab([-.11, .11].map(y => kotak(1.7, .2, .045, 0, y, .4475, .008))), KAYU); K.add('bangku_kaki', gab([-1, 1].flatMap(s => [kotak(.07, .4, .05, s * .68, 0, .4, .005), ...[-1, 1].map(t => pipaH([[s * .68, t * .16, .4], [s * .72, t * .2, .0]], .017, 10)), silinder(.012, .36, s * .705, 0, .16, 'y', 10)])), BAJA_GELAP);
