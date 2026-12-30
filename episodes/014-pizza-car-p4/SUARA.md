@@ -48,3 +48,6 @@ Belum dicek: campuran akhir dengan dialog dan alas bengkel (`suara.sh` di sesi v
 
 ## ElevenLabs
 Akun sekarang paket Starter. Aturan pemakaian komersial dan penyebutan nama untuk paket ini belum dicek; cek sebelum terbit.
+
+## Bahan salinan (30 Des 2026)
+User mengizinkan mengambil SFX, musik, dan VFX dari YT-Perang dan YT-Ronaldo. 20 bunyi YT-Perang ada di bagian akhir `racikan.py`; 8 musik di `motion/musik/README.md`; 79 VFX di `motion/kit/vfx/README.md`; kit gambar YT-Perang `darurat.js`, `kecil.js`, `samar.js` (baru dicek bisa dibaca, belum dicoba di adegan).
