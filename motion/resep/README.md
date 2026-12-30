@@ -2,7 +2,7 @@
 
 **Status: disetujui user (27 Des 2026).** Jangan ubah angka resep yang ada tanpa izin user; resep baru boleh ditambah (catat asalnya). Lembar pratinjau: `kamera.jpg` (21 resep) dan `suasana.jpg` (25 resep). Buat ulang dengan `motion/resep/pratinjau.sh`.
 
-**Tambahan 30 Des 2026, menunggu penilaian user:** enam resep kamera gaya reality show dari 014 (`panggulIkut`, `panggulZoom`, `cctv`, `aksiMenempel`, `wawancara`, `drone`), jadi seluruhnya 27. Gambarnya `kamera-014.jpg`, contoh jalannya `motion/episodes/uji-kamera/`, cara pakainya `episodes/014-pizza-car-p4/KAMERA.md`. Belum dipetakan di `asal.json` karena belum dipakai episode.
+**Tambahan 30 Des 2026 (`drone` disetujui user, lima lainnya belum secara tersurat):** enam resep kamera gaya reality show dari 014 (`panggulIkut`, `panggulZoom`, `cctv`, `aksiMenempel`, `wawancara`, `drone`), jadi seluruhnya 27. Gambarnya `kamera-014.jpg`, contoh jalannya `motion/episodes/uji-kamera/`, cara pakainya `episodes/014-pizza-car-p4/KAMERA.md`. Belum dipetakan di `asal.json` karena belum dipakai episode.
 
 | Berkas | Isi |
 |---|---|

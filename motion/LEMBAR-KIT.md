@@ -54,7 +54,7 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 | `mundurUngkap` · `bendaKeLensa` | mundur dari detail · benda lewat dekat lensa | `detail`, `arah`, `jarak` · `jalur`, `lewat`, `jam` |
 | `mataPelaku` · `potongan` | dari mata pelakunya · dalam dan luar sekaligus | `kepala`, `lihat` · `pusat`, `normal`, `jarak` |
 
-Gaya reality show (014, **menunggu penilaian user**; setelan lengkap `episodes/014-pizza-car-p4/KAMERA.md`). `BIDIK` meneruskan hasilnya apa adanya, `miring` juga:
+Gaya reality show (014, `drone` **disetujui user 30 Des 2026**, lima lainnya belum disetujui secara tersurat; setelan lengkap `episodes/014-pizza-car-p4/KAMERA.md`). `BIDIK` meneruskan hasilnya apa adanya, `miring` juga:
 
 | Nama | Yang dilihat | Yang diisi |
 |---|---|---|
