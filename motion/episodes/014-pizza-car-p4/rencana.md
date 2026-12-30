@@ -1,6 +1,6 @@
 # Rencana 014 · The Pizza Car, Part 4 "Six Hundred Pounds"
 
-Draf 1, 30 Des 2026, waktunya dari `giliran.json` versi ElevenLabs (`claude/014-suara`, 7a45405; disetujui user 30 Des 2026, waktunya tetap). **Belum lolos `cek-alur.py`:** enam resep kamera bertanda * belum ada di `resep-kamera.js`, dan `ukur-ruang` menunggu aset serta gerak.
+Draf 1, 30 Des 2026, waktunya dari `giliran.json` versi ElevenLabs (`claude/014-suara`, 7a45405; disetujui user 30 Des 2026, waktunya tetap). **Belum lolos `cek-alur.py`:** enam resep kamera bertanda * belum ada di `resep-kamera.js`, dan `ukur-ruang` belum dijalankan. Aset, suara, dan gerak sudah disetujui dan digabung.
 
 - **Benda pengikat:** bagasi mobil kakek Tony: tertutup → terbuka → berangka besi → terisi oven → menyala. Tampil di 16 dari 18 adegan.
 - **Gambar pertama ↔ gambar terakhir:** percikan gerinda di bagasi, studio terang dan ramai ↔ satu titik api di bagasi yang sama, studio gelap dilihat dari atas.
@@ -20,37 +20,43 @@ Draf 1, 30 Des 2026, waktunya dari `giliran.json` versi ElevenLabs (`claude/014-
 | 8 | lou: Nobody stands under it. | besar melawan kecil | oven tergantung | rantai menegang, oven terangkat dari lantai, kru mengecil di bawah | 4,2 | menempel di kait derek, menghadap ke bawah | montir memegang tuas derek | oven di lantai → oven tergantung | oven lepas dari lantai, kru melingkar di bawahnya | aksiMenempel* | - |
 | 9 | lou: Dex. / lou: DEX. | muka bereaksi | Dex tepat di bawah oven | Dex menengadah terpesona, bayangan oven menutup mukanya, Lou menariknya keluar bingkai | 5,4 | di lantai di kaki Dex, menengadah ke dasar oven | Lou memegang lengan Dex | Dex di bawah oven → Dex ditarik keluar | dasar oven memenuhi atas layar, Lou menarik Dex | bawahPerut | - |
 | 10 | — | besar melawan kecil | mobil amblas | oven turun ke rangka, buntut amblas, memantul sekali, semua mundur selangkah | 5,6 | pojok atas studio, kamera pengawas | dua montir memegang tepi meja oven | buntut mobil tegak → buntut turun, oven di bagasi | buntut mobil turun dan oven duduk di rangka | cctv* | - |
-| 11 | rico: Did the car just... bow? | muka bereaksi | muka Rico | Rico membungkuk ikut miringnya mobil, zoom mendadak ke mukanya | 2,8 | dipanggul di samping bemper belakang | Rico memegang cangkir | Rico tegak → Rico miring sejajar mobil | muka Rico miring di samping buntut mobil | panggulZoom* | - |
+| 11 | rico: Did the car just... bow? | muka bereaksi | muka Rico | Rico membungkuk ikut miringnya mobil, zoom mendadak ke mukanya | 2,8 | dipanggul di samping bemper belakang | tangan Rico di lutut | Rico tegak → Rico miring sejajar mobil | muka Rico miring di samping buntut mobil | panggulZoom* | - |
 | 12 | lou: It's holding. | tangan mengerjakan | baut dikunci | kunci momen diayun, bunyi klik, mobil diam | 3,5 | menempel di gagang kunci momen | Lou memegang kunci momen | baut longgar → empat baut terkunci, 22:30 | kunci momen di baut rangka, muka Lou di belakangnya | aksiMenempel* | - |
-| 13 | tony: Grandpa would've loved it. Or called the police. | orang bicara ke kamera | Tony di bangku wawancara | Tony terharu, berpikir, lalu mengaku | 4,6 | kaki tiga di pojok wawancara, setinggi mata Tony | Tony memegang struk kuning | Tony terharu → Tony ragu | Tony menatap lensa, mobil dan kru buram di belakang | wawancara* | - |
+| 13 | tony: Grandpa would've loved it. Or called the police. | orang bicara ke kamera | Tony di bangku wawancara | Tony terharu, berpikir, lalu mengaku | 4,6 | kaki tiga di pojok wawancara, setinggi mata Tony | tangan Tony menekankan kata | Tony terharu → Tony ragu | Tony menatap lensa, mobil dan kru buram di belakang | wawancara* | - |
 | 14 | dex: No bubbles, no boom. | tangan mengerjakan | sambungan gas berbusa sabun | botol menyemprot, busa menempel diam, Dex mengintip sangat dekat | 5,3 | di balik pipa gas, lewat celahnya ke mata Dex | Dex memegang botol semprot | sambungan belum dicek → aman, kabel terjepit ke aki, 23:50 | busa sabun di sambungan, mata Dex di celah | lewatCelah | - |
 | 15 | dex: Moment of truth. | banyak orang | jari di tombol | kamera mundur dari ujung jari sampai seluruh kru yang menahan napas terlihat | 4,4 | mulai sejengkal dari tombol oven, mundur | jari Dex di tombol pemantik | kru bekerja → semua berhenti dan menahan napas | jari Dex di tombol dan kru berderet di belakang | mundurUngkap | - |
 | 16 | — | benda tunggal, gerak lambat | api menyembur dari oven | klik, api merayap pelan melewati siluet kru, meledak, sorak, lampu mobil meredup lalu padam | 5,3 | di samping bagasi sejajar mulut oven, api melintang di layar | - | oven dingin, lampu mobil menyala → oven menyala, mobil mati, MIDNIGHT | api melintang penuh, lalu lampu belakang gelap | baru: dari samping sejajar semburan, api melintang di depan siluet kru, supaya beda dari 011 | - |
-| 17 | lou: Oven works. Car doesn't. | muka bereaksi | muka kru oranye | tangan yang terangkat turun satu per satu, kamera bergeser dari Dex ke Lou | 5,0 | dipanggul menyusuri kru, berhenti di Lou | Lou memegang topeng las | kru bersorak → kru lemas | muka Lou oranye, mobil gelap di sampingnya | panggulIkut* | - |
+| 17 | lou: Oven works. Car doesn't. | muka bereaksi | muka kru oranye | tangan yang terangkat turun satu per satu, kamera bergeser dari Dex ke Lou | 5,0 | dipanggul menyusuri kru, berhenti di Lou | - | kru bersorak → kru lemas | muka Lou oranye, mobil gelap di sampingnya | panggulIkut* | - |
 | 18 | — | senyap | satu titik api | kamera naik lurus ke atap, kru mengecil, lalu diam | 3,0 | drone di atas bagasi, naik ke rangka atap | - | senyap | titik api kecil di tengah studio gelap | drone* | - |
 
 | Orang | Adegan | Gerak | Tempat | Yang dipegang / di dekatnya |
 |---|---|---|---|---|
-| lou | 1 | menggerinda | luas: belakang bagasi | gerinda |
-| tony | 1 | lari masuk, menahan | luas: belakang bagasi | - |
-| lou, montir1 | 2 | mengangkat berdua | luas: kiri kanan bagasi | tutup bagasi |
-| lou | 3 | diam + pegang | luas: samping bagasi | meteran |
-| dex | 4 | menekan bemper | luas: belakang bemper | bemper |
-| marv | 5 | menyodorkan | luas: samping oven | per tebal |
-| lou | 5 | geleng | luas: belakang bagasi | - |
-| montir1, montir2 | 6 | memompa, mengangkat roda | luas: samping roda belakang | dongkrak, roda, per |
-| montir3 | 7 | mengelas jongkok | luas: belakang bagasi | stang las, topeng las |
-| montir1, montir2 | 8 | memompa derek, menuntun | luas: belakang derek | tuas derek, tepi oven |
-| dex | 9 | menengadah | luas: bawah oven | - |
-| lou | 9 | menarik orang | luas: samping Dex | lengan Dex |
-| montir1, montir2 | 10 | menuntun | luas: kiri kanan bagasi | tepi meja oven |
-| rico | 11 | membungkuk melihat | luas: samping bemper | cangkir |
-| lou | 12 | memutar kunci | luas: samping bagasi | kunci momen |
-| tony | 13 | duduk bicara | luas: pojok wawancara | struk kuning |
-| dex | 14 | menyemprot, menjepit | luas: samping bagasi | botol semprot, jepit aki |
-| dex | 15 | menekan tombol | luas: belakang bagasi | tombol oven |
-| semua | 16 | terkejut, bersorak | luas: belakang dan samping mobil | - |
-| lou | 17 | diam | luas: samping bagasi | topeng las |
+| lou | 1 | gerinda | luas: sisi kiri bagasi | gerinda |
+| tony | 1 | tunggu | luas: belakang mobil | - |
+| lou | 2 | angkat_tutup_a | luas: sisi kanan bagasi | tutup bagasi |
+| montir2 | 2 | angkat_tutup_b | luas: sisi kiri bagasi | tutup bagasi |
+| tony | 2 | diam | luas: samping mobil | - |
+| lou | 3 | meteran | luas: belakang bagasi | meteran |
+| dex | 4 | bemper | luas: belakang bemper | bemper |
+| lou | 4 | diam | luas: samping bagasi | - |
+| marv | 5 | pamer_per | luas: belakang mobil | per tebal |
+| lou | 5 | geleng | luas: samping bagasi | - |
+| montir1 | 6 | dongkrak + copot_roda + pasang_per | luas: samping roda belakang | dongkrak, roda, per |
+| montir3 | 6 | bawa_roda | luas: samping mobil | roda |
+| montir3 | 7 | las | luas: belakang bagasi | stang las, topeng las |
+| montir2 | 8 | derek | luas: belakang derek | tuas derek |
+| montir3 | 8 | tuntun_oven | luas: samping oven | sisi oven |
+| dex | 9 | lihat_atas + tarik_b | luas: bawah oven | - |
+| lou | 9 | tarik_a | luas: belakang Dex | bahu Dex |
+| montir1, montir3 | 10 | turun_oven | luas: kiri dan kanan bagasi | sisi oven |
+| rico | 11 | lihat_buntut | luas: samping bemper | - |
+| lou | 12 | momen | luas: belakang bagasi | kunci momen |
+| tony | 13 | wawancara | luas: pojok wawancara | - |
+| dex | 14 | sabun + aki | luas: belakang lalu samping bagasi | botol semprot, jepit aki |
+| dex | 15 | tombol | luas: belakang bagasi | tombol oven |
+| rico, lou, tony | 15 | diam | luas: belakang dan samping mobil | - |
+| rico, lou, dex, tony, marv | 16 | semburan + sorak | luas: belakang dan samping mobil | - |
+| rico, lou, dex, tony, marv | 17 | bengong | luas: belakang dan samping mobil | - |
 | - | 18 | - | - | - |
 
 ## Resep kamera yang harus dibuat dulu (gaya reality show, bisa dipakai semua Part)

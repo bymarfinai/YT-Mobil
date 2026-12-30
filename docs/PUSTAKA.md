@@ -66,7 +66,7 @@ Satu cetakan ber-rig (`assets/tokoh/infantri-tripo.glb`), lalu pakaian, rambut, 
 | `assets/tokoh/infantri-tripo.glb`, `.muka.json` | cetakan tokoh dan peta mukanya |
 | `assets/gerak/rangka-tripo.json`, `rangka-opa.json` | rangka acuan gerak |
 
-| `engine/tokoh-acara.js` | resep Rico, Lou, Dex, Tony |
+| `engine/tokoh-acara.js` | resep Rico, Lou, Dex, Tony, Marv |
 
 **Urutan memuat:** `three` → `three-gltf` → `gerak-lapis` → `chars` → `muka-tripo` → `ragam-tripo` → `orang-tripo` → `orang-tambahan` → `tokoh-acara` → `barang-tangan`.
 
@@ -78,6 +78,7 @@ Satu cetakan ber-rig (`assets/tokoh/infantri-tripo.glb`), lalu pakaian, rambut, 
 | `lou` | Big Lou, kepala montir | Badan besar, botak tengah beruban, kacamata baca, flanel kotak-kotak |
 | `dex` | Dex, montir muda | Mohawk, ikat kepala biru, overall oranye |
 | `tony` | Tony, tamu EP001 | Kemeja merah lengan pendek, celana hitam |
+| `marv` | Marv, vendor suku cadang | Setelan hijau toska bergaris, topi fedora jerami, kumis perak |
 
 Montir latar bisa diambil dari stok `buruh` dan `mekanik` dengan warna lain. Pratinjau: `node tools/tokoh/pratinjau.cjs out.png '[["rico","cheer"]]'`.
 
