@@ -350,6 +350,13 @@ Resep `tools/tripo/racik/bengkel.js`, kelompok galeri `naskah`, 28 klip. Daftar 
 - `siap()` di `bengkel.js` merekam semua pose bahan dan mengembalikan pinggul ke pose dasar dulu. Tanpa itu sisa pose resep sebelumnya ikut terbawa dan hasil klip bergantung urutan pembuatan.
 - `tools/tripo/racik/lembar.cjs` membuat lembar pose berurutan dengan tokoh dan GLB asli.
 
+### Kelompok 10: gerak badan penuh Lou dan Dex (**MENUNGGU penilaian user, belum stok**)
+Resep `tools/tripo/racik/hidup.js`, diracik langsung di badan tokohnya (`opsi.badan`, rangka di `assets/gerak/rangka-<tokoh>-baru.json`).
+- `lou_duduk_tepi` (6,8 dtk): menyentuh tepi di 2,55 dtk. Di adegan 014: `x -2,906 · y 0 · z +0,376 · ry = -HX`, waktu klip = detik adegan - 26,90. Harus di sebelah tiang tengah van, bukan di garis tengahnya; kamera depan (30,3) dan 32,55 ikut digeser z +0,38.
+- `dex_lompat_uji` (4,4 dtk): mendarat di 1,41 dan 2,11 dtk. Di adegan 014: `x -1,05 · y 0,562 · z -0,04 · ry 1,0`, waktu klip = detik adegan - 45,96.
+- **Pergelangan jangan menanggung seluruh putaran telapak.** `gulung(K, sisi, .40, .25)` membagi putarannya ke lengan atas dan lengan bawah (Lou 173° → sekitar 60°, Dex 36°). Klip stok lama belum memakainya.
+- Menilai kaku tidaknya: `node tools/tripo/racik/film.cjs <galeri> <keluar.jpg> <klip> <dari> <sampai> 24 1.57,.7`, kamera diam.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
