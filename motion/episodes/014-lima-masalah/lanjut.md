@@ -1,4 +1,4 @@
-# 014 "Five Problems": catatan lanjut (akhir tahap 1, 31 Des 2026)
+# 014 "Five Problems": catatan lanjut (akhir tahap 2, 31 Des 2026)
 
 - Naskah `episodes/001-pizza-car/naskah-p4-langkah.md`, dialog `episodes/014-lima-masalah/`; keduanya disetujui user 31 Des 2026 ("Oke, mulai videonya").
 - Revisi di container baru: PANDUAN §1, `motion/tools/siapkan.sh 014-lima-masalah`, `python3 motion/tools/ep-urai.py 014-lima-masalah`, ubah `ep.src`, `intip.sh`, gerbang, `simpan.sh`.
@@ -9,11 +9,14 @@
 - `cek-tembus` cara ketat: NEMBUS 0, TAKSAMPAI 0. `cek-alur`: cocok.
 - `ukur-ruang`: 3 dari 9 muat. Enam sisanya (2, 24, 28, 30, 31, 32) dinilai tanpa bungkuk dan tanpa kaki yang masuk lubang, padahal di videonya badan dibungkukkan; tangan dan tembusnya diperiksa lewat potret dan `cek-tembus`. Batas alat tidak diubah.
 - Kemudi van ada di sisi kanan (aset yang sudah disetujui), padahal ceritanya di Amerika. Cukup dilaporkan.
-- `assets/audio/sfx-014.mp3` masih salinan sementara dari video lama; `sfx.py` sendiri dibuat di tahap 2.
+- Suara efek: `sfx.py`, rakit dengan `PLAFON=.85 motion/tools/suara.sh 014-lima-masalah`. Dialog di atas efek median 15,1 dB, tidak ada yang pecah.
 
-## Dikerjakan di tahap 2
+## Hasil tahap 2
 
-1. Orang yang hampir diam: 2 Lou, 5 dan 6 Tony, 10 Dex, 13 dan 16 Lou, 24 Dex, 27 Lou, 30–32 Tony.
-2. 23 tangan Lou, 24 tangan kiri, 31 putaran kunci, 10 plat atap terlalu putih.
-3. Potret besar dan `--tangan 48`; lihat sendiri lengan yang menembus badan sendiri.
-4. Suara efek, gerbang, pratinjau privat.
+- Pratinjau privat: https://claude.ai/artifact/DXyx3icQFdrZhRAcZsoa6q. Gerbang: GAGAL 0, LEMAH 14. NEMBUS 0. Menunggu penilaian user.
+- LEMAH: cuma kamera yang gerak (3, 4, 12, 14, 24, 26, 29, 31); awal mirip akhir (7, 16, 30; 16 disengaja, van memang tidak ambles lagi); orang hampir diam (10, 23, 31).
+- Alat dibetulkan: `cek-lemah.cjs` membaca arah muka dari sumbu +z tulang kepala, padahal di tokoh `*-baru` sumbu itu menghadap ke belakang, jadi yang diukur rambut. Sekarang arahnya dari pose ikat (telapak ke jari kaki). Batas 16% tidak diubah. Sesudah dibetulkan, muka tergelap 33% (10 gerinda); angka MUKA GELAP video lama yang memakai tokoh `*-baru` belum diukur ulang.
+- 15,0–15,6 dtk gambar kabur sekejap: bawaan resep `panggulZoom` yang disetujui, tidak diubah.
+- Plat tipis di `rangkabaru` dibuang di video (bukan di aset) supaya rangkanya terlihat sama waktu turun dan sesudah mendarat.
+- Dipanen: `motion/kit/van-bolt.js` (poros van, kunci kontak berputar, buang kaca), `coret_daftar`, `nada_masalah`, `musik_potong` di `racikan.py`.
+- Potret awal dan akhir 32 adegan serta 48 potongan tangan sudah dilihat; suaranya baru diperiksa lewat angka, belum didengar.
