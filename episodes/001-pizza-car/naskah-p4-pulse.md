@@ -1,6 +1,6 @@
 # EP001 Part 4 · "Thirty-Five Inches" (versi PULSE)
 
-30 Des 2026. **Status: ceritanya dinilai user "udh ok sih"; draf 2 ini mengganti sedan jadi van panjang jadul atas catatan user ("gak realistis bikin mobil pizza di sedan"). Vannya menunggu persetujuan.** Belum ada suara. Naskah lama tetap di [`naskah-8part.md`](naskah-8part.md). Dialog bahasa Inggris.
+31 Des 2026. **Status: ceritanya dinilai user "udh ok sih". Van dan studio baru sudah disetujui. Dialog sudah direkam (`episodes/014-tiga-lima-inci/`), menunggu penilaian user.** Naskah lama tetap di [`naskah-8part.md`](naskah-8part.md). Dialog bahasa Inggris.
 
 ## Yang dipelajari dari YT-Perang
 Sumber: `docs/URGENSI-NASKAH-PERANG.md` (cabang `claude/cool-newton-efx07v`), `docs/NASKAH-PERANG-042-048.md`, `NASKAH-049-052.md`, `NASKAH-060-062.md`, `motion/PANDUAN.md` §9 dan §11.

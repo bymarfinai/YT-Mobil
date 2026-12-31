@@ -1,0 +1,128 @@
+[
+ {
+  "siapa": "rico",
+  "mulai": 0.5,
+  "selesai": 5.341,
+  "teks": "There's a six hundred pound oven hanging over your van. And it's coming down by itself."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 5.691,
+  "selesai": 10.937,
+  "teks": "The crane's leaking. And the oven's already halfway through your roof, so nothing's moving."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 11.287,
+  "selesai": 13.183,
+  "teks": "Who lifts it before the floor's done?"
+ },
+ {
+  "siapa": "dex",
+  "mulai": 13.7,
+  "selesai": 15.369,
+  "teks": "...I was saving time."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 16.0,
+  "selesai": 18.207,
+  "teks": "An inch every twelve minutes."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 18.6,
+  "selesai": 19.659,
+  "teks": "That's midnight."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 20.6,
+  "selesai": 27.706,
+  "teks": "It was your grandpa's van. You deliver pizza in it. One more cold one, and you're fired. No van, no job."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 28.1,
+  "selesai": 30.028,
+  "teks": "We need springs and steel."
+ },
+ {
+  "siapa": "marv",
+  "mulai": 30.5,
+  "selesai": 31.732,
+  "teks": "Two hundred."
+ },
+ {
+  "siapa": "marv",
+  "mulai": 32.8,
+  "selesai": 34.126,
+  "teks": "Three hundred."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 35.2,
+  "selesai": 36.79,
+  "teks": "One spring. Twenty."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 37.9,
+  "selesai": 39.671,
+  "teks": "Two springs. Fifteen."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 40.6,
+  "selesai": 43.558,
+  "teks": "Now weld in a frame, or that thing goes straight through the floor."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 45.7,
+  "selesai": 46.912,
+  "teks": "Where's my wrench?"
+ },
+ {
+  "siapa": "rico",
+  "mulai": 48.2,
+  "selesai": 53.818,
+  "teks": "It's in there. If the oven lands on that, it tips. So you reach in."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 54.168,
+  "selesai": 55.556,
+  "teks": "Tony. Don't."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 56.2,
+  "selesai": 57.719,
+  "teks": "Three inches."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 58.069,
+  "selesai": 59.076,
+  "teks": "Two."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 61.2,
+  "selesai": 62.031,
+  "teks": "...It's holding."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 62.7,
+  "selesai": 63.428,
+  "teks": "Light it!"
+ },
+ {
+  "siapa": "rico",
+  "mulai": 66.0,
+  "selesai": 69.168,
+  "teks": "The oven didn't crush your van. It just killed it."
+ }
+]
