@@ -254,7 +254,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Tokoh tambahan ikut disembunyikan di awal tiap frame (masukkan ke daftar orang adeganmu).
 
 **Tokoh baru berwajah hidup (kunci `*-baru`; `tony-baru` disetujui pemilik repo 30 Des 2026, belum dites di video utuh)**
-- Di `tentara.json` tulis `"resep": "tony-baru"`; `panggang-tokoh.cjs` memanggil pemanggangnya sendiri. Daftar resep dan rautnya di `engine/tokoh-baru.js`. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` memakai rangka dan gerak yang sama (menunggu penilaian); tinggi yang dipakai saat uji: Rico 1,76, Lou 1,84, Dex 1,76, Marv 1,80. Contoh semua 46 gerak: `motion/episodes/uji-empat-baru/tentara.json`.
+- Di `tentara.json` tulis `"resep": "tony-baru"`; `panggang-tokoh.cjs` memanggil pemanggangnya sendiri. Daftar resep dan rautnya di `engine/tokoh-baru.js`. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` memakai rangka dan gerak yang sama (disetujui 31 Des 2026, belum dites di video utuh); tinggi yang dipakai saat uji: Rico 1,76, Lou 1,84, Dex 1,76, Marv 1,80. Contoh semua 46 gerak: `motion/episodes/uji-empat-baru/tentara.json`.
 - Pasang kit `tokoh-baru.js` sesudah kit `tentara.js`, lalu ganti `tentara('tony', …)` dengan `tokohBaru('tony', …)`. Panggilan dan nama raut lama tetap jalan. Tambahannya: `raut` campuran, `mata`, `medan: true` untuk jalan di tanah tidak rata.
 - Barang di `bawa` belum ikut digambar; pasang barangnya di adegan dengan `pegang()`.
 
