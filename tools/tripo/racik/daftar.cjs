@@ -3,7 +3,7 @@
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js');
-const PH = Pk('naskah', 'hidup.js', false);
+const PH = Pk('naskah', 'hidup.js', '31 Des 2026');
 const PG = Pk('naskah', 'bengkel.js', '30 Des 2026'), G9 = (fn, nama, c, o = {}, b = []) => r('bengkel.js', fn, o, b, PG(nama, c));   // kelompok 9: bengkel (Bolt by Midnight 014), disetujui user 30 Des 2026
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
@@ -113,7 +113,7 @@ module.exports = {
   tekan_tombol: G9('tekanTombol', 'menekan tombol pemantik', 'Tangan kanan maju ragu-ragu, lalu menekan (1,55 dtk). Berakhir ditahan.'),
   kaget_semburan: G9('kagetSemburan', 'terkejut kena semburan', 'Tersentak, dua lengan menutup muka, mundur dua langkah, lengan turun lagi.'),
   bengong: G9('bengong', 'bengong', 'Bahu jatuh, lengan menggantung, kepala miring pelan. Berulang 4 dtk.'),
-  // kelompok 10: gerak badan penuh Lou dan Dex (014), diracik langsung di badan tokohnya; MENUNGGU penilaian user
+  // kelompok 10: gerak badan penuh Lou dan Dex (014), diracik langsung di badan tokohnya; disetujui user 31 Des 2026
   dex_lompat_uji: r('hidup.js', 'dexLompatUji', { badan: 'dex-baru' }, [], PH('dua lompatan menguji lantai (Dex)', 'Ancang-ancang, dua lompatan di tempat (melayang 0,46 dtk, titik berat mengikuti gravitasi), lutut meredam, lalu berdiri puas berkacak pinggang. Mendarat di 1,41 dan 2,11 dtk.')),
   lou_duduk_tepi: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru' }, [], PH('duduk di tepi lantai van (Lou)', 'Berdiri membelakangi tepi, melirik, mencari tepi dengan tangan, ambles berat, van turun 15 cm dan memantul, lalu duduk santai. Menyentuh tepi di 2,55 dtk.')),
 };
