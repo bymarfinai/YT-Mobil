@@ -513,9 +513,18 @@ function dapur(K, { H, X, pas, kulit, M1, M2 }) {
 
 /* ---------- lukis (tekstur) ---------- */
 const kulitN = ['lambung', ...['pintual', 'pintuar', 'pintusamping', 'pintubelakangl', 'pintubelakangr', 'daunsaji', 'mejasaji'].map(n => `r_${n}_lambung`)].flatMap(n => [n, `${n}_loreng0`]);
-const LAMA = { keluarga: 'darat', px: 2048, lumpur: .5, lepas: 1, bagian: { ...Object.fromEntries(kulitN.map(n => [n, { pola: 'rongsok', karat: .75, kelupas: .65 }])), kotak_pizza: { pola: 'kertas' } } };
-LUKIS['van-panjang-butut'] = LAMA; LUKIS['van-panjang-bongkar'] = LAMA;
-LUKIS['van-panjang-jadi'] = { keluarga: 'darat', px: 2048, lumpur: .03, lepas: 1, bagian: { ...Object.fromEntries(kulitN.map(n => [n, { aus: .02, belang: .06 }])), kotak_pizza: { pola: 'kertas' } } };
+const PENYOK = [[-.95, 1.95, .72, .12, .34, .14, .045], [.95, -.98, .5, .12, .3, .12, .035], [-.95, -.55, .62, .1, .26, .1, .03], [.35, 2.6, .78, .2, .12, .1, .03], [-.5, -2.6, .6, .2, .12, .07, .025]];   // penyok di peta normal, bukan geometri
+const KROM_LAMA = Object.fromEntries(['bemper_depan', 'bemper_belakang', 'bemper_depan_tanduk', 'bemper_belakang_tanduk', 'kisi_bingkai', 'lis_pinggang', 'talang', 'rel_pintu', ...['l', 'r'].flatMap(q => [`bibir_roda_${q}`, `lampu_${q}_bingkai`]), ...['fl', 'fr', 'rl', 'rr'].map(q => `r_${q}_dop`)].map(n => [n, { karat: .55 }]));
+const SAMA = { jam_muka_0: { pola: 'polos' }, jam_muka_1: { pola: 'polos' }, jam_muka_2: { pola: 'polos' }, papan_atap_muka_0: { pola: 'polos' }, papan_atap_muka_1: { pola: 'polos' }, kotak_pizza: { pola: 'kertas' }, plafon: { pola: 'kain' }, gantungan_pizza: { pola: 'polos' },
+  // bagian tipis: bintik aus lebih besar daripada bagiannya sendiri, jadi dibiarkan polos
+  ...Object.fromEntries(['rusuk', 'rusuk_bibir', 'balok_memanjang', 'kabel_dinding', 'kabel_klem', 'kabel_putus', 'kabel_aki', 'kabel_aki_hitam', 'dasbor_lis', 'dasbor_tombol', 'jok_l_lis', 'jok_r_lis', 'jok_l_jahitan', 'jok_r_jahitan', 'sekat_jaring', 'sekat_bibir', 'r_setir_lingkar', 'r_setir_palang', 'tuas_gigi', 'antena', 'muka_garis', 'kisi_bilah', 'kisi_tiang', 'kisi_suara',
+    'gantungan_tali', 'gantungan_pinggir', 'gantungan_topping', 'spion_dalam', 'plafon_lis', 'radio', 'laci_kenop', 'sapu', 'tali_gulung', 'tas_antar_lis_0', 'tas_antar_lis_1', 'tas_antar_lis_2', 'tas_jok_lis', 'atap_tinggi_lis', 'untai_kabel', 'pipa_gas', 'perkakas', 'gantungan_batang', 'antiselip_bintik', 'r_tenda_rangka', 'topping_0', 'topping_1', 'topping_2'].map(n => [n, { pola: 'polos' }])) };
+const lama = kosong => ({ keluarga: 'darat', px: 3072, lumpur: .5, lepas: 1, bagian: { ...SAMA, ...KROM_LAMA,
+  ...Object.fromEntries(kulitN.map(n => [n, { pola: 'rongsok', karat: 1, kelupas: n.endsWith('loreng0') ? 1.15 : 1.5, penyok: PENYOK }])),
+  r_pintuar_lambung: { pola: 'rongsok', karat: .8, kelupas: .9 }, r_pintuar_lambung_loreng0: { pola: 'rongsok', karat: .3, kelupas: .3 },
+  lambung_loreng1: { dasar: 'logam', aus: .6, belang: .9, ...(kosong ? { karat: .7 } : {}) }, lantai_rusuk: { karat: kosong ? .9 : .4 }, papan_atap: { dasar: 'logam', aus: .4, belang: .7 }, r_tutupmesin_kulit: { dasar: 'logam', aus: .5 }, dasbor: { dasar: 'logam', aus: .35, belang: .6 } } });
+LUKIS['van-panjang-butut'] = lama(false); LUKIS['van-panjang-bongkar'] = lama(true);
+LUKIS['van-panjang-jadi'] = { keluarga: 'darat', px: 3072, lumpur: .03, lepas: 1, bagian: { ...SAMA, ...Object.fromEntries(kulitN.map(n => [n, { aus: .02, belang: .06 }])), ...Object.fromEntries(['atap_tinggi', 'atap_tinggi_kaki', 'dasbor', 'topi_matahari', 'rusuk'].map(n => [n, { aus: .02, belang: .06 }])), lambung_loreng1: { aus: .15, belang: .2 } } };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const OUT = 'assets/forma/src', minta = process.argv.slice(2); let n = 0;
