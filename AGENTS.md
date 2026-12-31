@@ -49,7 +49,7 @@ Alat dipasang di luar repo: `~/alat-aset` (Sculta `sculta-3d@0.5.1` dan pembungk
 | `kit-studio-bolt.mjs` (set tetap mulai 014) | `studio-bolt` (30 × 20 × 8 m, warna tema bisa diganti) | **Disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya |
 | `kit-pizza-p4.mjs` (014) | `panggung-roda`, `gerai-marv`, `pojok-wawancara`, `ruang-cat`, `lampu-sorot-studio`, `kamera-cctv`, `mobil-sedan-87-bongkar`, `suspensi-belakang`, `dongkrak-lantai`, `jackstand`, `derek-mesin`, `gantungan-oven`, `rangka-bagasi`, `mesin-las`, `genggam-gerinda`, `genggam-stang-las`, `genggam-topeng-las`, `genggam-kunci-momen`, `genggam-botol-semprot`, `genggam-meteran`, `genggam-per-lama`, `genggam-per-tebal` | **Disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya |
 | `kit-van.mjs` (van panjang, pengganti sedan) | `van-panjang-butut`, `van-panjang-bongkar`, `van-panjang-jadi` | **Disetujui pemilik repo (31 Des 2026)**; jangan ubah tampilannya |
-| `kit-studio2.mjs` (studio baru, bentuk C) | `studio-bolt-2` (dalam), `studio-bolt-2-luar` (gedung + halaman) | Bentuk C dipilih 31 Des 2026; versi detail **menunggu penilaian** |
+| `kit-studio2.mjs` (studio baru, bentuk C) | `studio-bolt-2` (dalam), `studio-bolt-2-luar` (gedung + halaman) | **Disetujui pemilik repo (31 Des 2026)**; jangan ubah tampilannya |
 | Stok salinan YT-Perang | lihat `docs/PUSTAKA.md` | Stok, tidak diubah |
 
 ## 4. Video (alur dua tahap YT-Perang)
