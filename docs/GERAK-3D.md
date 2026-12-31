@@ -357,6 +357,11 @@ Resep `tools/tripo/racik/hidup.js`, diracik langsung di badan tokohnya (`opsi.ba
 - **Pergelangan jangan menanggung seluruh putaran telapak.** `gulung(K, sisi, .40, .25)` membagi putarannya ke lengan atas dan lengan bawah (Lou 173° → sekitar 60°, Dex 36°). Klip stok lama belum memakainya.
 - Menilai kaku tidaknya: `node tools/tripo/racik/film.cjs <galeri> <keluar.jpg> <klip> <dari> <sampai> 24 1.57,.7`, kamera diam.
 
+**Tahap 2, menunggu penilaian user:** `tony_setir` (Tony di belakang setir van, 014 detik 74,2–84,6; satu klip untuk adegan setir, kunci, dan mati).
+Pasang: x 1,50 · y 0,546 · z 0,56 · ry HX, detik klip = t − 74. Buang `pegang`, `raih`, `tekuk`, dan `tengok` lama Tony di tiga adegan itu; putaran `KONTAK` tetap (klik 76,85 dan 77,55).
+Kamera kunci (76,6 dan 77,42): kepala [2,05 1,36 0,25], lihat [2,06 1,00 0,38], fov [62 56] lalu [56 52]; dari kamera lama kuncinya tertutup lengan.
+Uji: uji-gerak dan uji-racik lulus, cek-tembus NEMBUS 0 di tiga adegan. Tersisa peringatan KAKU 82,3 dtk (Tony lunglai, sengaja hampir diam).
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
