@@ -200,6 +200,30 @@
    0,
    0,
    "neutral"
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   0,
+   "neutral"
+  ],
+  "geleng": [
+   "tripo:menggeleng",
+   0,
+   0,
+   "neutral"
+  ],
+  "kaget": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "neutral"
+  ],
+  "keluh": [
+   "tripo:complain_01",
+   0,
+   0,
+   "neutral"
   ]
  },
  "orang": {
@@ -221,7 +245,11 @@
     "menang",
     "tepuk",
     "tawa",
-    "santai"
+    "santai",
+    "lipat",
+    "geleng",
+    "kaget",
+    "keluh"
    ]
   },
   "lou": {
@@ -244,7 +272,11 @@
     "menang",
     "tepuk",
     "tawa",
-    "santai"
+    "santai",
+    "lipat",
+    "geleng",
+    "kaget",
+    "keluh"
    ]
   },
   "dex": {
@@ -268,7 +300,11 @@
     "menang",
     "tepuk",
     "tawa",
-    "santai"
+    "santai",
+    "lipat",
+    "geleng",
+    "kaget",
+    "keluh"
    ]
   },
   "tony": {
@@ -289,7 +325,11 @@
     "menang",
     "tepuk",
     "tawa",
-    "santai"
+    "santai",
+    "lipat",
+    "geleng",
+    "kaget",
+    "keluh"
    ]
   },
   "marv": {
@@ -310,7 +350,11 @@
     "menang",
     "tepuk",
     "tawa",
-    "santai"
+    "santai",
+    "lipat",
+    "geleng",
+    "kaget",
+    "keluh"
    ]
   }
  }

@@ -27,5 +27,16 @@
 
 - **Sebab tangan:** `P0` mencampur `diam` dengan `bicara_tangan` 14-60% di semua orang yang berdiri, jadi tangan menggantung di tengah. Gantinya `G()`: satu gerak asli utuh, tanpa campuran. Klip baru di `tentara.json`: atas, pinggang, pikir, tuntun, takut, angkat, tunjuk, menang, tepuk, tawa, santai.
 - **Sebab kamera:** satu gambar diam per kalimat, momen puncak tanpa muka. Gantinya `panggul()` (dipanggul, lensa menyentak ke muka) dan potongan 0,5-1 dtk ke reaksi kru.
-- **Contoh gaya baru:** 50,2-60,35 dtk (berat, turun, mendarat, tahan, awal baut) dengan musik, hening sebelum "It's holding", sorak. NEMBUS 0 di lima adegan itu. **Menunggu penilaian user.** Adegan lain masih gaya lama, gerbang belum dijalankan lagi, dan artefak pratinjau masih versi tahap 2 lama.
-- **Suara:** nada tengah Rico meloncat 101-317 Hz antar kalimat; Lou datar di "That was the floor", "Five problems", "It's holding" (rentang 6-7 seminada, yang lain 11-24). Rekam ulang butuh izin kredit.
+- **Contoh gaya baru:** 50,2-60,35 dtk (berat, turun, mendarat, tahan, awal baut) dengan musik, hening sebelum "It's holding", sorak. NEMBUS 0 di lima adegan itu. **Dipilih user (31 Des 2026): "Pakai tanpa rekam"**, jadi gaya ini untuk semua adegan dan dialognya tetap rekaman lama.
+- **Suara:** nada tengah Rico meloncat 101-317 Hz antar kalimat; Lou datar di "That was the floor", "Five problems", "It's holding" (rentang 6-7 seminada, yang lain 11-24). User memilih tidak merekam ulang.
+
+## Gaya reality show di semua adegan (31 Des 2026)
+
+- Campuran `diam` + `bicara_tangan` di `P0` dibuang. Orang yang bicara atau bereaksi memakai `G()`; `raih()`/`pegang()` hanya untuk tangan yang benar-benar menyentuh benda (dan lima jari Lou). Tambahan klip: lipat, geleng, kaget, keluh.
+- Tiap adegan bicara dipotong ke reaksi kru; muka yang bicara selalu terlihat. "Light it!" sekarang dari dalam jendela van, menghadap Dex. Reaksi Lou disisipkan di antara "So..." dan "we drive it?".
+- Resep yang disetujui tetap dipakai di 1, 2, 3, 6, 7, 10, 11, 12, 14, 15, 17, 18, 19, 21, 24, 25, 27, 28, 29, 30, 31, 32; sisanya `panggul()`. Angka resep tidak diubah.
+- Musik (rekaman `motion/musik` yang disetujui) sekarang di hampir semua babak, putus sebelum hentakan; sapuan di tiap potongan baru.
+- `panggul()` dan `G()` ada di scene.ed; kalau gaya ini disetujui, pindahkan ke kit.
+- Gerbang: GAGAL 0, LEMAH 3 (2 Lou hampir diam 1,9 dtk; 24 mirip adegan sebelumnya; 31 cuma lampu dasbor yang berubah). NEMBUS 0. 48 potongan tangan dan gambar pertama tiap potongan baru sudah dilihat.
+- Suara: dialog di atas efek median 13,4 dB, 2 kata tertutup sedikit ("It" 7,1 dan "the" 51,5), -12,1 LUFS. Diperiksa lewat angka, belum didengar.
+- Artefak yang sama sudah diperbarui, **menunggu penilaian user**. Data tokoh 42 MB dibagi dua berkas (`tentara-data-2.js`).

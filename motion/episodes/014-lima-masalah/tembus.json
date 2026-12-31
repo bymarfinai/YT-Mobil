@@ -88,5 +88,32 @@
   "benda": "aset < van-panjang-bongkar",
   "gerak": "tripo:mengelas",
   "besar": true
+ },
+ {
+  "kunci": "per|betis|aset < van-panjang-bongkar|tripo:menunjuk_arah",
+  "no": 12,
+  "adegan": "per",
+  "bagian": "betis",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:menunjuk_arah",
+  "besar": true
+ },
+ {
+  "kunci": "sabun|dada|aset < van-panjang-bongkar|tripo:mengelas",
+  "no": 27,
+  "adegan": "sabun",
+  "bagian": "dada",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:mengelas",
+  "besar": true
+ },
+ {
+  "kunci": "kenop|lengan bawah|aset < van-panjang-bongkar|tripo:idle",
+  "no": 28,
+  "adegan": "kenop",
+  "bagian": "lengan bawah",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:idle",
+  "besar": true
  }
 ]
