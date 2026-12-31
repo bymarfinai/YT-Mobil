@@ -48,7 +48,7 @@ window.__racik = window.__racik || {};
     const WT = { Left: t => K.sst(1.62, 2.08, t), Right: t => 0 }, WP = { Left: t => 0, Right: t => K.sst(1.66, 2.22, t) };   // tangan kiri menumpu di tepi, tangan kanan menekan paha sendiri (di kanannya ada tiang)
     let kr = [0, 0, ''], cb = [], lo0 = 9;
     const tangan = t => { for (const s of S2) { const g = sg(s), sh = K.P(s + 'Arm'), b = TB[s](t), wt = WT[s](t), wp = WP[s](t), tekan = K.sst(KENA + .02, KENA + .55, t);
-      const Pb = sh.clone().add(V(g * b[0], b[1], b[2])), Pt = van(V(g * .302, LIP + K.mix(.165, .07, tekan), ZL + K.mix(.02, -.03, tekan)), t), lt = K.P(s + 'Leg'), up = K.P(s + 'UpLeg'), ds = lt.clone().sub(up).normalize(), Pp = up.clone().lerp(lt, s === 'Right' ? .62 : .42).add(V(g * (.014 + .05 * Math.exp(-(((t - KENA - .26) / .2) ** 2))), 0, 0)).addScaledVector(V(0, 1, 0).addScaledVector(ds, -ds.y).normalize(), .16 + .035 * Math.exp(-(((t - KENA + .37) / .16) ** 2)));
+      const Pb = sh.clone().add(V(g * b[0], b[1], b[2])), Pt = van(V(g * .302, LIP + K.mix(.165, .07, tekan), ZL + K.mix(.02, -.03, tekan)), t), lt = K.P(s + 'Leg'), up = K.P(s + 'UpLeg'), ds = lt.clone().sub(up).normalize(), Pp = up.clone().lerp(lt, s === 'Right' ? .62 : .42).add(V(g * (.014 + .05 * Math.exp(-(((t - KENA - .26) / .2) ** 2))), 0, 0)).addScaledVector(V(0, 1, 0).addScaledVector(ds, -ds.y).normalize(), .16 + (o.paha || 0) + .035 * Math.exp(-(((t - KENA + .37) / .16) ** 2)));
       const P = wp > 0 ? (s === 'Right' ? Pb.clone().lerp(Pp, wp) : V(K.mix(Pt.x, Pp.x, K.sst(.35, 1, wp)), K.mix(Pt.y, Pp.y, K.sst(0, .6, wp)), K.mix(Pt.z, Pp.z, K.sst(.2, 1, wp)))).add(V(g * .02 * Math.sin(PI * wp), .07 * Math.sin(PI * wp), .04 * Math.sin(PI * wp))) : Pb.lerp(Pt, wt);
       const fT = V(g * .12, K.mix(-1, -.62, tekan), K.mix(-.15, .75, tekan)), nT = V(g * .15, K.mix(.25, 1, tekan), K.mix(1, .7, tekan)), dp = lt.clone().sub(up).normalize();
       const fB = s === 'Left' ? V(g * .12, -1, K.mix(.12, -.30, K.sst(.6, 1.2, t))) : V(g * .1, K.mix(-1, -.45, K.sst(.7, 1.3, t) * (1 - K.sst(1.7, 2.05, t))), K.mix(.12, 1, K.sst(.7, 1.3, t) * (1 - K.sst(1.7, 2.05, t)))), nB = V(g * 1, .1, .35), fP = dp.clone().add(V(-g * .38, -.22, 0)), nP = V(g * .25, 0, 0).addScaledVector(V(0, 1, .0).addScaledVector(dp, -dp.y).normalize(), 1);
@@ -122,4 +122,40 @@ window.__racik = window.__racik || {};
     const rk = K.rekam(DUR, (t, turun) => { let y = y0, s = pasang(t, y); for (let u = 0; u < 3; u++) { const lo = K.terendah(reP, diJok); if (Math.abs(lo - JOK - .002) < .0015) break; y += JOK + .002 - lo; s = pasang(t, y); } tangan(t); return { sisa: 0, benda: semua.map(b => [b.c.x, b.c.y, b.c.z, ...b.q]) }; },
       { benda: semua.map(b => ({ bentuk: 'kotak', u: b.u, gerak: true, w: b.w, nama: b.nama, ...(b.abaikan ? { abaikan: b.abaikan } : {}) })) });
     rk.catat = 'tungkai ' + K.panjang.Left.map(x => x.toFixed(4)) + ' lengan ' + K.lengan.Left.map(x => x.toFixed(4)) + ' pinggul ' + y0.toFixed(3) + ' · lengan kurang ' + (kr[0] * 100).toFixed(1) + ' cm @' + kr[1].toFixed(2) + kr[2] + ' · setir saja ' + (ks * 100).toFixed(1) + ' | ' + Object.entries(kb).map(([a, b]) => a + ':' + (b * 100).toFixed(0)).join(' '); return rk; };
+  /* 4. Reaksi Lou berdiri (014): kaget (36,15), tepuk tangan (49,25 · 58,85 · 72,1), menghela napas lalu menggeleng (74,92 · 80,4). Telapak terkunci; pinggul dan berat badan bergerak dulu, lalu dada, lalu kepala dan tangan.
+     Tiap jenis = titik kunci HX (geser pinggul x, z, turun), HR (tunduk, hadap, miring), DD (dada), KP (kepala), BH (bahu naik), dan tangan(t, sisi). */
+  RK.louReaksi = o => { const K = siap(), V = K.V, kc = L => t => K.kunci(L, t), J = o.jenis, hy = K.pinggulDiam, lb = K.lebarKaki * 1.9, F = { Left: K.tapak('Left', lb, .02, .22), Right: K.tapak('Right', -lb, -.02, -.28) }, puls = (t, a, w) => Math.exp(-(((t - a) / w) ** 2));
+    const turunT = V(0, -1, .10), GT = g => [V(g * .10, -.375, .055), V(g * .10, -1, .12), V(g, .1, .35)];   // tangan menggantung: letak terhadap bahu, arah jari, arah punggung tangan
+    let D; if (J === 'geleng') D = { DUR: 5.2,
+      HX: [[0, 0, .010, 0], [.5, .004, .016, -.006], [1.15, -.012, .0, .016], [1.7, -.022, .004, .012], [2.3, .010, .006, .012], [2.9, -.012, .004, .012], [3.6, -.026, .004, .010], [5.2, -.026, .006, .010]],
+      HR: [[0, .02, 0, 0], [.5, -.03, 0, 0], [1.15, .08, 0, -.02], [1.65, .06, .07, -.03], [2.15, .06, -.08, .02], [2.65, .06, .06, -.02], [3.2, .05, -.02, -.02], [5.2, .05, 0, -.02]],
+      DD: [[0, .02, 0, 0], [.55, -.14, 0, 0], [1.25, .24, 0, .02], [1.70, .20, .12, .03], [2.20, .20, -.13, -.03], [2.70, .20, .10, .02], [3.25, .19, -.04, .01], [3.9, .17, 0, .01], [5.2, .18, 0, .01]],
+      KP: [[0, .02, 0, 0], [.6, -.20, .02, 0], [1.05, .02, 0, 0], [1.42, .24, .06, .02], [1.78, .22, .44, .05], [2.28, .24, -.46, -.05], [2.78, .22, .36, .04], [3.25, .22, -.20, -.02], [3.7, .20, .02, .02], [5.2, .20, .0, .03]],
+      BH: [[0, 0], [.55, .22], [.85, .20], [1.25, -.10], [2.2, -.06], [5.2, -.06]] };
+    if (J === 'kaget') D = { DUR: 2.6,
+      HX: [[0, 0, .012, 0], [.09, 0, .02, .018], [.24, .0, -.040, -.006], [.42, .0, -.050, .014], [.75, -.008, -.036, .010], [1.15, -.012, .02, .012], [1.7, -.016, .026, .010], [2.6, -.016, .024, .010]],
+      HR: [[0, .02, 0, 0], [.09, .08, 0, 0], [.26, -.08, .06, 0], [.45, -.05, .05, 0], [.8, -.02, .03, 0], [1.2, .10, 0, 0], [2.6, .09, 0, 0]],
+      DD: [[0, .02, 0, 0], [.11, .10, 0, 0], [.30, -.26, .06, .02], [.48, -.18, .05, .02], [.85, -.12, .02, .02], [1.25, .16, 0, 0], [1.7, .13, 0, 0], [2.6, .13, 0, 0]],
+      KP: [[0, .02, 0, 0], [.10, .14, 0, 0], [.32, -.20, .06, .02], [.52, -.02, .05, .03], [.90, .02, .10, .04], [1.10, .02, -.06, .02], [1.35, -.16, .10, .05], [1.75, -.10, .02, .05], [2.6, -.10, .02, .05]],
+      BH: [[0, 0], [.10, -.05], [.30, .30], [.55, .22], [1.0, .12], [1.5, .02], [2.6, 0]] };
+    const P0 = .30, PR = .42; if (J === 'tepuk') D = { DUR: 3.6,
+      HX: [[0, -.012, .006, 0], [.9, .018, .006, 0], [1.75, -.02, .008, 0], [2.6, .018, .006, 0], [3.6, -.012, .006, 0]], HR: [[0, .02, .03, 0], [.9, .02, -.05, .02], [1.75, .03, .05, -.02], [2.6, .02, -.04, .02], [3.6, .02, .03, 0]],
+      DD: [[0, -.02, .02, 0], [.95, -.04, -.05, -.02], [1.8, -.02, .06, .02], [2.65, -.05, -.05, -.02], [3.6, -.02, .02, 0]], KP: [[0, -.04, .08, .03], [1.0, -.02, -.12, -.05], [1.85, -.08, .12, .05], [2.7, -.03, -.10, -.04], [3.6, -.04, .08, .03]], BH: [[0, .05], [3.6, .05]] };
+    const HX = kc(D.HX), HR = kc(D.HR), DD = kc(D.DD), KP = kc(D.KP), BH = kc(D.BH);
+    const ut = t => ((t - P0) / PR % 1 + 1) % 1, celah = t => .19 * Math.pow(Math.sin(PI * Math.pow(ut(t), 1.35)), .9), ketuk = t => { const u = ut(t); return u < .5 ? Math.exp(-((u / .16) ** 2)) : Math.exp(-(((1 - u) / .07) ** 2)); };
+    // kaget: tangan terlempar ke depan perut, telapak ke depan, jari terbuka; lalu membuka ke samping (tiga ratus?!)
+    const AN = kc([[0, 0], [.10, -.04], [.36, 1.08], [.56, .96], [.9, 1], [2.6, 1]]), BK = kc([[0, 0], [.95, 0], [1.32, 1.06], [1.6, .98], [2.6, 1]]);
+    let kr = [0, 0, '']; const lt = K.lengan.Left[0] + K.lengan.Left[1];
+    const rk = K.rekam(D.DUR, (t, tr) => { const h = HX(t), q = HR(t), d = DD(t), kp = KP(t), bh = BH(t)[0], kt = J === 'tepuk' ? ketuk(t) : 0, nf = .010 * Math.sin(t * 2.2);
+      K.terap(K.siklus('tripo:idle', t), n => K.ATAS.test(n)); K.pinggul([h[0], hy - .006 - h[2] - .010 * kt - tr, h[1]], q[1], q[0], q[2]); dada(K, d[0] - nf + .035 * kt, d[1], d[2]); for (const s of S2) if (bh) K.putar(s + 'Shoulder', [0, 0, 1], sg(s) * bh); kepala(K, kp[0] + nf * .5 + .06 * (J === 'tepuk' ? ketuk(t - .05) : 0), kp[1], kp[2]);
+      let si = 0; for (const s of S2) si = Math.max(si, K.kaki(s, F[s].p, { yaw: F[s].yaw, a: F[s].a, lutut: V(sg(s) * .28, .2, 1) }));
+      const dl = K.P('LeftArm'), dr = K.P('RightArm'), M = dl.clone().add(dr).multiplyScalar(.5);
+      for (const s of S2) { const g = sg(s), sh = s === 'Left' ? dl : dr, [G, fG, nG] = GT(g); let P = sh.clone().add(G), f = fG, n = nG, sk = V(g * .75, -.35, -.55), cr = .28, ib = .15, w = 0;
+        if (J === 'geleng') { const lp = K.sst(.75, 1.3, t), ay = .014 * Math.sin((t - 1.3) * 5) * Math.exp(-Math.max(0, t - 1.3) * 1.4) * lp; P.add(V(g * .012 * puls(t, .6, .3), .012 * puls(t, .6, .3), -.03 * lp * (1 - K.sst(1.3, 2.2, t)) + ay)); f = V(g * .08, -1, .12 - ay * 6); }
+        if (J === 'kaget') { const a = AN(t - (s === 'Left' ? 0 : .035))[0], b = BK(t - (s === 'Left' ? .04 : 0))[0], A = sh.clone().add(V(-g * .035, -.075, .325)), Bk = sh.clone().add(V(g * .22, -.19, .22)), aa = K.clamp(a, -.1, 1.1); P = P.lerp(A, aa).add(V(g * .10 * Math.sin(PI * K.clamp(a, 0, 1)), 0, 0)).lerp(Bk, b * (a > .5 ? 1 : 0));
+          const w1 = K.clamp(a, 0, 1), w2 = K.clamp(b, 0, 1); f = arah(K, arah(K, fG, V(-g * .08, .80, .60), w1), V(g * .75, .05, .75), w2); n = arah(K, arah(K, nG, V(g * .30, .55, -.75), w1), V(g * .1, -1, .1), w2); sk = V(g * K.mix(.75, .7, w1), -.7, K.mix(-.55, -.4, w1)); cr = K.mix(.28, .10, w1); ib = .05; w = 0; }
+        if (J === 'tepuk') { const c = celah(t), L = s === 'Left'; f = V(-g * (.20 + c * .3), L ? .42 : .54, .80).normalize(); n = V(g, 0, 0).addScaledVector(f, -f.x * g).normalize(); const PL = M.clone().add(V(0, -.100 - .012 * kt, .380 + .01 * kt)); P = PL.addScaledVector(f, -.085).addScaledVector(n, .030 + c).add(V(0, L ? -.006 : .010, 0)); sk = V(g * 1.0, -.34, .10); cr = .12; ib = .1; w = 1; }
+        const e = K.tangan(s, P, { siku: sk, q: K.arahTangan(s, f, n) }); if (w) (K.pg = K.pg || {})[s] = w; if (e > kr[0]) kr = [e, t, s]; gulung(K, s); jari(K, s, cr, ib); }
+      return si; }, J === 'tepuk' ? { tepuk: Array.from({ length: 8 }, (_, i) => +(P0 + PR * i).toFixed(2)) } : {});
+    rk.catat = 'lengan ' + lt.toFixed(3) + ' · kurang ' + (kr[0] * 100).toFixed(1) + ' cm @' + kr[1].toFixed(2) + kr[2]; return rk; };
 })();

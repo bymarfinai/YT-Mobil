@@ -362,6 +362,16 @@ Pasang: x 1,50 · y 0,546 · z 0,56 · ry HX, detik klip = t − 74. Buang `pega
 Kamera kunci (76,6 dan 77,42): kepala [2,05 1,36 0,25], lihat [2,06 1,00 0,38], fov [62 56] lalu [56 52]; dari kamera lama kuncinya tertutup lengan.
 Uji: uji-gerak dan uji-racik lulus, cek-tembus NEMBUS 0 di tiga adegan. Tersisa peringatan KAKU 82,3 dtk (Tony lunglai, sengaja hampir diam).
 
+**Reaksi Lou, menunggu penilaian user (31 Des 2026):** `lou_kaget`, `lou_tepuk`, `lou_geleng`, `lou_duduk_ringan`. Contoh pasang di 014 (letak x, z, dan ry lama tetap, kecuali duduk):
+| Klip | Detik video | Detik klip | Catatan |
+|---|---|---|---|
+| `lou_kaget` | 36,15–36,9 | t − 36,15 | mundur dan tangan terangkat 0,36; membuka tangan 1,3 (tidak terpakai di potongan ini) |
+| `lou_duduk_ringan` | 39,1–41,1 | t − 37 | x −2,906 · z 0,376 · ry −HX seperti `lou_duduk_tepi`; menyentuh tepi 2,55. Kamera 40,2: kepala [−5,0 1,25 0,62] ke [−4,75 1,27 0,60], lihat [−2,9 1,25 0,34] |
+| `lou_tepuk` | 49,25 · 58,85 · 72,1 | detik sejak adegan mulai | telapak bertemu 0,30 lalu tiap 0,42 (`meta.tepuk`); panjang 3,6 dtk |
+| `lou_geleng` | 74,92 · 80,4 | 1,45 + (t − 74,92); max(0, t − 80,4) | napas 0,55, bahu jatuh 1,25, menggeleng 1,7–3,3 |
+
+Uji: uji-gerak dan uji-racik 4/4 lulus, cek-tembus NEMBUS 0 di adegan yang memakainya.
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

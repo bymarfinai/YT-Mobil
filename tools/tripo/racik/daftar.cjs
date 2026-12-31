@@ -3,6 +3,7 @@
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js');
+const PM = Pk('naskah', 'hidup.js', false);
 const PH = Pk('naskah', 'hidup.js', '31 Des 2026');
 const PG = Pk('naskah', 'bengkel.js', '30 Des 2026'), G9 = (fn, nama, c, o = {}, b = []) => r('bengkel.js', fn, o, b, PG(nama, c));   // kelompok 9: bengkel (Bolt by Midnight 014), disetujui user 30 Des 2026
 module.exports = {
@@ -114,6 +115,11 @@ module.exports = {
   kaget_semburan: G9('kagetSemburan', 'terkejut kena semburan', 'Tersentak, dua lengan menutup muka, mundur dua langkah, lengan turun lagi.'),
   bengong: G9('bengong', 'bengong', 'Bahu jatuh, lengan menggantung, kepala miring pelan. Berulang 4 dtk.'),
   // kelompok 10: gerak badan penuh Lou dan Dex (014), diracik langsung di badan tokohnya; disetujui user 31 Des 2026
+  // reaksi Lou (31 Des 2026): MENUNGGU penilaian user
+  lou_kaget: r('hidup.js', 'louReaksi', { badan: 'lou-baru', jenis: 'kaget' }, [], PM('kaget sampai mundur (Lou)', 'Badan tersentak ke belakang, bahu naik, tangan terlempar ke depan perut, lalu membuka: tiga ratus?!')),
+  lou_tepuk: r('hidup.js', 'louReaksi', { badan: 'lou-baru', jenis: 'tepuk' }, [], PM('bertepuk tangan mantap (Lou)', 'Telapak bertemu di depan dada tiap 0,42 dtk mulai 0,30; berat badan berpindah kiri dan kanan.')),
+  lou_geleng: r('hidup.js', 'louReaksi', { badan: 'lou-baru', jenis: 'geleng' }, [], PM('menghela napas lalu menggeleng (Lou)', 'Menarik napas, bahu jatuh, lalu menggeleng berat dengan badan ikut.')),
+  lou_duduk_ringan: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru', sag: .0045, r: 7, f: 15, paha: .012, dur: 5.2 }, [], PM('duduk di tepi van yang sudah kuat (Lou)', 'Sama dengan lou_duduk_tepi, tetapi van nyaris tidak turun. Menyentuh tepi di 2,55 dtk.')),
   // tahap 2: disetujui user 31 Des 2026
   tony_setir: r('hidup.js', 'tonySetir', { badan: 'tony-baru', k: 1.012 }, [], PH('di belakang setir van (Tony)', 'Duduk di jok sempit, menoleh ke oven, memutar kunci dua kali, melirik ke samping, lalu lunglai. Kunci diputar di 2,85 dan 3,55 dtk.')),
   dex_lompat_uji: r('hidup.js', 'dexLompatUji', { badan: 'dex-baru' }, [], PH('dua lompatan menguji lantai (Dex)', 'Ancang-ancang, dua lompatan di tempat (melayang 0,46 dtk, titik berat mengikuti gravitasi), lutut meredam, lalu berdiri puas berkacak pinggang. Mendarat di 1,41 dan 2,11 dtk.')),
