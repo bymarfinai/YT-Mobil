@@ -18,6 +18,12 @@ if 'glb-data.js' in BESAR and _DATA['glb-data.js'] > 30e6:   # artefak menolak b
     for b in sorted(B, key=len, reverse=True): min(K, key=lambda k: sum(map(len, k))).append(b)
     (OUT.parent / 'glb-data.js').write_text('window.__GLB={' + ',\n'.join(K[0]) + '};\n'); (OUT.parent / 'glb-data-2.js').write_text('Object.assign(window.__GLB,{' + ',\n'.join(K[1]) + '});\n')
     h = h.replace('<script src="glb-data.js"></script>', '<script src="glb-data.js"></script><script src="glb-data-2.js"></script>', 1); print('di samping HTML: glb-data-2.js')
+if 'tentara-data.js' in BESAR and _DATA['tentara-data.js'] > 30e6:   # tokoh dibagi dua dengan alasan yang sama
+    B = [b.rstrip().rstrip(',') for b in (D / 'tentara-data.js').read_text().split('window.__TENTARA={', 1)[1].rsplit('};', 1)[0].split('\n') if b.strip()]
+    K = [[], []]
+    for b in sorted(B, key=len, reverse=True): min(K, key=lambda k: sum(map(len, k))).append(b)
+    (OUT.parent / 'tentara-data.js').write_text('window.__TENTARA={' + ',\n'.join(K[0]) + '};\n'); (OUT.parent / 'tentara-data-2.js').write_text('Object.assign(window.__TENTARA,{' + ',\n'.join(K[1]) + '});\n')
+    h = h.replace('<script src="tentara-data.js"></script>', '<script src="tentara-data.js"></script><script src="tentara-data-2.js"></script>', 1); print('di samping HTML: tentara-data-2.js')
 for n in ['three.min.js', 'gsap.min.js', 'GLTFLoader.js', 'glb-data.js', 'tentara-data.js', 'langit-data.js', 'alam-data.js', 'chars.js', 'chars3d.js']:
     if n in BESAR: continue
     h = h.replace(f'<script src="{n}"></script>', inl(n) if (D / n).exists() else '', 1)

@@ -1,6 +1,6 @@
 # 014 "Thirty-Five Inches" (PULSE) · Suara
 
-31 Des 2026. ElevenLabs `eleven_v4`, izin user 31 Des 2026 (maks 850 huruf). Terpakai 812 huruf termasuk arahan nada, 18 rekaman, satu kali per kalimat, tanpa ulangan. **Menunggu penilaian user.** Suara versi lama tetap di `episodes/014-pizza-car-p4/`, tidak diubah.
+31 Des 2026. ElevenLabs `eleven_v4`, izin user 31 Des 2026 (maks 850 huruf). Terpakai 812 huruf termasuk arahan nada, 18 rekaman, satu kali per kalimat, tanpa ulangan. **Disetujui user 31 Des 2026 ("Lanjut bikin video").** Suara versi lama tetap di `episodes/014-pizza-car-p4/`, tidak diubah.
 
 - `voice.mp3` 69,5 detik, 21 giliran, 134 kata, kata-katanya sama dengan `episodes/001-pizza-car/naskah-p4-pulse.md`. Kata dicek dengan Whisper: lengkap. Pembuatnya tidak bisa mendengar; enak atau tidaknya dinilai user.
 - Suara tokoh dari `motion/suara-tokoh.json`. Rico = narator. Tony tidak bicara di Part ini.

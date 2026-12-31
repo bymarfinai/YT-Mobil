@@ -30,7 +30,7 @@ haru = rekaman_musik('haru', 6.1); C(20.7, haru * np.interp(T(6.1)[:len(haru)], 
 C(28.45, langkah(4, .5, 100), .3, .2, .1, 'Marv datang'); desir_kamera(C, 30.7, .42, 0, 101, .45); C(31.05, tutup(norm(sum(nada(f * (1 + .035 * np.sin(2 * np.pi * 11 * T(.9)) * np.exp(-T(.9) * 3))) / (i + 1) for i, f in enumerate((310, 655, 990)))) * turun(.9, .25, .002), .002, .1), .32, 0, .1, 'per bergetar')
 merosot(32.36, 1.2, 110); desir_kamera(C, 33.0, .42, 0, 113, .3); angka_uang(C, 34.58, .42, -.3, 114)
 # 12-15 montase: per, las, rangka
-musik_montase(C, 35.4, 45.9, .26); C(35.55, derit_baja(.7, 120, 60), .4, .1, .1, 'per tua keluar'); C(36.35, denting(121, (420, 980, 2100, 3300), .3), .4, .2, .14); C(37.5, _bentur(122, 210, 18, 30, .05, 1., .8), .8, .1, .14, 'per tebal masuk')
+musik_montase(C, 35.4, 45.9, .26); C(35.55, derit_baja(.7, 120, 60), .4, .1, .1, 'per tua keluar'); C(36.35, denting(121, (420, 980, 2100, 3300), .3), .4, .2, .14); C(37.74, _bentur(122, 210, 18, 30, .05, 1., .8), .8, .1, .14, 'per tebal masuk')
 kamera_cctv(C, 38.2, 40.9, .18, 0, 125); [kunci_angin(C, x, .34, .1, 126 + i, .28) for i, x in enumerate((38.75, 39.7, 40.35))]
 las_listrik(C, 40.92, 43.15, .42, 0, 130); C(43.75, seret(1.55, 131, 'logam', .7), .5, .2, .12, 'rangka digeser'); C(45.36, _bentur(132, 160, 20, 32, .06, 1., .9), .95, 0, .16, 'rangka duduk'); C(45.42, denting(133, (310, 760, 1500), .2), .4, 0, .16)
 # 16 kunci hilang, ada di bawah oven
