@@ -40,3 +40,8 @@
 - Gerbang: GAGAL 0, LEMAH 3 (2 Lou hampir diam 1,9 dtk; 24 mirip adegan sebelumnya; 31 cuma lampu dasbor yang berubah). NEMBUS 0. 48 potongan tangan dan gambar pertama tiap potongan baru sudah dilihat.
 - Suara: dialog di atas efek median 13,4 dB, 2 kata tertutup sedikit ("It" 7,1 dan "the" 51,5), -12,1 LUFS. Diperiksa lewat angka, belum didengar.
 - Artefak yang sama sudah diperbarui, **menunggu penilaian user**. Data tokoh 42 MB dibagi dua berkas (`tentara-data-2.js`).
+
+## Penilaian user (31 Des 2026): tinggal gerakan Lou dan Dex
+- "masalahnya tinggal di gerakan sih, terutama gerakan si kakek, dan mas2 baju oren itu masih banyak yg off."
+- Sebab: pose duduk Lou beku lalu digeser turun, lompatan Dex dihitung rumus, tangan ditempelkan ke alat sementara badan diam.
+- Usul user: gambar contoh pose dibuat lewat ChatGPT di Chrome, lalu ditiru di sesi baru. Dua contoh dulu: `lou_duduk_tepi` dan `dex_lompat_uji`, diracik tanpa kredit di branch `claude/014-gerak-lou-dex`. Sesudah disetujui baru gerak lain; pemasangan ke video dikerjakan di sini.
