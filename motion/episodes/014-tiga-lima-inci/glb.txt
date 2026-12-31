@@ -1,0 +1,17 @@
+studio-bolt-2
+van-panjang-bongkar
+panggung-roda @1024
+gerai-marv @1024
+ruang-cat @512
+derek-mesin @1024
+gantungan-oven @1024
+oven-batu-gas
+mesin-las @512
+dongkrak-lantai @1024
+jackstand @512
+genggam-stang-las @1024
+genggam-topeng-las @1024
+genggam-per-lama
+genggam-per-tebal
+genggam-kunci-pas
+genggam-surat-peringatan

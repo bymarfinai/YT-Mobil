@@ -1,0 +1,47 @@
+[
+ {
+  "kunci": "tarik|paha|aset < van-panjang-bongkar|tripo:tarik_teman_b",
+  "no": 2,
+  "adegan": "tarik",
+  "bagian": "paha+betis",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:tarik_teman_b",
+  "besar": true
+ },
+ {
+  "kunci": "celah|betis|aset < van-panjang-bongkar|tripo:merangkak",
+  "no": 16,
+  "adegan": "celah",
+  "bagian": "betis",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:merangkak",
+  "besar": true
+ },
+ {
+  "kunci": "tiga|lengan bawah|aset < gantungan-oven|tripo:merangkak",
+  "no": 19,
+  "adegan": "tiga",
+  "bagian": "lengan bawah",
+  "benda": "aset < gantungan-oven",
+  "gerak": "tripo:merangkak",
+  "besar": true
+ },
+ {
+  "kunci": "jangan|betis|aset < derek-mesin|tripo:idle",
+  "no": 18,
+  "adegan": "jangan",
+  "bagian": "betis",
+  "benda": "aset < derek-mesin",
+  "gerak": "tripo:idle",
+  "besar": true
+ },
+ {
+  "kunci": "nyala|lengan bawah|aset < van-panjang-bongkar|tripo:idle",
+  "no": 22,
+  "adegan": "nyala",
+  "bagian": "lengan bawah",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:idle",
+  "besar": true
+ }
+]
