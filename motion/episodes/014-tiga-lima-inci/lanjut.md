@@ -11,3 +11,4 @@
 - Pratinjau privat: https://claude.ai/artifact/Pfhpsgcn3yNYiGnBuouaWM. Berkas tokoh lebih dari 32 MB, jadi `bangun-pub.py` membaginya dua (`tentara-data-2.js`).
 - CCTV dibagi dua kamera (ganti di 39,55) supaya orang tidak meloncat dalam satu gambar.
 - Suara: kata terlemah "It" (21,0) dan "van." (22,1), adegan 8.
+- Penilaian user (31 Des 2026): cerita diganti, lihat `episodes/001-pizza-car/naskah-p4-langkah.md`. Pelajaran alat: `cek-tembus` tidak menangkap lengan yang menembus badan sendiri (Lou, 11,6–14,1); tangan `raih` jarak dekat (16–19) tampak seperti tentakel.
