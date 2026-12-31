@@ -1,0 +1,13 @@
+{
+  "no": 14,
+  "slug": "014-lima-masalah",
+  "episode": 1,
+  "part": 4,
+  "title": "The Pizza Car · Part 4: Five Problems",
+  "lang": "en",
+  "status": "production",
+  "voice": "ElevenLabs, satu suara per tokoh (motion/suara-tokoh.json)",
+  "vo_pending": false,
+  "note": "Naskah: episodes/001-pizza-car/naskah-p4-langkah.md. Aset: qa/eps001/ASET-014.md (tambahan 31 Des 2026).",
+  "fix": {}
+}

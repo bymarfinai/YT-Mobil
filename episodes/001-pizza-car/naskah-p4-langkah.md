@@ -1,6 +1,6 @@
 # EP001 Part 4 · "Five Problems" (versi langkah demi langkah)
 
-31 Des 2026. **Status: draf 1, menunggu penilaian user.** Pengganti [`naskah-p4-pulse.md`](naskah-p4-pulse.md) ("Thirty-Five Inches"), yang videonya dinilai user belum jelas tujuannya. Dialog bahasa Inggris. Suara belum direkam.
+31 Des 2026. **Status: disetujui user 31 Des 2026 ("Oke, rekam dialognya").** Pengganti [`naskah-p4-pulse.md`](naskah-p4-pulse.md) ("Thirty-Five Inches"), yang videonya dinilai user belum jelas tujuannya. Dialog bahasa Inggris. Suara sudah direkam di `episodes/014-lima-masalah/`, menunggu penilaian user.
 
 ## Penilaian user atas video "Thirty-Five Inches"
 | Adegan | Kata user | Sebabnya | Di versi ini |
