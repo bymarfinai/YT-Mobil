@@ -33,12 +33,15 @@ C(39.55, gedebuk(100, 70, .12), .75, 0, .12, 'Lou duduk lagi'); C(39.58, denting
 # 17 rangka turun, 18 las, 19 lompat
 nada_masalah(C, 41.1, 2); rantai_tegang(C, 42.1, .22, 0, 109, .9); C(43.3, _bentur(110, 150, 20, 34, .07, 1., .9), 1.0, 0, .18, 'rangka duduk'); C(43.32, denting(111, (310, 760, 1500), .28), .45, .1, .2)
 las_listrik(C, 44.0, 46.55, .40, 0, 112); [(C(x, gedebuk(114 + i, 60, .15), .95, 0, .14, 'Dex mendarat'), C(x, denting(117 + i, (260, 610, 1300), .18), .5, .1, .16)) for i, x in enumerate((47.37, 48.07))]; coret_daftar(C, 48.3, 120)
-# 20 oven naik, 21 turun lewat atap: tegang
-dongkrak_pompa(C, 50.3, .22, -.3, 124, 5, .52); rantai_tegang(C, 50.4, .34, .2, 126, 1.5); musik_potong(C, 'tegang', 52.7, 57.3, .10); C(53.2, derit_baja(1.0, 130, 34), .26, 0, .18, 'rantai berderit'); C(54.7, derit_baja(.9, 131, 38), .26, .1, .18); jantung_lambat(C, 53.4, 56.2, .34, 132); C(55.9, tutup(tarik_napas(134, .4), .01, .1), .24, 0, .05, 'napas ditahan')
-# 22 mendarat (sentuh 56.45 di layar, gerak lambat), 23 "It's holding"
-C.redam(56.24, .2, .15); oven_mendarat(C, 56.46, 1.2, 0, 140); mobil_amblas(C, 56.48, .7, 0, 142); waktu_melambat(C, 56.6, .6, 144); C(56.8, derit_baja(1.0, 145, 30), .40, -.1, .22, 'per menahan'); C(57.3, tutup(saring(der(.8, 146), 500, 3600, 1) * turun(.8, .35, .05), .02, .2), .16, 0, .1, 'debu'); [C(58.9 + .30 * i, gedebuk(147 + i, 130, .05), .34, .1, .08, '' if i else 'Lou menepuk van') for i in range(1)]
-# 24 kunci momen, 25 atap dan cerobong
-kunci_momen(C, 59.57, .62, 0, 150, 6, .4); kunci_momen(C, 60.17, .62, 0, 152, 6, .4)
+# 20-23 bagian berat, gaya reality show: musik tegang dari awal, tiap ganti gambar ada sapuan, semuanya putus sebelum oven duduk
+musik_potong(C, 'tegang', 49.9, 56.3, .13); dongkrak_pompa(C, 50.3, .20, -.3, 124, 2, .52); rantai_tegang(C, 50.4, .40, .2, 126, 1.6); desir_kamera(C, 51.5, .30, 0, 127, .22); C(51.6, gedebuk(128, 46, .3), .75, 0, .2, 'heavy')
+desir_kamera(C, 51.95, .34, 0, 129, .25); C(52.05, derit_baja(.7, 130, 34), .36, .2, .2, 'rantai berderit'); C(52.75, tutup(tarik_napas(133, .35), .01, .1), .30, -.1, .05, 'Tony tarik napas'); jantung_lambat(C, 52.8, 56.2, .34, 132)
+C(53.4, gedebuk(135, 40, .35), .3, 0, .2); C(53.5, derit_baja(1.0, 131, 38), .26, .1, .2); desir_kamera(C, 54.42, .30, .2, 136, .2); desir_kamera(C, 55.02, .30, -.2, 137, .2); C(55.15, derit_baja(.5, 138, 44), .32, 0, .16); desir_kamera(C, 55.52, .34, 0, 139, .22); C(55.75, denting(141, (90, 180, 271), .8), .30, 0, .25, 'nada naik')
+C.redam(56.24, .2, .10); oven_mendarat(C, 56.46, 1.3, 0, 140); mobil_amblas(C, 56.48, .9, 0, 142); C(56.47, gedebuk(143, 34, .7), 1.1, 0, .3, 'DUM'); waktu_melambat(C, 56.6, .5, 144); C(56.7, tutup(saring(der(.9, 146), 500, 3600, 1) * turun(.9, .35, .05), .02, .2), .28, 0, .12, 'debu')
+C(57.08, derit_baja(.4, 145, 30), .55, -.1, .2, 'per menahan'); C(57.12, denting(148, (150, 240, 410), .4), .45, 0, .2, 'per memantul'); C.redam(57.42, 1.42, .06)   # 57,6-58,3 hening: semua menahan napas
+C(58.84, sorai(1.6, 191), .52, 0, .16, 'kru meledak'); C(58.86, sorai(1.4, 192), .36, .3, .16); musik_potong(C, 'menang', 58.8, 61.2, .15)
+# 24 kunci momen
+kunci_momen(C, 59.85, .62, 0, 150, 6, .4)
 nada_masalah(C, 60.36, 3); C(61.0, tutup(saring(der(1.2, 160), 200, 1600, 1) * lambat(1.2, 161, 4, .3, 1), .1, .2), .18, 0, .14, 'lembaran bergoyang'); C(63.2, _bentur(162, 230, 18, 30, .06, 1., .8), .85, 0, .16, 'atap duduk'); C(63.21, denting(163, (240, 520, 1180), .3), .42, 0, .2); coret_daftar(C, 63.45, 164); [kunci_angin(C, 63.85 + .42 * i, .30, .2, 166 + i, .26) for i in range(2)]
 # 26 gas, 27 sabun
 nada_masalah(C, 64.9, 4); C(65.35, seret(.8, 170, 'tanah', .3), .24, 0, .06, 'selang ditarik'); C(66.3, _bentur(171, 620, 14, 22, .02, 1., .5), .55, 0, .1, 'selang masuk'); klik_roda(C, [66.6 + .13 * i for i in range(6)], .34, 0, 172); semprot_botol(C, 67.6, .50, 0, 174, 2, .28); C(68.2, tutup(saring(der(.5, 176), 3000, 9000, 1), .05, .2), .05, 0, .05); coret_daftar(C, 69.72, 178)

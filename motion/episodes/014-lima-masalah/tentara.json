@@ -134,6 +134,72 @@
    {
     "tahan": true
    }
+  ],
+  "atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral"
+  ],
+  "pinggang": [
+   "tripo:wait",
+   0,
+   0,
+   "neutral"
+  ],
+  "pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral"
+  ],
+  "tuntun": [
+   "tripo:tuntun_oven",
+   0,
+   0,
+   "neutral"
+  ],
+  "takut": [
+   "tripo:scared_01",
+   0,
+   0,
+   "neutral"
+  ],
+  "angkat": [
+   "tripo:angkat_tangan",
+   0,
+   0,
+   "neutral"
+  ],
+  "tunjuk": [
+   "tripo:menunjuk_arah",
+   0,
+   0,
+   "neutral"
+  ],
+  "menang": [
+   "tripo:victory_celebration",
+   0,
+   0,
+   "neutral"
+  ],
+  "tepuk": [
+   "tripo:clap",
+   0,
+   0,
+   "neutral"
+  ],
+  "tawa": [
+   "tripo:laugh_01",
+   0,
+   0,
+   "neutral"
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   0,
+   "neutral"
   ]
  },
  "orang": {
@@ -144,7 +210,18 @@
     "bicara",
     "sorak",
     "mengelas",
-    "bengong"
+    "bengong",
+    "atas",
+    "pinggang",
+    "pikir",
+    "tuntun",
+    "takut",
+    "angkat",
+    "tunjuk",
+    "menang",
+    "tepuk",
+    "tawa",
+    "santai"
    ]
   },
   "lou": {
@@ -156,7 +233,18 @@
     "mengelas",
     "tepi",
     "lihat_buntut",
-    "bengong"
+    "bengong",
+    "atas",
+    "pinggang",
+    "pikir",
+    "tuntun",
+    "takut",
+    "angkat",
+    "tunjuk",
+    "menang",
+    "tepuk",
+    "tawa",
+    "santai"
    ]
   },
   "dex": {
@@ -169,7 +257,18 @@
     "pasang_per",
     "gerinda",
     "bengong",
-    "derek"
+    "derek",
+    "atas",
+    "pinggang",
+    "pikir",
+    "tuntun",
+    "takut",
+    "angkat",
+    "tunjuk",
+    "menang",
+    "tepuk",
+    "tawa",
+    "santai"
    ]
   },
   "tony": {
@@ -179,7 +278,18 @@
     "bicara",
     "sorak",
     "duduk",
-    "bengong"
+    "bengong",
+    "atas",
+    "pinggang",
+    "pikir",
+    "tuntun",
+    "takut",
+    "angkat",
+    "tunjuk",
+    "menang",
+    "tepuk",
+    "tawa",
+    "santai"
    ]
   },
   "marv": {
@@ -189,7 +299,18 @@
     "bicara",
     "sorak",
     "pamer_per",
-    "bengong"
+    "bengong",
+    "atas",
+    "pinggang",
+    "pikir",
+    "tuntun",
+    "takut",
+    "angkat",
+    "tunjuk",
+    "menang",
+    "tepuk",
+    "tawa",
+    "santai"
    ]
   }
  }

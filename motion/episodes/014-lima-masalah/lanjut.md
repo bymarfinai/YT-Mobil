@@ -20,3 +20,12 @@
 - Plat tipis di `rangkabaru` dibuang di video (bukan di aset) supaya rangkanya terlihat sama waktu turun dan sesudah mendarat.
 - Dipanen: `motion/kit/van-bolt.js` (poros van, kunci kontak berputar, buang kaca), `coret_daftar`, `nada_masalah`, `musik_potong` di `racikan.py`.
 - Potret awal dan akhir 32 adegan serta 48 potongan tangan sudah dilihat; suaranya baru diperiksa lewat angka, belum didengar.
+
+## Penilaian user atas tahap 2 (31 Des 2026)
+
+"alurnya udh ok, cuma untuk pengambilan kamera, nada suara nya beberapa, gerakan tangan (ini banyak banget yg off). keseruannya hilang jadinya. kaya bukan reality show tapi kaya org ke bengkel biasa."
+
+- **Sebab tangan:** `P0` mencampur `diam` dengan `bicara_tangan` 14-60% di semua orang yang berdiri, jadi tangan menggantung di tengah. Gantinya `G()`: satu gerak asli utuh, tanpa campuran. Klip baru di `tentara.json`: atas, pinggang, pikir, tuntun, takut, angkat, tunjuk, menang, tepuk, tawa, santai.
+- **Sebab kamera:** satu gambar diam per kalimat, momen puncak tanpa muka. Gantinya `panggul()` (dipanggul, lensa menyentak ke muka) dan potongan 0,5-1 dtk ke reaksi kru.
+- **Contoh gaya baru:** 50,2-60,35 dtk (berat, turun, mendarat, tahan, awal baut) dengan musik, hening sebelum "It's holding", sorak. NEMBUS 0 di lima adegan itu. **Menunggu penilaian user.** Adegan lain masih gaya lama, gerbang belum dijalankan lagi, dan artefak pratinjau masih versi tahap 2 lama.
+- **Suara:** nada tengah Rico meloncat 101-317 Hz antar kalimat; Lou datar di "That was the floor", "Five problems", "It's holding" (rentang 6-7 seminada, yang lain 11-24). Rekam ulang butuh izin kredit.

@@ -23,8 +23,8 @@ Nilai resep: dari `motion/resep/asal.json` (adegan 039–053 yang memakai resep 
 | [Tentara racikan episode](#tentara-racikan-episode) | 23 | 0 |
 | [Barang di tangan](#barang-di-tangan) | 58 | 0 |
 | [Gerak (PUSTAKA-GERAK.md)](#gerak-pustaka-gerak-md) | 299 | 11 |
-| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 98 | 0 |
-| [Efek suara (suara.py)](#efek-suara-suara-py) | 216 | 0 |
+| [Kit dunia dan efek (motion/kit)](#kit-dunia-dan-efek-motion-kit) | 98 | 3 |
+| [Efek suara (suara.py)](#efek-suara-suara-py) | 216 | 3 |
 | [Tekstur hasil hitungan sendiri](#tekstur-hasil-hitungan-sendiri) | 8 | 0 |
 | [Alat](#alat) | 67 | 2 |
 
@@ -47,6 +47,12 @@ Sudah dibuat sesi lain tapi belum digabung. Pakai dari cabangnya (`git show orig
 | gerak | Tunggu (racikan tripo:lari_tunggu, belum dinamai) | `uji:tunggu` | `motion/episodes/uji-tony-014/tentara.json` | claude/014-aset, claude/video-011-pizza-p1 |
 | gerak | Turun_oven (racikan tripo:turunkan_oven, belum dinamai) | `uji:turun_oven` | `motion/episodes/uji-tony-014/tentara.json` | claude/014-aset, claude/video-011-pizza-p1 |
 | gerak | Ulur (racikan tripo:tekan_bemper, belum dinamai) | `uji:ulur` | `motion/episodes/uji-van-studio/tentara.json` | claude/video-011-pizza-p1 |
+| kit | VAN BOLT: alat untuk van panjang acara Bolt by Midnight | `van-bolt.js` | `motion/kit/van-bolt.js` | claude/video-011-pizza-p1 |
+| kit | buang segitiga yang tes(x, y, z)-nya benar (mis. kaca satu jendela di mesh gabu… | `van-bolt.js:buang` | `motion/kit/van-bolt.js` | claude/video-011-pizza-p1 |
+| kit | kunci kontak dipisah dari dasbor jadi grup yang bisa diputar: k.rotation.z = -.… | `van-bolt.js:kunci` | `motion/kit/van-bolt.js` | claude/video-011-pizza-p1 |
+| suara | masalah ke-i muncul, dentum pendek yang makin tinggi (asal 014 Five Problems) | `nada_masalah` | `motion/kit/racikan.py` | claude/video-011-pizza-p1 |
+| suara | musik dari motion/musik muncul dan hilang halus di antara dua detik (asal 014 F… | `musik_potong` | `motion/kit/racikan.py` | claude/video-011-pizza-p1 |
+| suara | satu masalah di daftar layar dicoret, goresan lalu denting kecil (asal 014 Five… | `coret_daftar` | `motion/kit/racikan.py` | claude/video-011-pizza-p1 |
 
 Benda 3D yang hanya ada di cabang: 5 (claude/014-aset, claude/video-011-pizza-p1); lihat `katalog.json`.
 
@@ -737,6 +743,7 @@ Benda 3D yang hanya ada di cabang: 5 (claude/014-aset, claude/video-011-pizza-p1
 | motion/kit | STUDIO UJI ASET (alur "aset dulu", motion/arsip/SERAH-TERIMA.md §5 tahap A) | `studio-uji.js` | /*@KIT studio-uji*/ | `motion/kit/studio-uji.js` | main +9 cabang |
 | motion/kit | Tentara stok (Tripo, engine/pasukan-perang.js) di jalur motion. Paketnya dibuat tools/tri… | `tentara.js` | /*@KIT tentara*/ | `motion/kit/tentara.js` | main +9 cabang |
 | motion/kit | TOKOH BARU: tokoh dengan muka berekspresi, bola mata, normal + roughness, rambut berayun | `tokoh-baru.js` | /*@KIT tokoh-baru*/ | `motion/kit/tokoh-baru.js` | main +3 cabang |
+| motion/kit | VAN BOLT: alat untuk van panjang acara Bolt by Midnight | `van-bolt.js` | /*@KIT van-bolt*/ | `motion/kit/van-bolt.js` | cabang claude/video-011-pizza-p1 |
 | motion/kit | VEGETASI HALUS (seri Opa Jenderal) | `vegetasi.js` | /*@KIT vegetasi*/ | `motion/kit/vegetasi.js` | main +9 cabang |
 | raih.js | badan atas membungkuk (radian), dibagi ke tiga ruas punggung | `raih.js:tekuk` | tekuk(A, maju, miring, putar) | `motion/kit/raih.js` | main +9 cabang |
 | raih.js | badan turun h meter, telapak tetap menapak, lutut menekuk. Dipanggil tepat sesudah A.pose… | `raih.js:turun` | turun(A, h) | `motion/kit/raih.js` | main +9 cabang |
@@ -759,6 +766,8 @@ Benda 3D yang hanya ada di cabang: 5 (claude/014-aset, claude/video-011-pizza-p1
 | samar.js | teropong dua tangan di mata lalu diturunkan ke dada, tangan ikut bendanya | `samar.js:teropongDua` | teropongDua(A, T, ry, k, w) | `motion/kit/samar.js` | main +4 cabang |
 | tentara.js | → berjalan lurus dari (x, z), telapak tidak selip; A.maju('jalan', detik) → jarak tempuh … | `tentara.js:jalan` | jalan('jalan', detik, {x, z, ry, mulai: detikAwal}) | `motion/kit/tentara.js` | main +9 cabang |
 | tokoh-baru.js | raut & lirik lama langsung jalan (1 = bicara, -1 = melirik) | `tokoh-baru.js:pose` | pose('bicara', t, {x, z, ry, raut: 'happy', lirik: 1}) | `motion/kit/tokoh-baru.js` | main +3 cabang |
+| van-bolt.js | buang segitiga yang tes(x, y, z)-nya benar (mis. kaca satu jendela di mesh gabungan clear… | `van-bolt.js:buang` | buang(mesh, tes) | `motion/kit/van-bolt.js` | cabang claude/video-011-pizza-p1 |
+| van-bolt.js | kunci kontak dipisah dari dasbor jadi grup yang bisa diputar: k.rotation.z = -.8 (menyala… | `van-bolt.js:kunci` | kunci(VAN, BODI) | `motion/kit/van-bolt.js` | cabang claude/video-011-pizza-p1 |
 
 ## Efek suara (suara.py)
 
@@ -900,6 +909,7 @@ Benda 3D yang hanya ada di cabang: 5 (claude/014-aset, claude/video-011-pizza-p1
 | racikan bunyi per kejadian (motion/kit/racikan.py) | las menyala: derak listrik rapat dan dengung trafo, berhenti dengan letup kecil (asal 011) | `las_listrik` | las_listrik(C, a, z, v=.4, p=0., b=1) | `motion/kit/racikan.py` | main +6 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | ledakan di dalam air, didengar dari kapal selam lain (asal 046) | `dentuman_bawah_air` | dentuman_bawah_air(C, t, v=1., b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | lonceng tanda menyelam atau bahaya, cepat (asal 050) | `lonceng_selam` | lonceng_selam(C, t, v=.5, p=.2, b=1, n=4) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | masalah ke-i muncul, dentum pendek yang makin tinggi (asal 014 Five Problems) | `nada_masalah` | nada_masalah(C, t, i=0) | `motion/kit/racikan.py` | cabang claude/video-011-pizza-p1 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | menara atau tabung berputar lalu terkunci (asal 047/043) | `putar_menara` | putar_menara(C, a, z, v=.55, b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | menara rusak dipaksa berputar, cincinnya menggesek (asal 047) | `menara_macet` | menara_macet(C, a, z, v=.9, b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | meniup kantong udara, makin kencang tiap tiupan (asal 050) | `kantong_napas` | kantong_napas(C, t, v=.75, b=1, n=4) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
@@ -907,6 +917,7 @@ Benda 3D yang hanya ada di cabang: 5 (claude/014-aset, claude/video-011-pizza-p1
 | racikan bunyi per kejadian (motion/kit/racikan.py) | mesin kapal didengar dari ruang dalam (asal 045) | `mesin_dari_dalam` | mesin_dari_dalam(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | mesin pesawat meletup-letup lalu lemah (asal 052) | `mesin_batuk` | mesin_batuk(C, t, v=.28, p=.2, b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | motor listrik melambat lalu mati, baterai habis (asal 046) | `motor_padam` | motor_padam(C, t, v=.8, d=2.1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | musik dari motion/musik muncul dan hilang halus di antara dua detik (asal 014 Five Proble… | `musik_potong` | musik_potong(C, nama, a, z, v=.10) | `motion/kit/racikan.py` | cabang claude/video-011-pizza-p1 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | musik montase: tendangan drum, bas kasar, gitar bertumpuk, dan besi bengkel sebagai ketuk… | `musik_montase` | musik_montase(C, a, z, v=.5, b=1, laju=150.) | `motion/kit/racikan.py` | main +4 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | NGIIK: per tua ditekan (nada naik), ditahan sebentar, lalu kembali (nada turun dan lebih … | `ngiik_per` | ngiik_per(C, t, v=.6, p=0., b=1, d=.75, lepas=.55) | `motion/kit/racikan.py` | main +4 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | oli panas menyembur ke kaca (asal 052) | `oli_menyembur` | oli_menyembur(C, t, v=1., p=0., b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
@@ -951,6 +962,7 @@ Benda 3D yang hanya ada di cabang: 5 (claude/014-aset, claude/video-011-pizza-p1
 | racikan bunyi per kejadian (motion/kit/racikan.py) | roket besar menyala lalu naik menjauh (asal 057) | `roket_naik` | roket_naik(C, a, z, v=1., b=1) | `motion/kit/racikan.py` | main +4 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | sakelar besar, lampu sorot menyala (asal 045) | `sakelar` | sakelar(C, t, v=.8, p=-.1, b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu dentang lonceng, panjang; untuk penutup atau kabar duka (asal 049) | `lonceng_kapal` | lonceng_kapal(C, t, v=.42, p=0., b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
+| racikan bunyi per kejadian (motion/kit/racikan.py) | satu masalah di daftar layar dicoret, goresan lalu denting kecil (asal 014 Five Problems) | `coret_daftar` | coret_daftar(C, t, b=1) | `motion/kit/racikan.py` | cabang claude/video-011-pizza-p1 |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu peluru masuk air (asal 054) | `ciprat` | ciprat(C, t, v=.5, p=0., b=1) | `motion/kit/racikan.py` | main +9 cabang · disetujui user (27 Des) |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sapuan sikat di piring atau baki logam (asal 055) | `sikat` | sikat(C, t, v=.30, p=-.1, b=1) | `motion/kit/racikan.py` | main +4 cabang · belum dinilai user |
 | racikan bunyi per kejadian (motion/kit/racikan.py) | satu sekop salju: daun masuk, lalu saljunya jatuh setengah detik kemudian (asal 057) | `sekop_salju` | sekop_salju(C, t, v=.9, b=1, p=0.) | `motion/kit/racikan.py` | main +4 cabang · belum dinilai user |
