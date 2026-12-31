@@ -114,8 +114,8 @@ module.exports = {
   kaget_semburan: G9('kagetSemburan', 'terkejut kena semburan', 'Tersentak, dua lengan menutup muka, mundur dua langkah, lengan turun lagi.'),
   bengong: G9('bengong', 'bengong', 'Bahu jatuh, lengan menggantung, kepala miring pelan. Berulang 4 dtk.'),
   // kelompok 10: gerak badan penuh Lou dan Dex (014), diracik langsung di badan tokohnya; disetujui user 31 Des 2026
-  // tahap 2 (31 Des 2026): MENUNGGU penilaian user
-  tony_setir: r('hidup.js', 'tonySetir', { badan: 'tony-baru', k: 1.012 }, [], Pk('naskah', 'hidup.js', false)('di belakang setir van (Tony)', 'Duduk di jok sempit, menoleh ke oven, memutar kunci dua kali, melirik ke samping, lalu lunglai. Kunci diputar di 2,85 dan 3,55 dtk.')),
+  // tahap 2: disetujui user 31 Des 2026
+  tony_setir: r('hidup.js', 'tonySetir', { badan: 'tony-baru', k: 1.012 }, [], PH('di belakang setir van (Tony)', 'Duduk di jok sempit, menoleh ke oven, memutar kunci dua kali, melirik ke samping, lalu lunglai. Kunci diputar di 2,85 dan 3,55 dtk.')),
   dex_lompat_uji: r('hidup.js', 'dexLompatUji', { badan: 'dex-baru' }, [], PH('dua lompatan menguji lantai (Dex)', 'Ancang-ancang, dua lompatan di tempat (melayang 0,46 dtk, titik berat mengikuti gravitasi), lutut meredam, lalu berdiri puas berkacak pinggang. Mendarat di 1,41 dan 2,11 dtk.')),
   lou_duduk_tepi: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru' }, [], PH('duduk di tepi lantai van (Lou)', 'Berdiri membelakangi tepi, melirik, mencari tepi dengan tangan, ambles berat, van turun 15 cm dan memantul, lalu duduk santai. Menyentuh tepi di 2,55 dtk.')),
 };
