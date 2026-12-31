@@ -1,0 +1,393 @@
+{
+ "orang": {
+  "rico": {
+   "tinggi": 1.76
+  },
+  "lou": {
+   "tinggi": 1.84
+  },
+  "dex": {
+   "tinggi": 1.76
+  },
+  "tony": {
+   "tinggi": 1.78
+  },
+  "marv": {
+   "tinggi": 1.8
+  }
+ },
+ "adegan": [
+  {
+   "ad": "1 krak",
+   "orang": "lou",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    -0.85,
+    -0.05
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0.53
+  },
+  {
+   "ad": "2 kaget",
+   "orang": "lou",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    -0.85,
+    -0.05
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0.53,
+   "kiri": {
+    "titik": [
+     -0.72,
+     1.18,
+     -0.52
+    ],
+    "jari": [
+     0.3,
+     0.3,
+     -1
+    ],
+    "telapak": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "kanan": {
+    "titik": [
+     -0.62,
+     1.02,
+     0.34
+    ],
+    "jari": [
+     1,
+     0.1,
+     0.3
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "18 las",
+   "orang": "dex",
+   "gerak": "mengelas",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    -0.18,
+    0.02
+   ],
+   "hadap": -90,
+   "tetap": true,
+   "lantai": 0.53
+  },
+  {
+   "ad": "19 lompat",
+   "orang": "dex",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    -1.05,
+    -0.04
+   ],
+   "hadap": 57,
+   "tetap": true,
+   "lantai": 0.56
+  },
+  {
+   "ad": "24 baut",
+   "orang": "dex",
+   "gerak": "mengelas",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    -2.42,
+    0.06
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0.53,
+   "tekuk": 0.46
+  },
+  {
+   "ad": "28 kenop",
+   "orang": "dex",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    -1.8,
+    1.2
+   ],
+   "hadap": 177,
+   "tetap": true,
+   "kanan": {
+    "titik": [
+     -1.665,
+     1.335,
+     0.37
+    ],
+    "jari": [
+     0.15,
+     0.02,
+     -1
+    ],
+    "telapak": [
+     0.2,
+     -0.9,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "30 setir",
+   "orang": "tony",
+   "gerak": "duduk",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    1.46,
+    0.6
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0.515,
+   "kanan": {
+    "titik": [
+     1.93,
+     1.13,
+     0.74
+    ],
+    "sumbu": [
+     0,
+     0.9,
+     -0.3
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     1.93,
+     1.13,
+     0.38
+    ],
+    "sumbu": [
+     0,
+     0.9,
+     0.3
+    ],
+    "tebal": 0.016
+   }
+  },
+  {
+   "ad": "31 kunci",
+   "orang": "tony",
+   "gerak": "duduk",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    1.52,
+    0.56
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0.515,
+   "kiri": {
+    "titik": [
+     2.06,
+     0.97,
+     0.385
+    ],
+    "jari": [
+     1,
+     -0.05,
+     0.05
+    ],
+    "telapak": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "32 mati",
+   "orang": "tony",
+   "gerak": "duduk",
+   "tempat": [
+    {
+     "kunci": "van-panjang-bongkar",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "tanpa": [
+    "r_perbaru",
+    "r_potonganatap",
+    "r_rangkabaru",
+    "r_pintusamping",
+    "r_pintubelakang"
+   ],
+   "dekat": [
+    1.46,
+    0.6
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0.515,
+   "kanan": {
+    "titik": [
+     1.93,
+     1.13,
+     0.74
+    ],
+    "sumbu": [
+     0,
+     0.9,
+     -0.3
+    ],
+    "tebal": 0.016
+   },
+   "kiri": {
+    "titik": [
+     1.93,
+     1.13,
+     0.38
+    ],
+    "sumbu": [
+     0,
+     0.9,
+     0.3
+    ],
+    "tebal": 0.016
+   }
+  }
+ ]
+}

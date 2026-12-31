@@ -1,0 +1,92 @@
+[
+ {
+  "kunci": "sabun|paha|aset < van-panjang-bongkar|tripo:mengelas",
+  "no": 27,
+  "adegan": "sabun",
+  "bagian": "paha+sepatu",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:mengelas",
+  "besar": true
+ },
+ {
+  "kunci": "duduk1|dada|aset < van-panjang-bongkar|tripo:sit (duduk)",
+  "no": 13,
+  "adegan": "duduk1",
+  "bagian": "dada",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "duduk2|dada|aset < van-panjang-bongkar|tripo:sit (duduk)",
+  "no": 16,
+  "adegan": "duduk2",
+  "bagian": "dada",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "gerinda|barang di tangan (genggam-gerinda)|aset < van-panjang-bongkar|tripo:gerinda",
+  "no": 10,
+  "adegan": "gerinda",
+  "bagian": "barang di tangan (genggam-gerinda)",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:gerinda",
+  "besar": false
+ },
+ {
+  "kunci": "duduk1|perut|aset < van-panjang-bongkar|tripo:sit (duduk)",
+  "no": 13,
+  "adegan": "duduk1",
+  "bagian": "perut+dada",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "duduk2|perut|aset < van-panjang-bongkar|tripo:sit (duduk)",
+  "no": 16,
+  "adegan": "duduk2",
+  "bagian": "perut+dada",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "duduk1|betis|plaster < studio-bolt-2|tripo:sit (duduk)",
+  "no": 13,
+  "adegan": "duduk1",
+  "bagian": "betis",
+  "benda": "plaster < studio-bolt-2",
+  "gerak": "tripo:sit (duduk)",
+  "besar": false
+ },
+ {
+  "kunci": "setir|betis|aset < van-panjang-bongkar|tripo:sit (duduk)",
+  "no": 30,
+  "adegan": "setir",
+  "bagian": "betis",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:sit (duduk)",
+  "besar": true
+ },
+ {
+  "kunci": "baut|paha|aset < van-panjang-bongkar|tripo:mengelas",
+  "no": 24,
+  "adegan": "baut",
+  "bagian": "paha",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:mengelas",
+  "besar": true
+ },
+ {
+  "kunci": "baut|perut|aset < van-panjang-bongkar|tripo:mengelas",
+  "no": 24,
+  "adegan": "baut",
+  "bagian": "perut",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:mengelas",
+  "besar": true
+ }
+]

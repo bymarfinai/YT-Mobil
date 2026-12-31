@@ -1,0 +1,196 @@
+{
+ "_": "014 versi PULSE: lima tokoh baru, tiga montir latar dari 014 lama. Tanpa kredit.",
+ "raut": [
+  "neutral",
+  "happy",
+  "stern",
+  "grin",
+  "worried",
+  "shock",
+  "sad",
+  "smirk",
+  "tegang",
+  "takut"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "pamer_per": [
+   "tripo:pamer_per",
+   0,
+   0,
+   "grin"
+  ],
+  "derek": [
+   "tripo:pompa_derek",
+   0,
+   0,
+   "stern"
+  ],
+  "pasang_per": [
+   "tripo:pasang_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bengong": [
+   "tripo:bengong",
+   0,
+   0,
+   "shock"
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "gerinda": [
+   "tripo:gerinda",
+   0,
+   0,
+   "stern"
+  ],
+  "duduk": [
+   "tripo:sit",
+   0,
+   1.9,
+   "happy",
+   0,
+   {
+    "duduk": {
+     "lantai": 0.21,
+     "maju": 0.5,
+     "buka": 0.15,
+     "dongak": 0.35,
+     "lutut": [
+      0.1,
+      1,
+      0.35
+     ],
+     "tangan": [
+      0.17,
+      0.33,
+      0.42
+     ]
+    }
+   }
+  ],
+  "tepi": [
+   "tripo:sit",
+   0,
+   1.9,
+   "stern",
+   0,
+   {
+    "duduk": {
+     "lantai": 0.5,
+     "maju": 0.34,
+     "buka": 0.12,
+     "dongak": 0.1,
+     "lutut": [
+      0.1,
+      0.5,
+      1
+     ],
+     "tangan": [
+      0.2,
+      0.12,
+      0.3
+     ]
+    }
+   }
+  ],
+  "lihat_buntut": [
+   "tripo:lihat_buntut",
+   0,
+   0,
+   "worried",
+   0,
+   {
+    "tahan": true
+   }
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "sorak",
+    "mengelas",
+    "bengong"
+   ]
+  },
+  "lou": {
+   "resep": "lou-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "sorak",
+    "mengelas",
+    "tepi",
+    "lihat_buntut",
+    "bengong"
+   ]
+  },
+  "dex": {
+   "resep": "dex-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "sorak",
+    "mengelas",
+    "pasang_per",
+    "gerinda",
+    "bengong",
+    "derek"
+   ]
+  },
+  "tony": {
+   "resep": "tony-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "sorak",
+    "duduk",
+    "bengong"
+   ]
+  },
+  "marv": {
+   "resep": "marv-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "sorak",
+    "pamer_per",
+    "bengong"
+   ]
+  }
+ }
+}
