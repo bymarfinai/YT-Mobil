@@ -91,7 +91,7 @@ Dari `episodes/014-pizza-car-p4/TUGAS-ASET-VAN-STUDIO.md`. Aset lama tidak diuba
 - Oven masuk dengan sela paling kecil 2,5 cm ke rumah roda. Jangkauan derek 1,836 → 2,212 m, jadi derek mundur ± 38 cm.
 - Moncong +x: derek dari sisi −z sempit terhadap panggung roda (± z −5,1). Kalau kurang, putar van 180°.
 
-## Studio baru bentuk C (menunggu penilaian)
+## Studio baru bentuk C (disetujui 31 Des 2026)
 
 `tools/forma/kit-studio2.mjs` (penulis gedung: `alat-ruang.mjs`). Gambar: `studio2-luar.jpg`, `studio2-dalam.jpg`. Potret ulang: `node tools/forma/potret-studio.mjs`.
 
