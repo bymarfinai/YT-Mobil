@@ -41,6 +41,10 @@ for k, v in P['bersenjata'].items():
     L.append('| `⚔%s` | %s | %s | %s |' % (k, (tr(v) if isinstance(v, list) else sn(v)).replace('|', '/')[:90], pakai.get('⚔' + k, ''), rg('⚔' + k)))
 L += ['', 'Kaget sambil memegang senapan (`⚔tripo-kaget-*`, disetujui user): `docs/GERAK-3D.md` bagian "Kaget sambil pegang senapan".', '']
 kel = P['kelompok']
+KRU = json.load(open(os.path.join(R, 'motion/pustaka/gerak-kru.json')))['klip']
+L += ['## Gerak kru Bolt by Midnight (tulis namanya saja)', '', 'Untuk Rico, Lou, Dex, Tony, dan Marv (`*-baru`), **pakai ini dulu**. Semuanya disetujui user (1 Jan 2027): lengan tidak terpuntir, sendi di dalam batas orang. Cukup tulis namanya di `orang.<tokoh>.klip`; setelannya diisi `motion/tools/gerak-kru.py`. Selalu bersama kit `sendi`. Gambarnya `qa/pustaka/gerak-kru.jpg`; letak dan waktu contoh di `docs/GERAK-3D.md` Kelompok 10 dan 11.', '', '| Klip | Gerak | Dipakai | Ruang |', '|---|---|---|---|']
+for k, v in KRU.items(): L.append('| `%s` | %s | %s | %s |' % (k, (v['nama'] + (' (' + v['catatan'] + ')' if v.get('catatan') else '')).replace('|', '/'), '', rg(v['resep'][0])))
+L.append('')
 L += ['## Gerak tanpa senjata (`tripo:nama`)', '']
 for g, judul in kel.items():
     L += ['### ' + judul, '', '| Klip | Gerak | Dipakai | Ruang |', '|---|---|---|---|']

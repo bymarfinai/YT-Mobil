@@ -1,7 +1,7 @@
 # Lembar kit (dibaca sekali, sebelum menulis semua adegan)
 
 Cukup ini. Isi berkas kit dan kode episode lama tidak dibuka; kalau satu fungsi butuh rincian, `grep` satu barisnya di `motion/kit/<nama>.js`.
-Kode ditulis di `output/mf/<EP>/ep.src` (dibuat `mulai.sh`). Kit dipasang dengan `/*@KIT nama*/`, urut: `langit, laut, medan, alam, efek, drama, tentara, raih, resep-kamera, layar-acara, resep-suasana` (yang dipakai saja). Semua dihitung dari `t`, tidak ada yang disimpan antar-frame.
+Kode ditulis di `output/mf/<EP>/ep.src` (dibuat `mulai.sh`). Kit dipasang dengan `/*@KIT nama*/`, urut: `langit, laut, medan, alam, efek, drama, tentara, sendi, tokoh-baru, raih, resep-kamera, kru, layar-acara, resep-suasana` (yang dipakai saja). Semua dihitung dari `t`, tidak ada yang disimpan antar-frame.
 
 ## Waktu dan adegan
 | Tulis | Artinya |
@@ -23,6 +23,8 @@ raih(SM, 'Left', titik, {jari, telapak, siku});     //    menyentuh atau menyang
 ```
 - `pegang`/`raih` mengembalikan kekurangan jangkauan (meter). Di atas 0,03 = tidak sampai: ulangi `ukur-ruang`, jangan digeser dengan kira-kira.
 - `SM.jalan('jalan', t, {x, z, ry, mulai})` berjalan tanpa selip · `SM.maju('jalan', t)` jarak tempuh · `SM.sembunyi()` · `SM.tulang('RightHand')` letak tulang · `SM.kepala(false)` kamera dari matanya sendiri.
+- **Kru Bolt by Midnight**: kit `sendi` wajib tepat sesudah `tentara`. Klip dari rak gerak kru (`rico_tunjuk`, `lou_tepuk`, `dex_baut`, …) cukup ditulis namanya di `tentara.json`; daftar `python3 motion/tools/gerak-kru.py --daftar`, gambar `qa/pustaka/gerak-kru.jpg`.
+- Ganti gerak tanpa loncat (kit `kru`): `const B = tulangLokal(A); A.pose(klipBaru, …); pudar(A, B, 1 - v)`, v 0 → 1 dalam ± 0,4 dtk.
 - `nunduk(SM, angguk, geleng)` · `pijak(SM, 'Right', titik)` kaki di anak tangga · `rangkak(SM, klip, {x, z, ry, d})`.
 - Raut yang biasa dipakai: `tegang worried takut shock stern sad neutral sakit happy smirk`. `lirik: 1` = mulut bicara.
 
@@ -61,6 +63,8 @@ Gaya reality show (014, **disetujui user 30 Des 2026**; setelan lengkap `episode
 | `panggulIkut` · `panggulZoom` | dipanggul mengikuti orang jalan · zoom mendadak ke muka | `orang`, `letak` · `letak`, `luas`, `muka`, `zoom` |
 | `cctv` · `aksiMenempel` | pojok atas · menempel di alat yang bergerak | `pojok`, `lihat` · `benda`, `pasang`, `arah` |
 | `wawancara` · `drone` | setinggi mata, latar buram · masuk pintu atau naik ke atap | `muka`, `hadap`, `jarak` · `lintasan`, `lihat` |
+
+`panggul(a, [p], [s], fov, {ke, zoom, s2, fov2, k, miring})` (kit `kru`, dipakai 014): kamera dipanggul di satu tempat, lensa menyentak ke `s2` di detik `zoom`. Baris `BIDIKAN`: `[a, panggul(a, …)]`.
 
 ## Tulisan layar acara: `layar-acara` (LA, **disetujui user 30 Des 2026**)
 | Tulis | Artinya |

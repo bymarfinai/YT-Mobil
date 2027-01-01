@@ -350,6 +350,62 @@ Resep `tools/tripo/racik/bengkel.js`, kelompok galeri `naskah`, 28 klip. Daftar 
 - `siap()` di `bengkel.js` merekam semua pose bahan dan mengembalikan pinggul ke pose dasar dulu. Tanpa itu sisa pose resep sebelumnya ikut terbawa dan hasil klip bergantung urutan pembuatan.
 - `tools/tripo/racik/lembar.cjs` membuat lembar pose berurutan dengan tokoh dan GLB asli.
 
+### Kelompok 10: gerak badan penuh Lou dan Dex (**disetujui user 31 Des 2026**; jangan ubah geraknya tanpa izin)
+Resep `tools/tripo/racik/hidup.js`, diracik langsung di badan tokohnya (`opsi.badan`, rangka di `assets/gerak/rangka-<tokoh>-baru.json`).
+- `lou_duduk_tepi` (6,8 dtk): menyentuh tepi di 2,55 dtk. Di adegan 014: `x -2,906 · y 0 · z +0,376 · ry = -HX`, waktu klip = detik adegan - 26,90. Harus di sebelah tiang tengah van, bukan di garis tengahnya; kamera depan (30,3) dan 32,55 ikut digeser z +0,38.
+- `dex_lompat_uji` (4,4 dtk): mendarat di 1,41 dan 2,11 dtk. Di adegan 014: `x -1,05 · y 0,562 · z -0,04 · ry 1,0`, waktu klip = detik adegan - 45,96.
+- **Pergelangan jangan menanggung seluruh putaran telapak.** `gulung(K, sisi, .40, .25)` membagi putarannya ke lengan atas dan lengan bawah (Lou 173° → sekitar 60°, Dex 36°). Klip stok lama belum memakainya.
+- Menilai kaku tidaknya: `node tools/tripo/racik/film.cjs <galeri> <keluar.jpg> <klip> <dari> <sampai> 24 1.57,.7`, kamera diam.
+
+**Tahap 2, disetujui user 31 Des 2026:** `tony_setir` (Tony di belakang setir van, 014 detik 74,2–84,6; satu klip untuk adegan setir, kunci, dan mati).
+Pasang: x 1,50 · y 0,546 · z 0,56 · ry HX, detik klip = t − 74. Buang `pegang`, `raih`, `tekuk`, dan `tengok` lama Tony di tiga adegan itu; putaran `KONTAK` tetap (klik 76,85 dan 77,55).
+Kamera kunci (76,6 dan 77,42): kepala [2,05 1,36 0,25], lihat [2,06 1,00 0,38], fov [62 56] lalu [56 52]; dari kamera lama kuncinya tertutup lengan.
+Uji: uji-gerak dan uji-racik lulus, cek-tembus NEMBUS 0 di tiga adegan. Tersisa peringatan KAKU 82,3 dtk (Tony lunglai, sengaja hampir diam).
+
+**Reaksi Lou, disetujui user 1 Jan 2027:** `lou_kaget`, `lou_tepuk`, `lou_geleng`, `lou_duduk_ringan`. Contoh pasang di 014 (letak x, z, dan ry lama tetap, kecuali duduk):
+| Klip | Detik video | Detik klip | Catatan |
+|---|---|---|---|
+| `lou_kaget` | 36,15–36,9 | t − 36,15 | mundur dan tangan terangkat 0,36; membuka tangan 1,3 (tidak terpakai di potongan ini) |
+| `lou_duduk_ringan` | 39,1–41,1 | t − 37 | x −2,906 · z 0,376 · ry −HX seperti `lou_duduk_tepi`; menyentuh tepi 2,55. Kamera 40,2: kepala [−5,0 1,25 0,62] ke [−4,75 1,27 0,60], lihat [−2,9 1,25 0,34] |
+| `lou_tepuk` | 49,25 · 58,85 · 72,1 | detik sejak adegan mulai | telapak bertemu 0,30 lalu tiap 0,42 (`meta.tepuk`); panjang 3,6 dtk |
+| `lou_geleng` | 74,92 · 80,4 | 1,45 + (t − 74,92); max(0, t − 80,4) | napas 0,55, bahu jatuh 1,25, menggeleng 1,7–3,3 |
+
+Uji: uji-gerak dan uji-racik 4/4 lulus, cek-tembus NEMBUS 0 di adegan yang memakainya.
+
+### Kelompok 11: gerak kerja Dex dan Lou (014), **disetujui user 1 Jan 2027**; jangan ubah geraknya tanpa izin. Sudah dipasang ke 014-lima-masalah
+Resep `tools/tripo/racik/wajar.js`. Lengan dicari komputer supaya semua sendinya di dalam batas orang sungguhan (`BT`), siku tidak masuk badan, dan hasta tidak terpuntir lewat 112. 
+
+**Sudah dipasang ke `014-lima-masalah` (1 Jan 2027, permintaan user).** Contoh pakainya ada di `scene.ed` dan `tentara.json` episode itu. Yang ikut berubah: lembar atap mulai dari 2,42, pijakan rendah di jendela (kenop), sembilan kamera bergeser sedikit.
+
+**Sudah jadi pustaka (1 Jan 2027, permintaan user "semua assetnya masukin pustaka").** Rak gerak: `motion/pustaka/gerak-kru.json`, diisi ke `tentara.json` oleh `motion/tools/gerak-kru.py`. Kit: `sendi`, `kru`. Lembar gambar dibuat `tools/tripo/lembar-kru.cjs`. Gerak baru yang disetujui ditambahkan ke rak itu, lalu `node motion/tools/ukur-gerak.cjs`, `python3 motion/tools/pustaka-gerak.py`, `node katalog/katalog.cjs`.
+
+| Klip | Detik klip | Letak di adegan | Catatan |
+|---|---|---|---|
+| `dex_baut` | t − 59,75 | x −2,20 · y lantaiVan(−2,42) · z 0,165 · ry 2,6 | |
+| `dex_gerinda` | t − 24,4 | x −1,34 · y 1,10 · z 1,14 · ry π | bangku PIJAK[0] di (−1,34 · 0,12 · 1,20) |
+| `dex_las` | t − 44 | x −0,28 · y 0,537 · z 0,08 · ry −π/2 | letak topeng = `jejak` di klip |
+| `dex_ganti_per` | t − 36,9 | x −0,87 · y 0 · z 1,355 · ry −2,6 | |
+| `dex_selang` | t − 65,9 | x −2,11 · y lantaiVan(−2,27) · z 0,02 · ry 1,25 | |
+| `dex_kenop` | t − 69,95 | x −1,41 · y 0,33 · z 1,17 · ry π | butuh pijakan rendah di (−1,41 · −0,65 · 1,23); kenop diputar tangan kiri |
+| `dex_tutup_atap` / `lou_tutup_atap` | t − 60,35 | x −1,15 · y 0,98 · z 1,14, ry π / z −1,18, ry 0 | lembar atap mulai dari 2,42 (dulu 3,16: tak terjangkau) |
+| `dex_aba` | 0,2 + (t − 21,55) · t − 54,5 · mendarat 1,95 + u | seperti `tuntun` lama | opsi `puntir: 1` |
+| `lou_sabun` | t − 67,5 | x −2,54 · y lantaiVan(−2,58) · z −0,115 · ry 1,35 | |
+| `lou_terperosok` | t | x −0,85 · y 0,537 · z −0,05 · ry π/2 | opsi `alas: 0` supaya kakinya menembus lubang |
+| `lou_duduk_tepi_halus` | sama dengan `lou_duduk_tepi` | sama | siku tidak menyentak; yang disetujui tidak diubah |
+
+**Gerak stok yang lengannya terperas** (kaget, pinggang, takut, pikir, atas, geleng) dan duduknya Lou dipanggang sebagai klip bernama lain dengan opsi `{puntir: 1}` di `tentara.json`: `dex_kaget`, `dex_pinggang`, `dex_atas`, `lou_takut` (`{puntir: {tekuk: 112}}`), `lou_pikir`, `lou_atas`, `lou_geleng_lurus`. Alatnya `tools/tripo/puntir.js`; berkas gerak stok tidak berubah.
+
+**Rico, Tony, dan Marv** (disetujui user 1 Jan 2027): gerak stoknya dipanggang dengan cara yang sama, `rico_…` (atas, bicara, pinggang, takut, tawa, pikir, tunjuk), `tony_…` (angkat, kaget, sorak, takut, pikir, menang), `marv_…` (angkat, pikir, atas). Opsinya di `tentara.json` 014-lima-masalah:
+- `bawah`: telapak terlalu menengadah (bicara, angkat). `gulung`: lengan atas terputar waktu tangan di atas kepala (sorak). `halus`: gerak patah-patah (angkat).
+- `sambung: [[2.42, .4]]` untuk `tunjuk`: klip stoknya punya loncatan satu frame di detik 2,42, sebelumnya kelihatan di "Tonight" (8,83).
+- `siku: 1.6, ayun: 70, sisa: 34` untuk tolak pinggang: siku yang dibuka ke samping, telapak tetap menempel. Opsi biasa membuat telapaknya lepas dari pinggul (kena juga di Dex, sudah dibetulkan).
+- Detik 15,35: Tony berganti `santai` ke `takut` tanpa sambungan, jadi tangannya mendadak muncul. Sekarang dipudarkan 0,4 dtk dengan `tulangLokal`/`pudar`.
+- Detik 72,1: `marv_angkat` dijalankan `.62 + n * .55` supaya tangannya tidak naik dalam 0,1 dtk.
+
+**Kulit lengan dengan sendi puntir** (`motion/kit/sendi.js`): **disetujui user 1 Jan 2027**. Standar untuk video baru: satu baris `/*@KIT sendi*/` sesudah `/*@KIT tentara*/`. Episode lama tanpa baris itu tetap memakai kulit lama, tidak berubah.
+
+Hasil uji di salinan, 2.539 frame: `tools/tripo/cek-sendi/` (sendi, puntiran) 0 pelanggaran untuk Rico, Lou, Dex, dan Marv. Tony tersisa di dua tempat: sorak (putaran bahu kanan +24°, lengannya hampir tegak lurus ke atas; di gambar wajar) dan `tony_setir` yang sudah disetujui (kaki di bawah setir +7…+19°, tidak terlihat; pergelangan 0,1 dtk waktu meraih setir). uji-racik 13/13; uji-gerak lulus kecuali `lou_terperosok` (kakinya memang menembus lubang lantai); cek-tembus NEMBUS 0. Belum dibetulkan: lengan baju Lou yang menggantung waktu lengannya terangkat (bawaan model).
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

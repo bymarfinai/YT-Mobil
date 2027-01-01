@@ -10,6 +10,7 @@ Cara kerja aset disalin dari YT-Perang (`AGENTS.md` dan `tools/forma/PANDUAN-ASE
 | Naskah episode | `episodes/<nnn>-<nama>/naskah.md` |
 | **Membuat video** (satu Part = satu video = satu sesi) | `motion/PANDUAN.md`, satu-satunya panduan; bahan tiap video di `episodes/<NNN>-…/LEMBAR.md` |
 | Bahan yang sudah ada (benda, tokoh, gerak, bunyi) | `docs/PUSTAKA.md` |
+| Gerak kru (41 gerak, pakai dulu) | `qa/pustaka/gerak-kru.jpg`, `python3 motion/tools/gerak-kru.py --daftar` |
 | Cara bikin aset, langkah demi langkah | `docs/PANDUAN-ASET.md` (ringkas) dan `tools/forma/PANDUAN-ASET.md` (salinan YT-Perang, detail) |
 | Aset satu episode: daftar, cek, titik adegan | `qa/eps<nnn>/ASET-<nnn>.md` dan `qa/eps<nnn>/lembar.jpg` |
 
@@ -48,6 +49,8 @@ Alat dipasang di luar repo: `~/alat-aset` (Sculta `sculta-3d@0.5.1` dan pembungk
 | `kit-pizza-p1.mjs` (011) | `jok-balap`, `oven-batu-gas`, `troli-oven`, `karpet-jamuran`, `penyedot-debu`, `genggam-struk-kuning`, `genggam-surat-peringatan`, `genggam-kunci-pas`, `genggam-jepit-aki-merah`, `genggam-jepit-aki-hitam` | **Disetujui pemilik repo (29 Des 2026)**; jangan ubah tampilannya |
 | `kit-studio-bolt.mjs` (set tetap mulai 014) | `studio-bolt` (30 × 20 × 8 m, warna tema bisa diganti) | **Disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya |
 | `kit-pizza-p4.mjs` (014) | `panggung-roda`, `gerai-marv`, `pojok-wawancara`, `ruang-cat`, `lampu-sorot-studio`, `kamera-cctv`, `mobil-sedan-87-bongkar`, `suspensi-belakang`, `dongkrak-lantai`, `jackstand`, `derek-mesin`, `gantungan-oven`, `rangka-bagasi`, `mesin-las`, `genggam-gerinda`, `genggam-stang-las`, `genggam-topeng-las`, `genggam-kunci-momen`, `genggam-botol-semprot`, `genggam-meteran`, `genggam-per-lama`, `genggam-per-tebal` | **Disetujui pemilik repo (30 Des 2026)**; jangan ubah tampilannya |
+| `kit-van.mjs` (van panjang, pengganti sedan) | `van-panjang-butut`, `van-panjang-bongkar`, `van-panjang-jadi` | **Disetujui pemilik repo (31 Des 2026)**; jangan ubah tampilannya |
+| `kit-studio2.mjs` (studio baru, bentuk C) | `studio-bolt-2` (dalam), `studio-bolt-2-luar` (gedung + halaman) | **Disetujui pemilik repo (31 Des 2026)**; jangan ubah tampilannya |
 | Stok salinan YT-Perang | lihat `docs/PUSTAKA.md` | Stok, tidak diubah |
 
 ## 4. Video (alur dua tahap YT-Perang)
@@ -60,14 +63,15 @@ Disalin dari jalur motion YT-Perang (29 Des 2026), aturannya di `motion/PANDUAN.
 
 ## 5. Tokoh
 
-Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (**disetujui pemilik repo 29 Des 2026**), `marv` (**disetujui 30 Des 2026**); jangan ubah tampilannya. Tony berwajah hidup: kunci `tony-baru` di `engine/tokoh-baru.js` (**disetujui 30 Des 2026**), cara pakainya di `motion/PANDUAN.md` §7. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` **disetujui 31 Des 2026**, cara pakainya sama (pembuatnya `tools/tokoh-baru/`); jangan ubah tampilannya. Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
+Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (**disetujui pemilik repo 29 Des 2026**), `marv` (**disetujui 30 Des 2026**); jangan ubah tampilannya. Tony berwajah hidup: kunci `tony-baru` di `engine/tokoh-baru.js` (**disetujui 30 Des 2026**), cara pakainya di `motion/PANDUAN.md` §7. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` **disetujui 31 Des 2026**, cara pakainya sama (pembuatnya `tools/tokoh-baru/`); jangan ubah tampilannya. Video baru dengan tokoh `*-baru` wajib memakai kit `sendi` dan rak gerak kru (`motion/pustaka/gerak-kru.json`, **disetujui 1 Jan 2027**; jangan ubah geraknya). Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
 
 ## 6. Status per episode
 
 | Episode | Naskah | Aset | Video |
 |---|---|---|---|
 | 001 The Pizza Car | Draf revisi 2 (3 Part). **Versi baru 8 Part draf 1 menunggu penilaian:** `episodes/001-pizza-car/naskah-8part.md`, pilihannya di `adu-naskah.md` | Part 1 lengkap, Part 2–3 sebagian: `qa/eps001/ASET-001.md`; garasi, roda, mobil, dan benda Part 1 disetujui | 011 (P1): suara versi 6 disetujui (Rico, Lou, Tony ElevenLabs; Dex Supertonic), video tahap 2 jadi, pratinjau menunggu penilaian. 012–013: belum. Rinci: `motion/STATUS-NILAI.md` |
-| 001 Part 4 (014), tes produksi | Bagian Part 4 di `naskah-8part.md`, dipilih user 30 Des 2026 | Aset, Marv, dan 28 gerak bengkel **disetujui 30 Des 2026**, sudah digabung | Dialog ElevenLabs, 12 efek, dan musik **disetujui 30 Des 2026**, sudah digabung. Semua gaya kamera dan tulisan layar **disetujui 30 Des 2026**, sudah digabung. Tahap 2 jadi (90 dtk, gerbang GAGAL 0, LEMAH 8), pratinjau menunggu penilaian: `motion/episodes/014-pizza-car-p4/lanjut.md`. Video di `claude/video-011-pizza-p1`. Pembagian: `episodes/014-pizza-car-p4/LEMBAR.md` |
+| 001 Part 4 versi PULSE (014 "Thirty-Five Inches"), pengganti versi sedan | `naskah-p4-pulse.md`. Sesudah menonton videonya, user minta fokus ke langkah memasang oven: **`naskah-p4-langkah.md` disetujui 31 Des 2026**, dialognya di `episodes/014-lima-masalah/` **disetujui 31 Des 2026** | Van panjang dan studio baru **disetujui 31 Des 2026** | Dialog ElevenLabs disetujui. Tahap 2 jadi (74 dtk), dinilai user tidak jelas tujuannya, diganti: `motion/episodes/014-tiga-lima-inci/lanjut.md`. Penggantinya "Five Problems": tahap 2 jadi (84,6 dtk), alurnya oke menurut user, tapi kamera, nada suara, dan tangan dibongkar: gaya reality show di semua adegan (dialog lama, tanpa rekam ulang; gerbang GAGAL 0, LEMAH 3). Gerak baru kelima tokoh dan sendi puntir **disetujui 1 Jan 2027** dan sudah dipasang (GAGAL 0, LEMAH 2), digabung ke `main` 1 Jan 2027, pratinjau menunggu penilaian, `motion/episodes/014-lima-masalah/lanjut.md` |
+| 001 Part 4 (014) versi lama (sedan), tes produksi | Bagian Part 4 di `naskah-8part.md`, dipilih user 30 Des 2026 | Aset, Marv, dan 28 gerak bengkel **disetujui 30 Des 2026**, sudah digabung | Dialog ElevenLabs, 12 efek, dan musik **disetujui 30 Des 2026**, sudah digabung. Semua gaya kamera dan tulisan layar **disetujui 30 Des 2026**, sudah digabung. Tahap 2 jadi (90 dtk, gerbang GAGAL 0, LEMAH 6), Tony baru sudah dipasang, pratinjau menunggu penilaian: `motion/episodes/014-pizza-car-p4/lanjut.md`. Video di `claude/video-011-pizza-p1`. Pembagian: `episodes/014-pizza-car-p4/LEMBAR.md` |
 
 ## 7. Susunan folder
 

@@ -253,9 +253,13 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Masuk dan keluar mobil: jejaknya di luar badan mobil sepanjang gerak, periksa 6 gambar per detik; pintunya dibuka dulu (`userData.parts`).
 - Tokoh tambahan ikut disembunyikan di awal tiap frame (masukkan ke daftar orang adeganmu).
 
-**Tokoh baru berwajah hidup (kunci `*-baru`; `tony-baru` disetujui pemilik repo 30 Des 2026, belum dites di video utuh)**
+**Tokoh baru berwajah hidup (kunci `*-baru`; `tony-baru` disetujui pemilik repo 30 Des 2026, dipakai utuh di 014; hasil ujinya `motion/episodes/uji-tony-014/catatan.md`)**
+- Klip `wawancara` (duduk): tangan kirinya masuk ke paha dan `cek-tembus` tidak menangkapnya. Pakai `pahaTony()` dari 014, dan lihat potret dekatnya.
+- **Curhat atau wawancara jangan di depan dinding** (catatan user 014): dudukkan orangnya di tengah studio, di belakangnya kru yang benar-benar kerja di dua atau tiga jarak (mengelas, membaut, lewat membawa barang). Latar buram secukupnya (`latar.kuat` ±.3) supaya kerjanya masih terbaca, kamera bergeser pelan, dua sudut kalau lebih dari 3 dtk, orangnya di seberang papan nama. Contoh: `curhat` di 014.
+- Senyum bertahan waktu bicara (raut dengan `smile` > 0,3); raut lain tidak berubah.
 - Di `tentara.json` tulis `"resep": "tony-baru"`; `panggang-tokoh.cjs` memanggil pemanggangnya sendiri. Daftar resep dan rautnya di `engine/tokoh-baru.js`. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` memakai rangka dan gerak yang sama (disetujui 31 Des 2026, belum dites di video utuh); tinggi yang dipakai saat uji: Rico 1,76, Lou 1,84, Dex 1,76, Marv 1,80. Contoh semua 46 gerak: `motion/episodes/uji-empat-baru/tentara.json`.
 - Pasang kit `tokoh-baru.js` sesudah kit `tentara.js`, lalu ganti `tentara('tony', …)` dengan `tokohBaru('tony', …)`. Panggilan dan nama raut lama tetap jalan. Tambahannya: `raut` campuran, `mata`, `medan: true` untuk jalan di tanah tidak rata.
+- **Lengan tidak boleh terpuntir** (user, 1 Jan 2027): pasang kit `sendi` tepat sesudah kit `tentara`, dan pakai klip dari **rak gerak kru** dulu (`docs/PUSTAKA.md`, `qa/pustaka/gerak-kru.jpg`); cukup tulis namanya di `tentara.json`. Klip stok mentah (`scared_01`, `berpikir`, `lihat_atas`, …) di badan tokoh ini membuat lengan terperas. Setelan baru diperiksa `tools/tripo/cek-sendi/`. `ep-rakit.py` memberi PERINGATAN kalau kit `sendi` lupa dipasang.
 - Barang di `bawa` belum ikut digambar; pasang barangnya di adegan dengan `pegang()`.
 
 **Tahan sekejap waktu benturan:** kit `hentak.js`, boleh untuk semua video. Pakai di 1–3 benturan terpenting saja.

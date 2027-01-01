@@ -1,0 +1,137 @@
+{
+ "_": "Uji (bukan video): lima tokoh baru di studio-bolt-2 dan van panjang.",
+ "raut": [
+  "grin",
+  "happy",
+  "neutral",
+  "sad",
+  "shock",
+  "smirk",
+  "stern",
+  "tegang",
+  "worried",
+  "takut"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "pompa_derek": [
+   "tripo:pompa_derek",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "merangkak": [
+   "tripo:merangkak",
+   0,
+   0,
+   "tegang"
+  ],
+  "wawancara": [
+   "tripo:wawancara",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "ulur": [
+   "tripo:tekan_bemper",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico-baru",
+   "klip": [
+    "diam",
+    "bicara"
+   ]
+  },
+  "lou": {
+   "resep": "lou-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "pompa_derek",
+    "lihat_atas"
+   ]
+  },
+  "dex": {
+   "resep": "dex-baru",
+   "klip": [
+    "diam",
+    "mengelas",
+    "lihat_atas",
+    "sorak",
+    "merangkak"
+   ]
+  },
+  "marv": {
+   "resep": "marv-baru",
+   "klip": [
+    "diam",
+    "bicara"
+   ]
+  },
+  "tony": {
+   "resep": "tony-baru",
+   "klip": [
+    "diam",
+    "merangkak",
+    "wawancara",
+    "sorak",
+    "lihat_atas",
+    "ulur"
+   ]
+  }
+ }
+}

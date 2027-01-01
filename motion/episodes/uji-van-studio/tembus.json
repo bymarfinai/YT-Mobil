@@ -1,0 +1,38 @@
+[
+ {
+  "kunci": "dalam|lengan bawah|aset < oven-batu-gas|tripo:mengelas",
+  "no": 4,
+  "adegan": "dalam",
+  "bagian": "lengan bawah+siku",
+  "benda": "aset < oven-batu-gas",
+  "gerak": "tripo:mengelas",
+  "besar": true
+ },
+ {
+  "kunci": "raih|batok kepala|aset < oven-batu-gas|tripo:merangkak",
+  "no": 3,
+  "adegan": "raih",
+  "bagian": "batok kepala",
+  "benda": "aset < oven-batu-gas",
+  "gerak": "tripo:merangkak",
+  "besar": true
+ },
+ {
+  "kunci": "raih|barang di tangan (Head)|aset < oven-batu-gas|tripo:merangkak",
+  "no": 3,
+  "adegan": "raih",
+  "bagian": "barang di tangan (Head)",
+  "benda": "aset < oven-batu-gas",
+  "gerak": "tripo:merangkak",
+  "besar": false
+ },
+ {
+  "kunci": "raih|betis|aset < van-panjang-bongkar|tripo:merangkak",
+  "no": 3,
+  "adegan": "raih",
+  "bagian": "betis",
+  "benda": "aset < van-panjang-bongkar",
+  "gerak": "tripo:merangkak",
+  "besar": true
+ }
+]

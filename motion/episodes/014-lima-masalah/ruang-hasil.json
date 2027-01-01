@@ -1,0 +1,164 @@
+{
+ "skala": 1,
+ "sidik": "078b7d9e5a2010964d83185a1eb3d6d136dfcea84b7f504f9836cabfd05d4603",
+ "adegan": [
+  {
+   "ad": "1 krak",
+   "orang": "lou",
+   "gerak": "diam",
+   "ok": true,
+   "tetap": true,
+   "x": -0.85,
+   "y": 0.53,
+   "z": -0.05,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "2 kaget",
+   "orang": "lou",
+   "gerak": "diam",
+   "ok": false,
+   "tetap": true,
+   "x": -0.85,
+   "y": 0.53,
+   "z": -0.05,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.40822709144377706,
+    "kiri": 0.276387010226783
+   }
+  },
+  {
+   "ad": "18 las",
+   "orang": "dex",
+   "gerak": "mengelas",
+   "ok": true,
+   "tetap": true,
+   "x": -0.18,
+   "y": 0.53,
+   "z": 0.02,
+   "ry": -1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "19 lompat",
+   "orang": "dex",
+   "gerak": "diam",
+   "ok": true,
+   "tetap": true,
+   "x": -1.05,
+   "y": 0.56,
+   "z": -0.04,
+   "ry": 0.995,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "24 baut",
+   "orang": "dex",
+   "gerak": "mengelas",
+   "ok": false,
+   "tetap": true,
+   "x": -2.42,
+   "y": 0.53,
+   "z": 0.06,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0.46,
+   "masuk": [
+    "perut masuk 1.2 cm ke karet_pintu_4"
+   ],
+   "tangan": {}
+  },
+  {
+   "ad": "28 kenop",
+   "orang": "dex",
+   "gerak": "diam",
+   "ok": false,
+   "tetap": true,
+   "x": -1.8,
+   "y": 0,
+   "z": 1.2,
+   "ry": 3.089,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [
+    "lengan bawah masuk 4.2 cm ke kaca9"
+   ],
+   "tangan": {
+    "kanan": 0.428729857610505
+   }
+  },
+  {
+   "ad": "30 setir",
+   "orang": "tony",
+   "gerak": "duduk",
+   "ok": false,
+   "tetap": true,
+   "x": 1.46,
+   "y": 0.515,
+   "z": 0.6,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [
+    "betis masuk 3.4 cm ke r_setir_lingkar"
+   ],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.0011029105352227675
+   }
+  },
+  {
+   "ad": "31 kunci",
+   "orang": "tony",
+   "gerak": "duduk",
+   "ok": false,
+   "tetap": true,
+   "x": 1.52,
+   "y": 0.515,
+   "z": 0.56,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [
+    "betis masuk 2.7 cm ke r_setir_lingkar"
+   ],
+   "tangan": {
+    "kiri": 0.21720668522896025
+   }
+  },
+  {
+   "ad": "32 mati",
+   "orang": "tony",
+   "gerak": "duduk",
+   "ok": false,
+   "tetap": true,
+   "x": 1.46,
+   "y": 0.515,
+   "z": 0.6,
+   "ry": 1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [
+    "betis masuk 3.4 cm ke r_setir_lingkar"
+   ],
+   "tangan": {
+    "kanan": 0,
+    "kiri": 0.0011029105352227675
+   }
+  }
+ ]
+}

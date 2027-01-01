@@ -1,0 +1,356 @@
+{
+ "_": "014 versi PULSE: lima tokoh baru, tiga montir latar dari 014 lama. Tanpa kredit.",
+ "raut": [
+  "neutral",
+  "happy",
+  "stern",
+  "grin",
+  "worried",
+  "shock",
+  "sad",
+  "smirk",
+  "tegang",
+  "takut"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "geleng": [
+   "tripo:menggeleng",
+   0,
+   2.5,
+   "stern"
+  ],
+  "sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy"
+  ],
+  "tunggu": [
+   "tripo:lari_tunggu",
+   0,
+   0,
+   "shock",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_per": [
+   "tripo:bawa_per",
+   0,
+   0,
+   "grin"
+  ],
+  "pamer_per": [
+   "tripo:pamer_per",
+   0,
+   0,
+   "grin"
+  ],
+  "dongkrak": [
+   "tripo:pompa_dongkrak",
+   0,
+   0,
+   "stern"
+  ],
+  "derek": [
+   "tripo:pompa_derek",
+   0,
+   0,
+   "stern"
+  ],
+  "copot_roda": [
+   "tripo:copot_roda",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bawa_roda": [
+   "tripo:bawa_roda",
+   0,
+   0,
+   "stern"
+  ],
+  "pasang_per": [
+   "tripo:pasang_per",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "las": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern"
+  ],
+  "lihat_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "happy"
+  ],
+  "tarik_a": [
+   "tripo:tarik_teman_a",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tarik_b": [
+   "tripo:tarik_teman_b",
+   0,
+   0,
+   "shock",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lihat_buntut": [
+   "tripo:lihat_buntut",
+   0,
+   0,
+   "worried",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "tombol": [
+   "tripo:tekan_tombol",
+   0,
+   0,
+   "grin",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "semburan": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "shock",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "bengong": [
+   "tripo:bengong",
+   0,
+   0,
+   "shock"
+  ],
+  "mengelas": [
+   "tripo:mengelas",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "merangkak": [
+   "tripo:merangkak",
+   0,
+   0,
+   "tegang"
+  ],
+  "dorong": [
+   "tripo:dorong_gerobak",
+   0,
+   0,
+   "stern"
+  ],
+  "raba": [
+   "tripo:scratch",
+   0,
+   0,
+   "worried"
+  ],
+  "surat": [
+   "tripo:baca_surat",
+   0,
+   0,
+   "sad"
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "lihat_buntut",
+    "lihat_atas",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "lou": {
+   "resep": "lou-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "tarik_a",
+    "geleng",
+    "mengelas",
+    "lihat_atas",
+    "lihat_buntut",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "dex": {
+   "resep": "dex-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "mengelas",
+    "las",
+    "tarik_b",
+    "lihat_atas",
+    "tombol",
+    "raba",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "tony": {
+   "resep": "tony-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "merangkak",
+    "surat",
+    "lihat_atas",
+    "tunggu",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "marv": {
+   "resep": "marv-baru",
+   "klip": [
+    "diam",
+    "bicara",
+    "jalan",
+    "bawa_per",
+    "pamer_per",
+    "lihat_atas",
+    "semburan",
+    "sorak",
+    "bengong"
+   ]
+  },
+  "montir1": {
+   "resep": "mekanik",
+   "klip": [
+    "diam",
+    "jalan",
+    "dongkrak",
+    "copot_roda",
+    "bawa_roda",
+    "pasang_per",
+    "semburan",
+    "sorak",
+    "bengong",
+    "dorong",
+    "lihat_atas"
+   ]
+  },
+  "montir2": {
+   "resep": "buruh",
+   "ubah": {
+    "baju": "#c9c2ae",
+    "celana": "#3f6b52",
+    "warnaTopi": "#33402f"
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "dongkrak",
+    "bawa_roda",
+    "pasang_per",
+    "derek",
+    "semburan",
+    "sorak",
+    "bengong",
+    "dorong",
+    "lihat_atas"
+   ]
+  },
+  "montir3": {
+   "resep": "buruh",
+   "ubah": {
+    "kulit": "#6b4530",
+    "rambut": "#17110f",
+    "topi": "proyek",
+    "warnaTopi": "#f0c43a",
+    "baju": "#5a6a78",
+    "celana": "#59606a",
+    "wajah": {
+     "alis": 1.2,
+     "hidung": [
+      1.5,
+      1.05,
+      1.1
+     ],
+     "mata": 1.0
+    }
+   },
+   "klip": [
+    "diam",
+    "jalan",
+    "copot_roda",
+    "bawa_roda",
+    "las",
+    "derek",
+    "semburan",
+    "sorak",
+    "bengong",
+    "dorong",
+    "lihat_atas"
+   ]
+  }
+ }
+}

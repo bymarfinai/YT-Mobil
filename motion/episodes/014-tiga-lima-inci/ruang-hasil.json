@@ -1,0 +1,72 @@
+{
+ "skala": 1,
+ "sidik": "cf49fbd04b5876a189b150d0cd949c3fa3f92782f63b06980afd72143aedbfb0",
+ "adegan": [
+  {
+   "ad": "1 krek",
+   "orang": "dex",
+   "gerak": "mengelas",
+   "ok": true,
+   "tetap": true,
+   "x": -0.35,
+   "y": 0.53,
+   "z": 0.42,
+   "ry": 2.442,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {}
+  },
+  {
+   "ad": "6 meter",
+   "orang": "lou",
+   "gerak": "mengelas",
+   "ok": true,
+   "tetap": true,
+   "x": -0.09,
+   "y": 0.53,
+   "z": 0.1,
+   "ry": -1.693,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kiri": 0.0074847107725375395
+   }
+  },
+  {
+   "ad": "17 masuk",
+   "orang": "tony",
+   "gerak": "merangkak",
+   "ok": false,
+   "tetap": true,
+   "x": 0.235,
+   "y": 0.55,
+   "z": 0.02,
+   "ry": -1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.014314222243243802
+   }
+  },
+  {
+   "ad": "19 tiga",
+   "orang": "tony",
+   "gerak": "merangkak",
+   "ok": false,
+   "tetap": true,
+   "x": 0.235,
+   "y": 0.55,
+   "z": 0.02,
+   "ry": -1.571,
+   "turun": 0,
+   "tekuk": 0,
+   "masuk": [],
+   "tangan": {
+    "kanan": 0.017281528732435145
+   }
+  }
+ ]
+}

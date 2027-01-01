@@ -45,7 +45,7 @@
   "rico": {"resep": "rico", "klip": ["diam", "bicara", "jalan", "lihat_buntut", "wawancara", "semburan", "sorak", "bengong", "menang"]},
   "lou": {"resep": "lou", "klip": ["diam", "bicara", "jalan", "gerinda", "angkat_tutup_a", "meteran", "momen", "geleng", "tarik_a", "wawancara", "semburan", "sorak", "bengong"]},
   "dex": {"resep": "dex", "klip": ["diam", "bicara", "jalan", "bemper", "lihat_atas", "tarik_b", "sabun", "aki", "tombol", "wawancara", "semburan", "sorak", "bengong", "menang"]},
-  "tony": {"resep": "tony", "klip": ["diam", "bicara", "jalan", "lari", "tunggu", "tengok", "wawancara", "semburan", "sorak", "bengong"]},
+  "tony": {"resep": "tony-baru", "klip": ["diam", "bicara", "jalan", "lari", "tunggu", "tengok", "wawancara", "semburan", "sorak", "bengong"]},
   "marv": {"resep": "marv", "klip": ["diam", "bicara", "jalan", "bawa_per", "pamer_per", "wawancara", "tepuk", "semburan", "sorak", "bengong"]},
   "montir1": {"resep": "mekanik", "klip": ["diam", "jalan", "dongkrak", "copot_roda", "angkat_roda", "bawa_roda", "pasang_per", "las", "turun_oven", "momen", "semburan", "sorak", "bengong"]},
   "montir2": {"resep": "buruh", "ubah": {"baju": "#c9c2ae", "celana": "#3f6b52", "warnaTopi": "#33402f"}, "klip": ["diam", "jalan", "angkat_tutup_b", "dongkrak", "angkat_roda", "bawa_roda", "pasang_per", "derek", "tuntun_oven", "semburan", "sorak", "bengong"]},

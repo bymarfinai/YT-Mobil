@@ -75,3 +75,38 @@ Mobil butut yang disetujui tidak diubah. Waktu tutup bagasinya dilepas ada celah
 - Video: status di `AGENTS.md` dan `docs/PUSTAKA.md`; warna tema di atas; papan nama gerai 3,96 × 0,66 m (`DATA['gerai-marv'].titik.tulisan`).
 - Video: lampu studio berjarak jauh butuh `shadow.camera.near` ± 2 dan `shadow.bias` ± −0,00005; dengan bias besar mobil terlihat melayang.
 - Gerak: sikap delapan `genggam-*` di `engine/barang-tangan.js`.
+
+# Tambahan 31 Des 2026: van panjang dan studio baru
+
+Dari `episodes/014-pizza-car-p4/TUGAS-ASET-VAN-STUDIO.md`. Aset lama tidak diubah.
+
+## Van panjang (disetujui 31 Des 2026)
+
+`tools/forma/kit-van.mjs`: `van-panjang-butut`, `-bongkar`, `-jadi`. Gambar: `konsep/van-cat-luar.jpg`, `konsep/van-cat-dalam.jpg`. Ukuran perkiraan.
+
+- 103–128 ribu segitiga, 8,4–9,4 MB. Kedip sesudah tekstur 0,02–0,03%, melar 0,0%.
+- Part yang disembunyikan: butut `perbaru`; bongkar `perbaru`, `potonganatap`, `rangkabaru`; jadi `perlama`.
+- Pintu samping: `pintusamping` px +0,07 lalu pz −1,16. Daun saji `daunsaji` z −1,5; `mejasaji` z +1,57.
+- Tinggi ruang di dalam ± 1,5 m (± 1,9 m di bawah atap yang dinaikkan): tokoh membungkuk atau duduk.
+- Oven masuk dengan sela paling kecil 2,5 cm ke rumah roda. Jangkauan derek 1,836 → 2,212 m, jadi derek mundur ± 38 cm.
+- Moncong +x: derek dari sisi −z sempit terhadap panggung roda (± z −5,1). Kalau kurang, putar van 180°.
+
+## Studio baru bentuk C (disetujui 31 Des 2026)
+
+`tools/forma/kit-studio2.mjs` (penulis gedung: `alat-ruang.mjs`). Gambar: `studio2-luar.jpg`, `studio2-dalam.jpg`. Potret ulang: `node tools/forma/potret-studio.mjs`.
+
+| Kunci | Isi | Segitiga | Berkas | Kedip |
+|---|---|---|---|---|
+| `studio-bolt-2` | Ruang tengah 16 × 20 m setinggi ± 12 m, sayap kiri dan kanan, balkon tiga sisi (5,2 m), ruang kendali, tangga, ceruk kru berlantai naik 30 cm | 142 ribu | 2,5 MB | 0,01% |
+| `studio-bolt-2-luar` | Muka bertingkat, kanopi berlampu, papan nama kosong, jam, tangga samping, halaman berpagar | 134 ribu | 2,1 MB | 0,06% |
+
+- Dua-duanya dipasang di (0, 0, 0). Kalau tampil bersamaan, sembunyikan `isiterang` pada gedung luar.
+- Tanpa tekstur sendiri, sama seperti `studio-bolt`; cek melar tidak berlaku.
+- Letak area di `titik.area`. **Berubah dari studio lama:** `gerai-marv` ke (−10,7, 0, −6,5) dan `pojok-wawancara` ke (−11,2, 0, 7,8). Mobil tetap di (0, 0).
+- Sofa, meja kopi, monitor, lift, meja alat, meja las, dan papan jadwal sudah menyatu; tidak perlu benda tambahan.
+- Cek tabrakan (di atas lantai): van, derek, panggung roda, gerai, ruang cat, pojok wawancara, mesin las, jackstand, dongkrak, dan lampu tidak menyentuh studio. Jalur van 2,4 × 2,45 m lewat pintu besar bebas.
+- Part bergerak: `pintubesar` py 0..4,5; `jamjam`, `jammenit`, `kipasa`, `kipasb` putar z. Dinding, atap, balkon, tangga, dan ruang kendali bisa disembunyikan untuk kamera.
+- Warna tema: simpul `tema_a` (dinding) dan `tema_b` (aksen); empat pasang contoh di `TEMA`.
+- Papan nama, papan skor, dan papan jadwal kosong. Letak tulisannya di `titik.tulisan`.
+
+Belum dicek: tokoh berjalan dan duduk di dalamnya, dan tampil di engine video. Pintu kecil kiri belakang di gedung luar tidak punya pasangan di dalam (tertutup gerai Marv).

@@ -1,4 +1,4 @@
-{"_":"bc21bb303efceed8c66f8ff232b2d567",
+{"_":"2e9d9ce83b68593fe33d7b960b8b6234",
 "derek-mesin":["Derek mesin hidrolik","Pizza Car Part 4","derek bengkel kaki garpu 2 ton, diperbesar supaya kait bisa 2,9 m",0,"kit-pizza-p4.mjs"],
 "dongkrak-lantai":["Dongkrak buaya","Pizza Car Part 4","dongkrak lantai 3 ton",0,"kit-pizza-p4.mjs"],
 "gantungan-oven":["Gantungan oven (palang dan sabuk)","Pizza Car Part 4","palang penyebar beban dan sabuk angkat 50 mm",0,"kit-pizza-p4.mjs"],
@@ -90,5 +90,10 @@
 "setengah-rantai-jerman-39":["Setengah rantai angkut Jerman","Mobil lapis baja lama","Sd.Kfz. 251 Ausf. D",1939,"kit-alut-roda.mjs"],
 "setengah-rantai-jerman-41":["Setengah rantai angkut kecil Jerman","Mobil lapis baja lama","Sd.Kfz. 250",1941,"kit-alut-roda.mjs"],
 "studio-bolt":["Studio Bolt by Midnight","Set tetap acara","gudang industri yang dijadikan studio acara (ukuran dari denah, perkiraan)",0,"kit-studio-bolt.mjs"],
+"studio-bolt-2":["Studio Bolt by Midnight, ruang dalam (bentuk C)","Set tetap acara","depo tua yang dijadikan studio acara (ukuran perkiraan)",0,"kit-studio2.mjs"],
+"studio-bolt-2-luar":["Studio Bolt by Midnight, gedung luar dan halaman (bentuk C)","Set tetap acara","depo dan bioskop tua (ukuran perkiraan)",0,"kit-studio2.mjs"],
 "suspensi-belakang":["Suspensi belakang (gandar, tromol, per)","Pizza Car Part 4","gandar hidup berper keong sedan besar 1980-an",0,"kit-pizza-p4.mjs"],
-"troli-oven":["Troli oven","Pizza Car Part 1","troli bengkel berat dengan dek rol (ukuran perkiraan)",0,"kit-pizza-p1.mjs"]}
+"troli-oven":["Troli oven","Pizza Car Part 1","troli bengkel berat dengan dek rol (ukuran perkiraan)",0,"kit-pizza-p1.mjs"],
+"van-panjang-bongkar":["Van kurir pizza, dibongkar","Mobil tamu: van","van panjang kabin depan (forward control) 1960-an, bentuk muka sendiri tanpa merek",1965,"kit-van.mjs"],
+"van-panjang-butut":["Van kurir pizza, butut","Mobil tamu: van","van panjang kabin depan (forward control) 1960-an, bentuk muka sendiri tanpa merek",1965,"kit-van.mjs"],
+"van-panjang-jadi":["Van pizza, jadi","Mobil tamu: van","van panjang kabin depan (forward control) 1960-an, bentuk muka sendiri tanpa merek",1965,"kit-van.mjs"]}
