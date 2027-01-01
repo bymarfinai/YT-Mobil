@@ -1,4 +1,9 @@
-import json,pathlib
+"""Memasang semua gerak 014 yang disetujui user 1 Jan 2027. Sumber 014-lima-masalah hanya dibaca, tidak pernah ditulis.
+  python3 tools/tripo/cek-sendi/pasang-014.py                  → salinan uji 014-uji-gerak (tentara.json, scene.html, index.html)
+  python3 tools/tripo/cek-sendi/pasang-014.py --ed <folder>    → <folder>/scene.ed dan <folder>/tentara.json siap pakai, untuk ditinjau lalu disalin ke episodenya
+Sesudah itu: panggang (tools/tripo/panggang-tokoh-baru.cjs <EP>), rakit, lalu kulit lengan: tools/tripo/sendi-lengan/pasang.py."""
+import json,pathlib,sys
+ED=pathlib.Path(sys.argv[sys.argv.index('--ed')+1]).resolve() if '--ed' in sys.argv else None
 R=pathlib.Path('/home/user/YT-Mobil');U='014-uji-gerak';A='014-lima-masalah'
 p=R/'motion/episodes'/U/'tentara.json';d=json.load(open(R/'motion/episodes'/A/'tentara.json'))
 d['klip']['duduk_tepi']=['tripo:lou_duduk_tepi_halus',0,0,'stern',0,{'tahan':True}];d['klip']['lompat_uji']=['tripo:dex_lompat_uji',0,0,'grin',0,{'tahan':True}]
@@ -16,10 +21,12 @@ for k in('duduk_tepi','lou_duduk_ringan','lou_kaget','dex_aba'): d['klip'][k][5]
 def rek(k,i=0):
     import json as J
     b=J.load(open(R/'assets/gerak/tripo'/(k+'.json')))['jejak'];return J.dumps({'f':[[round(x,4) for x in f] for f in b[::2]]},separators=(',',':'))
-s=json.dumps(d,indent=1);p.write_text(s);(R/'output/mf'/U/'tentara.json').write_text(s)
+s=json.dumps(d,indent=1)
+if ED: assert ED!=(R/'motion/episodes'/A).resolve();ED.mkdir(parents=True,exist_ok=True);(ED/'tentara.json').write_text(s)
+else: p.write_text(s);(R/'output/mf'/U/'tentara.json').write_text(s)
 KA='kepala: [2.05, 1.36, .25], lihat: () => [2.06, 1.0, .38]';KB=KA
-for f in ('scene.html','index.html'):
-    h=(R/'output/mf'/A/f).read_text()
+for f in (('scene.ed',) if ED else ('scene.html','index.html')):
+    h=(R/'motion/episodes'/A/f if ED else R/'output/mf'/A/f).read_text()
     a="  duduk1(t) { louDuduk(t, DUDUK1, 'stern', 'worried');";assert h.count(a)==1,f
     h=h.replace(a,"  duduk1(t) { { const v = t - DUDUK1; P('lou', 'duduk_tepi', t - 26.90, {x: -2.906, y: 0, z: .376, ry: -HX, raut: v < .9 ? 'stern' : 'worried', lirik: ngomong('lou', t), tengok: [.30 * sst(.9, 1.5, v), .03 * Math.sin(t * 5) * ngomong('lou', t)]}); }")
     i=h.index("  lompat(t) { LVAN");j=h.index("if (t > 49.25)",i)
@@ -91,4 +98,4 @@ for f in ('scene.html','index.html'):
     bd=bd.replace("{ const A = (k, w) => G('tony', k,","{ const A = (k, w) => G('tony', k === 'takut' ? 'tony_takut' : k,");h=kp+bd
     a="const AD = {\n";assert h.count(a)==1
     h=h.replace(a,"/* pudar(A, B, w): campur pose sekarang dengan pose B (dari tulangLokal) seberat w, berurutan dari pinggul ke ujung jari. Tulang engine ini rata (tanpa induk), jadi induknya dicari dari nama */\nconst INDUK = n => { const m = n.match(/^(Left|Right)(Shoulder|Arm|ForeArm|Hand)$/), j = n.match(/^((?:Left|Right)Hand)([A-Z][a-z]+)(\\d)$/); const kk = n.match(/^(Left|Right)(Leg|Foot|ToeBase)$/); return kk ? kk[1] + {Leg: 'UpLeg', Foot: 'Leg', ToeBase: 'Foot'}[kk[2]] : /UpLeg$/.test(n) ? 'Hips' : /Toe_?End/i.test(n) ? n.replace(/Toe_?End.*/i, 'ToeBase') : j ? (+j[3] > 1 ? j[1] + j[2] + (j[3] - 1) : j[1]) : m ? {Shoulder: 'Spine2', Arm: m[1] + 'Shoulder', ForeArm: m[1] + 'Arm', Hand: m[1] + 'ForeArm'}[m[2]] : {Spine: 'Hips', Spine1: 'Spine', Spine2: 'Spine1', Neck: 'Spine2', Head: 'Neck'}[n] || 'Head'; };\nconst tulangLokal = A => { const B = Object.fromEntries(A.root.children.filter(b => b.isBone).map(b => [b.name, b])), dl = n => { let k = 0; while (n !== 'Hips') { n = INDUK(n); k++; } return k; }; return Object.keys(B).sort((a, b) => dl(a) - dl(b)).map(n => { if (n === 'Hips') return [B[n], null, B[n].quaternion.clone(), B[n].position.clone()]; const m = B[INDUK(n)], qi = m.quaternion.clone().invert(); return [B[n], m, qi.clone().multiply(B[n].quaternion), B[n].position.clone().sub(m.position).applyQuaternion(qi)]; }); }, pudar = (A, L, w) => { const S = tulangLokal(A); S.forEach(([b, m, q, p], i) => { if (!m) { b.quaternion.copy(q.slerp(L[i][2], w)); b.position.copy(p.lerp(L[i][3], w)); return; } b.quaternion.copy(m.quaternion).multiply(q.slerp(L[i][2], w)); b.position.copy(p.lerp(L[i][3], w)).applyQuaternion(m.quaternion).add(m.position); }); A.root.updateMatrixWorld(true); };\n"+a)
-    (R/'output/mf'/U/f).write_text(h)
+    (ED/f if ED else R/'output/mf'/U/f).write_text(h)

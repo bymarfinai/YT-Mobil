@@ -1,4 +1,4 @@
-"""Twist lengan atas + corrective siku dan bahu. USULAN, menunggu penilaian user: belum dipasang di motion/kit/tentara.js.
+"""Twist lengan atas + corrective siku dan bahu. Disetujui user 1 Jan 2027 untuk 014. Dipasang per episode sesudah dirakit; belum masuk motion/kit/tentara.js supaya episode lain tidak ikut berubah.
 Pakai (uji di salinan): python3 tools/tripo/sendi-lengan/pasang.py output/mf/<EP>/scene.html output/mf/<EP>/index.html
 Fungsi SENDI(true/false) di sendi.js hanya pembanding lama/baru; buang waktu dipasang tetap."""
 import pathlib, sys

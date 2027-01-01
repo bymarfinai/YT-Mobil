@@ -3,8 +3,8 @@
 const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, info];
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js');
-const PM = Pk('naskah', 'hidup.js', false);
-const PW = Pk('naskah', 'wajar.js', false);
+const PM = Pk('naskah', 'hidup.js', '1 Jan 2027');
+const PW = Pk('naskah', 'wajar.js', '1 Jan 2027');
 const PH = Pk('naskah', 'hidup.js', '31 Des 2026');
 const PG = Pk('naskah', 'bengkel.js', '30 Des 2026'), G9 = (fn, nama, c, o = {}, b = []) => r('bengkel.js', fn, o, b, PG(nama, c));   // kelompok 9: bengkel (Bolt by Midnight 014), disetujui user 30 Des 2026
 module.exports = {
