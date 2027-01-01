@@ -372,6 +372,29 @@ Uji: uji-gerak dan uji-racik lulus, cek-tembus NEMBUS 0 di tiga adegan. Tersisa 
 
 Uji: uji-gerak dan uji-racik 4/4 lulus, cek-tembus NEMBUS 0 di adegan yang memakainya.
 
+### Kelompok 11: gerak kerja Dex dan Lou (014), **menunggu penilaian user, belum dipasang ke 014-lima-masalah** (1 Jan 2027)
+Resep `tools/tripo/racik/wajar.js`. Lengan dicari komputer supaya semua sendinya di dalam batas orang sungguhan (`BT`), siku tidak masuk badan, dan hasta tidak terpuntir lewat 112. Contekan pemasangan lengkap (letak, waktu, kamera, benda): `tools/tripo/cek-sendi/pasang-014.py`.
+
+| Klip | Detik klip | Letak di adegan | Catatan |
+|---|---|---|---|
+| `dex_baut` | t − 59,75 | x −2,20 · y lantaiVan(−2,42) · z 0,165 · ry 2,6 | |
+| `dex_gerinda` | t − 24,4 | x −1,34 · y 1,10 · z 1,14 · ry π | bangku PIJAK[0] di (−1,34 · 0,12 · 1,20) |
+| `dex_las` | t − 44 | x −0,28 · y 0,537 · z 0,08 · ry −π/2 | letak topeng = `jejak` di klip |
+| `dex_ganti_per` | t − 36,9 | x −0,87 · y 0 · z 1,355 · ry −2,6 | |
+| `dex_selang` | t − 65,9 | x −2,11 · y lantaiVan(−2,27) · z 0,02 · ry 1,25 | |
+| `dex_kenop` | t − 69,95 | x −1,41 · y 0,33 · z 1,17 · ry π | butuh pijakan rendah di (−1,41 · −0,65 · 1,23); kenop diputar tangan kiri |
+| `dex_tutup_atap` / `lou_tutup_atap` | t − 60,35 | x −1,15 · y 0,98 · z 1,14, ry π / z −1,18, ry 0 | lembar atap mulai dari 2,42 (dulu 3,16: tak terjangkau) |
+| `dex_aba` | 0,2 + (t − 21,55) · t − 54,5 · mendarat 1,95 + u | seperti `tuntun` lama | opsi `puntir: 1` |
+| `lou_sabun` | t − 67,5 | x −2,54 · y lantaiVan(−2,58) · z −0,115 · ry 1,35 | |
+| `lou_terperosok` | t | x −0,85 · y 0,537 · z −0,05 · ry π/2 | opsi `alas: 0` supaya kakinya menembus lubang |
+| `lou_duduk_tepi_halus` | sama dengan `lou_duduk_tepi` | sama | siku tidak menyentak; yang disetujui tidak diubah |
+
+**Gerak stok yang lengannya terperas** (kaget, pinggang, takut, pikir, atas, geleng) dan duduknya Lou dipanggang sebagai klip bernama lain dengan opsi `{puntir: 1}` di `tentara.json`: `dex_kaget`, `dex_pinggang`, `dex_atas`, `lou_takut` (`{puntir: {tekuk: 112}}`), `lou_pikir`, `lou_atas`, `lou_geleng_lurus`. Alatnya `tools/tripo/puntir.js`; berkas gerak stok tidak berubah.
+
+**Kulit lengan dengan sendi puntir** (`tools/tripo/sendi-lengan/`): dipasang hanya di salinan uji, menunggu penilaian.
+
+Hasil uji di salinan: `tools/tripo/cek-sendi/` (sendi, puntiran) 0 pelanggaran untuk Dex dan Lou di 2.539 frame; uji-racik 13/13; uji-gerak lulus kecuali `lou_terperosok` (kakinya memang menembus lubang lantai); cek-tembus NEMBUS 0. Belum dibetulkan: gerak stok Rico, Tony, dan Marv (Rico paling banyak), dan lengan baju Lou yang menggantung waktu lengannya terangkat (bawaan model).
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);
