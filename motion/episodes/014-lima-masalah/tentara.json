@@ -224,6 +224,450 @@
    0,
    0,
    "neutral"
+  ],
+  "duduk_tepi": [
+   "tripo:lou_duduk_tepi_halus",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true,
+    "puntir": 1
+   }
+  ],
+  "lompat_uji": [
+   "tripo:dex_lompat_uji",
+   0,
+   0,
+   "grin",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "di_setir": [
+   "tripo:tony_setir",
+   0,
+   0,
+   "happy",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_kaget": [
+   "tripo:lou_kaget",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true,
+    "puntir": 1
+   }
+  ],
+  "lou_tepuk": [
+   "tripo:lou_tepuk",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_geleng": [
+   "tripo:lou_geleng",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_duduk_ringan": [
+   "tripo:lou_duduk_ringan",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true,
+    "puntir": 1
+   }
+  ],
+  "dex_kaget": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "dex_pinggang": [
+   "tripo:wait",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "siku": 1.6,
+     "ayun": 70,
+     "sisa": 34
+    }
+   }
+  ],
+  "dex_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "lou_takut": [
+   "tripo:scared_01",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "tekuk": 112
+    }
+   }
+  ],
+  "lou_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "lou_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "lou_geleng_lurus": [
+   "tripo:menggeleng",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy",
+   0,
+   {
+    "puntir": {
+     "bawah": 30
+    }
+   }
+  ],
+  "rico_pinggang": [
+   "tripo:wait",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "siku": 1.6,
+     "ayun": 70,
+     "sisa": 34
+    }
+   }
+  ],
+  "rico_takut": [
+   "tripo:scared_01",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_tawa": [
+   "tripo:laugh_01",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_tunjuk": [
+   "tripo:menunjuk_arah",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "sambung": [
+      [
+       2.42,
+       0.4
+      ]
+     ]
+    }
+   }
+  ],
+  "tony_angkat": [
+   "tripo:angkat_tangan",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "bawah": 30
+    }
+   }
+  ],
+  "tony_kaget": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "tony_sorak": [
+   "tripo:cheer",
+   0,
+   0,
+   "happy",
+   0,
+   {
+    "puntir": {
+     "gulung": 50,
+     "halus": 0.04,
+     "sisi": "Right",
+     "ayun": 20
+    }
+   }
+  ],
+  "tony_takut": [
+   "tripo:scared_01",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "tony_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "tony_menang": [
+   "tripo:victory_celebration",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "marv_angkat": [
+   "tripo:angkat_tangan",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "bawah": 30,
+     "halus": 0.09
+    }
+   }
+  ],
+  "marv_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "marv_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "dex_baut": [
+   "tripo:dex_baut",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_gerinda": [
+   "tripo:dex_gerinda",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_las": [
+   "tripo:dex_las",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_ganti_per": [
+   "tripo:dex_ganti_per",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_selang": [
+   "tripo:dex_selang",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_kenop": [
+   "tripo:dex_kenop",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_aba": [
+   "tripo:dex_aba",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true,
+    "puntir": 1
+   }
+  ],
+  "dex_tutup_atap": [
+   "tripo:dex_tutup_atap",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_sabun": [
+   "tripo:lou_sabun",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_tutup_atap": [
+   "tripo:lou_tutup_atap",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_terperosok": [
+   "tripo:lou_terperosok",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true,
+    "alas": 0
+   }
   ]
  },
  "orang": {
@@ -249,7 +693,14 @@
     "lipat",
     "geleng",
     "kaget",
-    "keluh"
+    "keluh",
+    "rico_atas",
+    "rico_bicara",
+    "rico_pinggang",
+    "rico_takut",
+    "rico_tawa",
+    "rico_pikir",
+    "rico_tunjuk"
    ]
   },
   "lou": {
@@ -276,7 +727,19 @@
     "lipat",
     "geleng",
     "kaget",
-    "keluh"
+    "keluh",
+    "duduk_tepi",
+    "lou_kaget",
+    "lou_tepuk",
+    "lou_geleng",
+    "lou_duduk_ringan",
+    "lou_takut",
+    "lou_pikir",
+    "lou_atas",
+    "lou_geleng_lurus",
+    "lou_sabun",
+    "lou_tutup_atap",
+    "lou_terperosok"
    ]
   },
   "dex": {
@@ -304,7 +767,19 @@
     "lipat",
     "geleng",
     "kaget",
-    "keluh"
+    "keluh",
+    "lompat_uji",
+    "dex_kaget",
+    "dex_pinggang",
+    "dex_atas",
+    "dex_baut",
+    "dex_gerinda",
+    "dex_las",
+    "dex_ganti_per",
+    "dex_selang",
+    "dex_kenop",
+    "dex_aba",
+    "dex_tutup_atap"
    ]
   },
   "tony": {
@@ -329,7 +804,14 @@
     "lipat",
     "geleng",
     "kaget",
-    "keluh"
+    "keluh",
+    "di_setir",
+    "tony_angkat",
+    "tony_kaget",
+    "tony_sorak",
+    "tony_takut",
+    "tony_pikir",
+    "tony_menang"
    ]
   },
   "marv": {
@@ -354,7 +836,10 @@
     "lipat",
     "geleng",
     "kaget",
-    "keluh"
+    "keluh",
+    "marv_angkat",
+    "marv_pikir",
+    "marv_atas"
    ]
   }
  }

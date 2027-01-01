@@ -45,3 +45,10 @@
 - "masalahnya tinggal di gerakan sih, terutama gerakan si kakek, dan mas2 baju oren itu masih banyak yg off."
 - Sebab: pose duduk Lou beku lalu digeser turun, lompatan Dex dihitung rumus, tangan ditempelkan ke alat sementara badan diam.
 - Usul user: gambar contoh pose dibuat lewat ChatGPT di Chrome, lalu ditiru di sesi baru. Dua contoh dulu: `lou_duduk_tepi` dan `dex_lompat_uji`, diracik tanpa kredit di branch `claude/014-gerak-lou-dex`. Sesudah disetujui baru gerak lain; pemasangan ke video dikerjakan di sini.
+
+## Gerak baru terpasang (1 Jan 2027, branch `claude/014-gerak-lou-dex`)
+- User menyetujui semua gerak baru Rico, Lou, Dex, Tony, Marv, dan sendi puntir ("Setuju semua"), lalu: "ini nnti akan jd pustaka sih tp srg terapkan dl ke eps ini". Jadi dipasang di sini dulu; memindahkannya ke pustaka belum dikerjakan.
+- Yang berubah: klip di `tentara.json`, letak orang, sembilan kamera bergeser sedikit, pijakan rendah di jendela (kenop), lembar atap mulai dari 2,42, kit `sendi` dinyalakan di `scene.ed`. Dialog, efek suara, dan aset tidak diubah. Daftar klip: `docs/GERAK-3D.md` Kelompok 10 dan 11.
+- Cek: gerbang GAGAL 0, LEMAH 2 (24 mirip adegan sebelumnya; 31 cuma lampu dasbor yang berubah). 2.539 frame identik dengan salinan uji yang disetujui. Batas sendi: bersih kecuali Tony (sorak, bahu kanan +24°; pergelangan sekejap di 76,3 dan 81,3; kaki di bawah setir, tidak terlihat).
+- Pratinjau privat baru: https://claude.ai/artifact/Ue6Uj2rFCBVP3gsf6usiAY, **menunggu penilaian user**. Versi sebelumnya tetap di tautan lama untuk dibandingkan.
+- Belum digabung ke `claude/video-011-pizza-p1`.
