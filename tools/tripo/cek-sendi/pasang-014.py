@@ -6,7 +6,11 @@ d['orang']['lou']['klip'].append('duduk_tepi');d['orang']['dex']['klip'].append(
 d['klip']['di_setir']=['tripo:tony_setir',0,0,'happy',0,{'tahan':True}];d['orang']['tony']['klip'].append('di_setir')
 for k in('kaget','tepuk','geleng','duduk_ringan'): d['klip']['lou_'+k]=['tripo:lou_'+k,0,0,'neutral',0,{'tahan':True}];d['orang']['lou']['klip'].append('lou_'+k)
 for o,k,src in(('dex','dex_kaget','kaget'),('dex','dex_pinggang','pinggang'),('dex','dex_atas','atas'),('lou','lou_takut','takut'),('lou','lou_pikir','pikir'),('lou','lou_atas','atas'),('lou','lou_geleng_lurus','geleng')):
-    v=list(d['klip'][src]);v=v+[0]*(5-len(v))+([{}] if len(v)<6 else []);v[5]={**v[5],'puntir':{'tekuk':112} if k=='lou_takut' else 1};d['klip'][k]=v;d['orang'][o]['klip'].append(k)
+    v=list(d['klip'][src]);v=v+[0]*(5-len(v))+([{}] if len(v)<6 else []);v[5]={**v[5],'puntir':{'tekuk':112} if k=='lou_takut' else {'siku':1.6,'ayun':70,'sisa':34} if k=='dex_pinggang' else 1};d['klip'][k]=v;d['orang'][o]['klip'].append(k)
+LAIN={'rico':{'atas':1,'bicara':{'bawah':30},'pinggang':{'siku':1.6,'ayun':70,'sisa':34},'takut':1,'tawa':1,'pikir':1,'tunjuk':{'sambung':[[2.42,.4]]}},'tony':{'angkat':{'bawah':30},'kaget':1,'sorak':{'gulung':50,'halus':.04,'sisi':'Right','ayun':20},'takut':1,'pikir':1,'menang':1},'marv':{'angkat':{'bawah':30,'halus':.09},'pikir':1,'atas':1}}
+for o,L in LAIN.items():
+    for src,op in L.items():
+        k=o+'_'+src;v=list(d['klip'][src]);v=v+[0]*(5-len(v))+([{}] if len(v)<6 else []);v[5]={**v[5],'puntir':op};d['klip'][k]=v;d['orang'][o]['klip'].append(k)
 for k in('dex_baut','dex_gerinda','dex_las','dex_ganti_per','dex_selang','dex_kenop','dex_aba','dex_tutup_atap','lou_sabun','lou_tutup_atap','lou_terperosok'): d['klip'][k]=['tripo:'+k,0,0,'neutral',0,{'tahan':True,**({'alas':0} if k=='lou_terperosok' else {})}];d['orang'][k[:3]]['klip'].append(k)
 for k in('duduk_tepi','lou_duduk_ringan','lou_kaget','dex_aba'): d['klip'][k][5]['puntir']=1
 def rek(k,i=0):
@@ -77,4 +81,14 @@ for f in ('scene.html','index.html'):
     for o,x in(('dex','kaget'),('dex','pinggang'),('dex','atas'),('lou','takut'),('lou','pikir'),('lou','atas')): assert f"'{o}', '{x}'" in h,x; h=h.replace(f"'{o}', '{x}'",f"'{o}', '{o}_{x}'")
     h=h.replace("'lou', 'geleng'","'lou', 'lou_geleng_lurus'")
     satu("{k, jari: [-.05, 1, 0], telapak: [.1, 0, 1], siku: [-.6, -1, .1]}","{k, jari: [-.05, 1, 0], telapak: [.45, 0, .89], siku: [-.9, -1, .1]}")
+    # Rico, Tony, Marv: klip yang lengannya sudah diluruskan
+    satu("G('tony', t < 15.35 ? 'santai' : 'takut', t < 15.35 ? t : .1 + (t - 15.35) * .4, 1.75, -2.55, HX + .15 - .05 * u, t < 14.9 ? 'worried' : 'shock', {tengok: [.12 * u, 0]});","{ const A = (k, w) => G('tony', k, w, 1.75, -2.55, HX + .15 - .05 * u, t < 14.9 ? 'worried' : 'shock', {tengok: [.12 * u, 0]}), v = sst(15.25, 15.65, t); if (v <= 0) A('santai', t); else { const w = .1 + Math.max(0, t - 15.35) * .4; if (v < 1) { A('santai', t); const B = tulangLokal(O.tony); A('takut', w); pudar(O.tony, B, 1 - v); } else A('takut', w); } }")
+    satu("G('marv', 'angkat', .6 + n,","G('marv', 'angkat', .62 + n * .55,")
+    import re as _r
+    i0=h.index('const AD = {')-9000;kp,bd=h[:i0],h[i0:]
+    for o,L in LAIN.items():
+        bd=_r.sub(r"([GP]\('"+o+r"', )([^,]*)",lambda m:m[1]+_r.sub(r"'(\w+)'",lambda q:"'"+o+'_'+q[1]+"'" if q[1] in L else q[0],m[2]),bd)
+    bd=bd.replace("{ const A = (k, w) => G('tony', k,","{ const A = (k, w) => G('tony', k === 'takut' ? 'tony_takut' : k,");h=kp+bd
+    a="const AD = {\n";assert h.count(a)==1
+    h=h.replace(a,"/* pudar(A, B, w): campur pose sekarang dengan pose B (dari tulangLokal) seberat w, berurutan dari pinggul ke ujung jari. Tulang engine ini rata (tanpa induk), jadi induknya dicari dari nama */\nconst INDUK = n => { const m = n.match(/^(Left|Right)(Shoulder|Arm|ForeArm|Hand)$/), j = n.match(/^((?:Left|Right)Hand)([A-Z][a-z]+)(\\d)$/); const kk = n.match(/^(Left|Right)(Leg|Foot|ToeBase)$/); return kk ? kk[1] + {Leg: 'UpLeg', Foot: 'Leg', ToeBase: 'Foot'}[kk[2]] : /UpLeg$/.test(n) ? 'Hips' : /Toe_?End/i.test(n) ? n.replace(/Toe_?End.*/i, 'ToeBase') : j ? (+j[3] > 1 ? j[1] + j[2] + (j[3] - 1) : j[1]) : m ? {Shoulder: 'Spine2', Arm: m[1] + 'Shoulder', ForeArm: m[1] + 'Arm', Hand: m[1] + 'ForeArm'}[m[2]] : {Spine: 'Hips', Spine1: 'Spine', Spine2: 'Spine1', Neck: 'Spine2', Head: 'Neck'}[n] || 'Head'; };\nconst tulangLokal = A => { const B = Object.fromEntries(A.root.children.filter(b => b.isBone).map(b => [b.name, b])), dl = n => { let k = 0; while (n !== 'Hips') { n = INDUK(n); k++; } return k; }; return Object.keys(B).sort((a, b) => dl(a) - dl(b)).map(n => { if (n === 'Hips') return [B[n], null, B[n].quaternion.clone(), B[n].position.clone()]; const m = B[INDUK(n)], qi = m.quaternion.clone().invert(); return [B[n], m, qi.clone().multiply(B[n].quaternion), B[n].position.clone().sub(m.position).applyQuaternion(qi)]; }); }, pudar = (A, L, w) => { const S = tulangLokal(A); S.forEach(([b, m, q, p], i) => { if (!m) { b.quaternion.copy(q.slerp(L[i][2], w)); b.position.copy(p.lerp(L[i][3], w)); return; } b.quaternion.copy(m.quaternion).multiply(q.slerp(L[i][2], w)); b.position.copy(p.lerp(L[i][3], w)).applyQuaternion(m.quaternion).add(m.position); }); A.root.updateMatrixWorld(true); };\n"+a)
     (R/'output/mf'/U/f).write_text(h)

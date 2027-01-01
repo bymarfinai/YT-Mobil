@@ -391,9 +391,16 @@ Resep `tools/tripo/racik/wajar.js`. Lengan dicari komputer supaya semua sendinya
 
 **Gerak stok yang lengannya terperas** (kaget, pinggang, takut, pikir, atas, geleng) dan duduknya Lou dipanggang sebagai klip bernama lain dengan opsi `{puntir: 1}` di `tentara.json`: `dex_kaget`, `dex_pinggang`, `dex_atas`, `lou_takut` (`{puntir: {tekuk: 112}}`), `lou_pikir`, `lou_atas`, `lou_geleng_lurus`. Alatnya `tools/tripo/puntir.js`; berkas gerak stok tidak berubah.
 
+**Rico, Tony, dan Marv** (1 Jan 2027, menunggu penilaian): gerak stoknya dipanggang dengan cara yang sama, `rico_…` (atas, bicara, pinggang, takut, tawa, pikir, tunjuk), `tony_…` (angkat, kaget, sorak, takut, pikir, menang), `marv_…` (angkat, pikir, atas). Opsinya di `LAIN` pada `pasang-014.py`:
+- `bawah`: telapak terlalu menengadah (bicara, angkat). `gulung`: lengan atas terputar waktu tangan di atas kepala (sorak). `halus`: gerak patah-patah (angkat).
+- `sambung: [[2.42, .4]]` untuk `tunjuk`: klip stoknya punya loncatan satu frame di detik 2,42, sebelumnya kelihatan di "Tonight" (8,83).
+- `siku: 1.6, ayun: 70, sisa: 34` untuk tolak pinggang: siku yang dibuka ke samping, telapak tetap menempel. Opsi biasa membuat telapaknya lepas dari pinggul (kena juga di Dex, sudah dibetulkan).
+- Detik 15,35: Tony berganti `santai` ke `takut` tanpa sambungan, jadi tangannya mendadak muncul. Sekarang dipudarkan 0,4 dtk dengan `tulangLokal`/`pudar`.
+- Detik 72,1: `marv_angkat` dijalankan `.62 + n * .55` supaya tangannya tidak naik dalam 0,1 dtk.
+
 **Kulit lengan dengan sendi puntir** (`tools/tripo/sendi-lengan/`): dipasang hanya di salinan uji, menunggu penilaian.
 
-Hasil uji di salinan: `tools/tripo/cek-sendi/` (sendi, puntiran) 0 pelanggaran untuk Dex dan Lou di 2.539 frame; uji-racik 13/13; uji-gerak lulus kecuali `lou_terperosok` (kakinya memang menembus lubang lantai); cek-tembus NEMBUS 0. Belum dibetulkan: gerak stok Rico, Tony, dan Marv (Rico paling banyak), dan lengan baju Lou yang menggantung waktu lengannya terangkat (bawaan model).
+Hasil uji di salinan, 2.539 frame: `tools/tripo/cek-sendi/` (sendi, puntiran) 0 pelanggaran untuk Rico, Lou, Dex, dan Marv. Tony tersisa di dua tempat: sorak (putaran bahu kanan +24°, lengannya hampir tegak lurus ke atas; di gambar wajar) dan `tony_setir` yang sudah disetujui (kaki di bawah setir +7…+19°, tidak terlihat; pergelangan 0,1 dtk waktu meraih setir). uji-racik 13/13; uji-gerak lulus kecuali `lou_terperosok` (kakinya memang menembus lubang lantai); cek-tembus NEMBUS 0. Belum dibetulkan: lengan baju Lou yang menggantung waktu lengannya terangkat (bawaan model).
 
 ## Urutan per frame
 ```js
