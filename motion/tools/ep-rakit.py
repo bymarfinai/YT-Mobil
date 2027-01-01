@@ -36,6 +36,8 @@ if vo.exists() and not (vk.exists() and vk.read_bytes() == vo.read_bytes()): shu
 glb = YTP / 'motion/episodes' / EP / 'glb.txt'
 if glb.exists() and (not (K / 'glb-data.js').exists() or glb.stat().st_mtime > (K / 'glb-data.js').stat().st_mtime):
     subprocess.run(['python3', str(YTP / 'motion/tools/glb-data.py'), str(K), str(glb)], check=True)
+import importlib.util as _iu; _gs = _iu.spec_from_file_location('gk', YTP / 'motion/tools/gerak-kru.py'); _gk = _iu.module_from_spec(_gs); _gs.loader.exec_module(_gk); _gk.isi(EP)   # klip kru yang cuma ditulis namanya diisi dari pustaka
+if '-baru"' in ((YTP / 'motion/episodes' / EP / 'tentara.json').read_text() if (YTP / 'motion/episodes' / EP / 'tentara.json').exists() else '') and '/*@KIT sendi*/' not in B['ISI']: print('PERINGATAN: tokoh *-baru tanpa kit sendi; lengannya akan kelihatan terpuntir. Tambahkan penanda kit sendi sesudah kit tentara (PANDUAN §7)')
 if (YTP / 'motion/episodes' / EP / 'tentara.json').exists():   # tentara stok (kit tentara.js): paketnya dipanggang sekali, dibuat ulang kalau resepnya berubah
     td = K / 'tentara-data.js'; rs = YTP / 'motion/episodes' / EP / 'tentara.json'
     if not td.exists() or max(rs.stat().st_mtime, (YTP / 'tools/tripo/panggang-tokoh.cjs').stat().st_mtime) > td.stat().st_mtime: subprocess.run(['node', str(YTP / 'tools/tripo/panggang-tokoh.cjs'), EP], check=True, cwd=YTP, env={**__import__('os').environ, 'NODE_PATH': subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()})

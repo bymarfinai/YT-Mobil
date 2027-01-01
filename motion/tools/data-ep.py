@@ -11,6 +11,7 @@ if 'alam-data.js' in src:
     nm = {'tanah': 'tanah', 'tanahN': 'tanah-n', 'serasah': 'serasah', 'serasahN': 'serasah-n', 'kerikil': 'kerikil', 'kerikilN': 'kerikil-n', 'kulit': 'kulit', 'kulitN': 'kulit-n', 'daun': 'daun'}
     (K / 'alam-data.js').write_text('window.__ALAM={' + ','.join(f'{k}:"data:image/webp;base64,{b64(R / "assets/alam" / (n + ".webp"))}"' for k, n in nm.items()) + '};\n')
 if 'tentara-data.js' in src:
+    subprocess.run([sys.executable, str(R / 'motion/tools/gerak-kru.py'), EP], check=True)   # klip kru yang cuma ditulis namanya diisi dari pustaka
     d = K / 'tentara-data.js'; resep = R / 'motion/episodes' / EP / 'tentara.json'
     if not d.exists() or resep.stat().st_mtime > d.stat().st_mtime:
         g = subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()

@@ -22,6 +22,7 @@ const envLangit = (() => { const c = kanvas(512, 256), x = c.getContext('2d'), g
 /*@KIT tokoh-baru*/
 /*@KIT raih*/
 /*@KIT resep-kamera*/
+/*@KIT kru*/
 /*@KIT layar-acara*/
 let T_NOW = 0; TANAH = () => 0;
 const JW = jamLambat(SL), LP = (a, b, k) => a + (b - a) * k, VL = (a, b, k) => a.map((x, i) => LP(x, b[i], k)), HX = PI / 2;
@@ -126,9 +127,6 @@ const potongX = t => LP(-1.65, -1.10, clamp((t - 24.4) / 1.7)), GTITIK = t => [p
 const yOvenTurun = t => t < 56.1 ? LP(2.12, .62, clamp((t - 52.9) / 3.2)) : LP(.62, H0, clamp((JW(t) - 56.1) / (TJ - 56.1)));
 /* ---------- kamera ---------- */
 const hentak = (t0, k, f) => t => { const B = f(t), u = JW(t) - JW(t0); if (u < 0 || u > .9) return B; const e = k * Math.exp(-u * 6); return {...B, p: [B.p[0] + e * .4 * Math.sin(u * 47), B.p[1] - e * Math.cos(u * 38), B.p[2]], s: [B.s[0] - e * .4 * Math.sin(u * 41), B.s[1] + e * .7 * Math.sin(u * 44), B.s[2]]}; };
-/* kamera dipanggul: napas dan langkah kecil, lalu lensa menyentak ke muka di detik `zoom` */
-const panggul = (a, p, s, fov, o = {}) => t => { const u = clamp((t - a) / 1.8), w = t * 1.0 + a, k = (o.k ?? 1), n = (f, h) => Math.sin(w * f + h) + .55 * Math.sin(w * f * 2.13 + h * 1.7) + .25 * Math.sin(w * f * 4.7 + h), P1 = VL(p, o.ke || p, 1 - Math.pow(1 - u, 2)), j = Math.hypot(s[0] - p[0], s[1] - p[1], s[2] - p[2]), z = o.zoom ? t - o.zoom : -1, e = z < 0 ? 0 : 1 - Math.exp(-z * 16) * Math.cos(z * 15), S1 = VL(s, o.s2 || s, o.zoom ? clamp(e) : u);
-  return {p: [P1[0] + .016 * k * n(3.1, 1), P1[1] + .013 * k * n(3.9, 2), P1[2] + .016 * k * n(2.7, 3)], s: [S1[0] + .009 * k * j * n(3.4, 4), S1[1] + .009 * k * j * n(4.2, 5), S1[2] + .009 * k * j * n(2.9, 6)], fov: LP(fov, o.fov2 || fov, e), miring: (o.miring || 0) + .010 * k * n(2.3, 7), goyang: 0}; };
 /* gerak asli yang utuh, tanpa campuran: tangan selesai di tempatnya */
 const G = (o, klip, w, x, z, ry, raut, p = {}) => O[o].pose(klip, w, Object.assign({x, z, ry, raut, lirik: ngomong(o, T_NOW)}, p));
 const BUNTUT = (a, b, g = 0) => rel([[a, [-4.75, .74, 3.55 - g], [-2.66, 1.0, .52], 47], [b, [-4.55, .72, 3.3 - g], [-2.68, 1.0, .50], 45]]);
@@ -250,9 +248,6 @@ const diLutut = (o, sisi, jari) => { const k = o.tulang(sisi + 'Leg').clone(); r
 const lantaiVan = (x, t) => dm(0, .537, x, miring(t))[1] - .004;
 const louDuduk = (t, t0, r1, r2) => { const k = clamp((t - (t0 - .42)) / .42), s = dm(.05, .535, -2.675, BADAN.rotation.x), u = t - t0; P('lou', 'tepi', t, {x: s[0], y: s[1] - .439 + .22 * (1 - k * k), z: s[2], ry: -HX, raut: u < .9 ? r1 : r2, lirik: ngomong('lou', t), tengok: [LP(.05, .5, sst(.5, 1.0, u)), LP(.1, .02, sst(.5, 1.0, u))]}); for (const m of ['Right', 'Left']) { const f = O.lou.tulang(m + 'Foot').clone(); pijak(O.lou, m, [f.x + .07, .035, f.z]); } };
 const SORAK = t => { const n = t - 58.85; G('dex', 'menang', .55 + n * 1.25, -3.92, 2.45, .15, 'happy'); G('lou', 'lou_tepuk', n, -2.62, 2.35, -.2, 'happy'); G('tony', 'tony_sorak', .2 + n * 1.2, -3.35, 2.75, .05, 'happy'); G('rico', 'rico_tawa', .3 + n * .5, -2.02, 2.15, -.35, 'grin'); };
-/* pudar(A, B, w): campur pose sekarang dengan pose B (dari tulangLokal) seberat w, berurutan dari pinggul ke ujung jari. Tulang engine ini rata (tanpa induk), jadi induknya dicari dari nama */
-const INDUK = n => { const m = n.match(/^(Left|Right)(Shoulder|Arm|ForeArm|Hand)$/), j = n.match(/^((?:Left|Right)Hand)([A-Z][a-z]+)(\d)$/); const kk = n.match(/^(Left|Right)(Leg|Foot|ToeBase)$/); return kk ? kk[1] + {Leg: 'UpLeg', Foot: 'Leg', ToeBase: 'Foot'}[kk[2]] : /UpLeg$/.test(n) ? 'Hips' : /Toe_?End/i.test(n) ? n.replace(/Toe_?End.*/i, 'ToeBase') : j ? (+j[3] > 1 ? j[1] + j[2] + (j[3] - 1) : j[1]) : m ? {Shoulder: 'Spine2', Arm: m[1] + 'Shoulder', ForeArm: m[1] + 'Arm', Hand: m[1] + 'ForeArm'}[m[2]] : {Spine: 'Hips', Spine1: 'Spine', Spine2: 'Spine1', Neck: 'Spine2', Head: 'Neck'}[n] || 'Head'; };
-const tulangLokal = A => { const B = Object.fromEntries(A.root.children.filter(b => b.isBone).map(b => [b.name, b])), dl = n => { let k = 0; while (n !== 'Hips') { n = INDUK(n); k++; } return k; }; return Object.keys(B).sort((a, b) => dl(a) - dl(b)).map(n => { if (n === 'Hips') return [B[n], null, B[n].quaternion.clone(), B[n].position.clone()]; const m = B[INDUK(n)], qi = m.quaternion.clone().invert(); return [B[n], m, qi.clone().multiply(B[n].quaternion), B[n].position.clone().sub(m.position).applyQuaternion(qi)]; }); }, pudar = (A, L, w) => { const S = tulangLokal(A); S.forEach(([b, m, q, p], i) => { if (!m) { b.quaternion.copy(q.slerp(L[i][2], w)); b.position.copy(p.lerp(L[i][3], w)); return; } b.quaternion.copy(m.quaternion).multiply(q.slerp(L[i][2], w)); b.position.copy(p.lerp(L[i][3], w)).applyQuaternion(m.quaternion).add(m.position); }); A.root.updateMatrixWorld(true); };
 const AD = {
   krak(t) { terperosok(t); const u = t - .12; kepul([LX, .47, LZ], u, 9, .24, -.30, .22); LAPI.color.copy(C('#FFE2B8')); LAPI.position.set(-.30, .16, .50); LAPI.intensity = .9; if (u > 0) for (let i = 0; i < 22; i++) { const v = u - .03 * hash(i), y = .50 - .2 * v - 4.9 * v * v; if (v > 0 && y > .02) SPR.push([LX + (hash(i * 3) - .5) * (.3 + 1.1 * v), y, LZ + (hash(i * 7) - .5) * (.2 + .9 * v)], .02 + .03 * hash(i), .02 + .03 * hash(i * 2), '#7a4526', .95, 1); } if (t > .95) { G('dex', 'dex_kaget', .3 + t - .95, -4.45, -.45, HX, 'shock'); G('rico', 'rico_takut', .1, -4.75, .08, HX, 'shock'); G('tony', 'tony_kaget', .5 + t - .95, -4.4, .60, HX, 'takut'); } },
   kaget(t) { terperosok(t); G('rico', 'rico_tawa', .4 + (t - 1.55) * .4, 1.0, -1.9, -1.2, 'grin'); },

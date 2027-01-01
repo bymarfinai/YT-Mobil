@@ -36,6 +36,8 @@ Setiap `.glb` punya sumber `.forma` di `assets/forma/src/`. Generator benda sali
 | **Mobil Tony versi bongkar** (EP001 P4) | `mobil-sedan-87-bongkar`, `suspensi-belakang` | Disetujui user (30 Des 2026). Selalu dipasang bersama; sembunyikan `perlama` atau `perbaru` |
 | **Alat bongkar pasang** (EP001 P4) | `derek-mesin`, `gantungan-oven`, `rangka-bagasi`, `dongkrak-lantai`, `jackstand`, `mesin-las` | Disetujui user (30 Des 2026). Pose derek dan dongkrak: `poseDerek()`, `poseDongkrak()` di `tools/forma/kit-pizza-p4.mjs` |
 | **Alat genggam** (EP001 P4) | `genggam-gerinda`, `genggam-stang-las`, `genggam-topeng-las`, `genggam-kunci-momen`, `genggam-botol-semprot`, `genggam-meteran`, `genggam-per-lama`, `genggam-per-tebal` | Disetujui user (30 Des 2026). Titik pegang di `DATA` kit |
+| **Van panjang** (pengganti sedan) | `van-panjang-butut`, `van-panjang-bongkar`, `van-panjang-jadi` | Disetujui user (31 Des 2026). Kemudi di sisi kanan. Kode bantu: `motion/kit/van-bolt.js` |
+| **Studio baru (set tetap, bentuk C)** | `studio-bolt-2` (dalam), `studio-bolt-2-luar` (gedung dan halaman) | Disetujui user (31 Des 2026) |
 | Taksi (cadangan) | `kendaraan-taksi` | Bentuk sederhana tanpa tekstur dan kabin; dipakai sebelum mobil kelas A dibuat |
 | Mobil episode lain | `pikap`, `van` | Pikap: bak bisa dibuka; van: dua pintu bergerak |
 | Jam besar dinding | `jam-dinding-selam-43` | Jarum bergerak: `r_jarumjam_batang`, `r_jarummenit_batang`, `r_jarumdetik_batang` |
@@ -80,9 +82,28 @@ Satu cetakan ber-rig (`assets/tokoh/infantri-tripo.glb`), lalu pakaian, rambut, 
 | `tony` | Tony, tamu EP001 | Kemeja merah lengan pendek, celana hitam |
 | `marv` | Marv, vendor suku cadang | Setelan hijau toska bergaris, topi fedora jerami, kumis perak |
 
+**Versi berwajah hidup, dipakai untuk semua video baru** (`engine/tokoh-baru.js`): `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` (disetujui 31 Des 2026), `tony-baru` (disetujui 30 Des 2026). Cara pakai: `motion/PANDUAN.md` §7.
+
 Montir latar bisa diambil dari stok `buruh` dan `mekanik` dengan warna lain. Pratinjau: `node tools/tokoh/pratinjau.cjs out.png '[["rico","cheer"]]'`.
 
-## Gerak (`assets/gerak/tripo/`, 181 klip)
+## Gerak kru Bolt by Midnight (41 gerak, **pakai ini dulu**)
+
+Semua disetujui user (1 Jan 2027). Gambar: [`qa/pustaka/gerak-kru.jpg`](../qa/pustaka/gerak-kru.jpg). Daftar: `python3 motion/tools/gerak-kru.py --daftar [tokoh]` atau `motion/PUSTAKA-GERAK.md`.
+
+| Tokoh | Klip |
+|---|---|
+| Rico | `rico_atas`, `rico_bicara`, `rico_pinggang`, `rico_takut`, `rico_tawa`, `rico_pikir`, `rico_tunjuk` |
+| Lou | `lou_kaget`, `lou_tepuk`, `lou_geleng`, `lou_geleng_lurus`, `lou_takut`, `lou_pikir`, `lou_atas`, `lou_duduk_tepi`, `lou_duduk_ringan`, `lou_terperosok`, `lou_sabun`, `lou_tutup_atap` |
+| Dex | `dex_kaget`, `dex_pinggang`, `dex_atas`, `dex_lompat_uji`, `dex_baut`, `dex_gerinda`, `dex_las`, `dex_ganti_per`, `dex_selang`, `dex_kenop`, `dex_aba`, `dex_tutup_atap` |
+| Tony | `tony_setir`, `tony_angkat`, `tony_kaget`, `tony_sorak`, `tony_takut`, `tony_pikir`, `tony_menang` |
+| Marv | `marv_angkat`, `marv_pikir`, `marv_atas` |
+
+- **Cara pakai:** di `tentara.json` tulis namanya saja, `"lou": {"resep": "lou-baru", "klip": ["diam", "lou_tepuk"]}`. Setelannya diisi sendiri dari `motion/pustaka/gerak-kru.json` waktu episode dirakit.
+- **Sendi puntir** (`motion/kit/sendi.js`): kulit lengan yang tidak terperas. Wajib untuk tokoh `*-baru`: penanda kit `sendi` tepat sesudah kit `tentara`.
+- **Kamera panggul dan sambungan gerak** (`motion/kit/kru.js`): `panggul()`, `tulangLokal()`, `pudar()`.
+- Klip ini diluruskan untuk badan tokoh yang namanya disebut. Dipakai tokoh lain: salin setelannya dengan nama baru, lalu periksa dengan `tools/tripo/cek-sendi/`.
+
+## Gerak (`assets/gerak/tripo/`)
 
 Semua gerak Tripo dari YT-Perang sudah disalin, juga 17 gerak dasar (`assets/gerak/v3/`) dan 62 gerak bersenjata (`assets/gerak/senjata.json`). Galeri: `node tools/tripo/galeri-tripo.mjs`, lalu buka `dist/gerak-tripo.html`. Yang paling cocok untuk acara ini:
 

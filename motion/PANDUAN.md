@@ -259,6 +259,7 @@ Yang **bukan** penyebabnya: potongan cepat, banyak muka dekat, kamera yang selal
 - Senyum bertahan waktu bicara (raut dengan `smile` > 0,3); raut lain tidak berubah.
 - Di `tentara.json` tulis `"resep": "tony-baru"`; `panggang-tokoh.cjs` memanggil pemanggangnya sendiri. Daftar resep dan rautnya di `engine/tokoh-baru.js`. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` memakai rangka dan gerak yang sama (disetujui 31 Des 2026, belum dites di video utuh); tinggi yang dipakai saat uji: Rico 1,76, Lou 1,84, Dex 1,76, Marv 1,80. Contoh semua 46 gerak: `motion/episodes/uji-empat-baru/tentara.json`.
 - Pasang kit `tokoh-baru.js` sesudah kit `tentara.js`, lalu ganti `tentara('tony', …)` dengan `tokohBaru('tony', …)`. Panggilan dan nama raut lama tetap jalan. Tambahannya: `raut` campuran, `mata`, `medan: true` untuk jalan di tanah tidak rata.
+- **Lengan tidak boleh terpuntir** (user, 1 Jan 2027): pasang kit `sendi` tepat sesudah kit `tentara`, dan pakai klip dari **rak gerak kru** dulu (`docs/PUSTAKA.md`, `qa/pustaka/gerak-kru.jpg`); cukup tulis namanya di `tentara.json`. Klip stok mentah (`scared_01`, `berpikir`, `lihat_atas`, …) di badan tokoh ini membuat lengan terperas. Setelan baru diperiksa `tools/tripo/cek-sendi/`. `ep-rakit.py` memberi PERINGATAN kalau kit `sendi` lupa dipasang.
 - Barang di `bawa` belum ikut digambar; pasang barangnya di adegan dengan `pegang()`.
 
 **Tahan sekejap waktu benturan:** kit `hentak.js`, boleh untuk semua video. Pakai di 1–3 benturan terpenting saja.

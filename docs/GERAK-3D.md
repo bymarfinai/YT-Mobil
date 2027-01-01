@@ -377,7 +377,7 @@ Resep `tools/tripo/racik/wajar.js`. Lengan dicari komputer supaya semua sendinya
 
 **Sudah dipasang ke `014-lima-masalah` (1 Jan 2027, permintaan user).** Contoh pakainya ada di `scene.ed` dan `tentara.json` episode itu. Yang ikut berubah: lembar atap mulai dari 2,42, pijakan rendah di jendela (kenop), sembilan kamera bergeser sedikit.
 
-**Rencana user: semua ini nanti jadi pustaka.** Belum dikerjakan; yang perlu: klip `puntir` jadi nama umum, dan `/*@KIT sendi*/` jadi bawaan.
+**Sudah jadi pustaka (1 Jan 2027, permintaan user "semua assetnya masukin pustaka").** Rak gerak: `motion/pustaka/gerak-kru.json`, diisi ke `tentara.json` oleh `motion/tools/gerak-kru.py`. Kit: `sendi`, `kru`. Lembar gambar dibuat `tools/tripo/lembar-kru.cjs`. Gerak baru yang disetujui ditambahkan ke rak itu, lalu `node motion/tools/ukur-gerak.cjs`, `python3 motion/tools/pustaka-gerak.py`, `node katalog/katalog.cjs`.
 
 | Klip | Detik klip | Letak di adegan | Catatan |
 |---|---|---|---|
@@ -402,7 +402,7 @@ Resep `tools/tripo/racik/wajar.js`. Lengan dicari komputer supaya semua sendinya
 - Detik 15,35: Tony berganti `santai` ke `takut` tanpa sambungan, jadi tangannya mendadak muncul. Sekarang dipudarkan 0,4 dtk dengan `tulangLokal`/`pudar`.
 - Detik 72,1: `marv_angkat` dijalankan `.62 + n * .55` supaya tangannya tidak naik dalam 0,1 dtk.
 
-**Kulit lengan dengan sendi puntir** (`motion/kit/sendi.js`): **disetujui user 1 Jan 2027**. Dinyalakan per episode dengan satu baris `/*@KIT sendi*/` sesudah `/*@KIT tentara*/`; tanpa baris itu kulit lama dipakai dan episode lain tidak berubah.
+**Kulit lengan dengan sendi puntir** (`motion/kit/sendi.js`): **disetujui user 1 Jan 2027**. Standar untuk video baru: satu baris `/*@KIT sendi*/` sesudah `/*@KIT tentara*/`. Episode lama tanpa baris itu tetap memakai kulit lama, tidak berubah.
 
 Hasil uji di salinan, 2.539 frame: `tools/tripo/cek-sendi/` (sendi, puntiran) 0 pelanggaran untuk Rico, Lou, Dex, dan Marv. Tony tersisa di dua tempat: sorak (putaran bahu kanan +24°, lengannya hampir tegak lurus ke atas; di gambar wajar) dan `tony_setir` yang sudah disetujui (kaki di bawah setir +7…+19°, tidak terlihat; pergelangan 0,1 dtk waktu meraih setir). uji-racik 13/13; uji-gerak lulus kecuali `lou_terperosok` (kakinya memang menembus lubang lantai); cek-tembus NEMBUS 0. Belum dibetulkan: lengan baju Lou yang menggantung waktu lengannya terangkat (bawaan model).
 

@@ -10,6 +10,7 @@ Cara kerja aset disalin dari YT-Perang (`AGENTS.md` dan `tools/forma/PANDUAN-ASE
 | Naskah episode | `episodes/<nnn>-<nama>/naskah.md` |
 | **Membuat video** (satu Part = satu video = satu sesi) | `motion/PANDUAN.md`, satu-satunya panduan; bahan tiap video di `episodes/<NNN>-…/LEMBAR.md` |
 | Bahan yang sudah ada (benda, tokoh, gerak, bunyi) | `docs/PUSTAKA.md` |
+| Gerak kru (41 gerak, pakai dulu) | `qa/pustaka/gerak-kru.jpg`, `python3 motion/tools/gerak-kru.py --daftar` |
 | Cara bikin aset, langkah demi langkah | `docs/PANDUAN-ASET.md` (ringkas) dan `tools/forma/PANDUAN-ASET.md` (salinan YT-Perang, detail) |
 | Aset satu episode: daftar, cek, titik adegan | `qa/eps<nnn>/ASET-<nnn>.md` dan `qa/eps<nnn>/lembar.jpg` |
 
@@ -62,7 +63,7 @@ Disalin dari jalur motion YT-Perang (29 Des 2026), aturannya di `motion/PANDUAN.
 
 ## 5. Tokoh
 
-Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (**disetujui pemilik repo 29 Des 2026**), `marv` (**disetujui 30 Des 2026**); jangan ubah tampilannya. Tony berwajah hidup: kunci `tony-baru` di `engine/tokoh-baru.js` (**disetujui 30 Des 2026**), cara pakainya di `motion/PANDUAN.md` §7. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` **disetujui 31 Des 2026**, cara pakainya sama (pembuatnya `tools/tokoh-baru/`); jangan ubah tampilannya. Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
+Resep di `engine/tokoh-acara.js`: `rico`, `lou`, `dex`, `tony` (**disetujui pemilik repo 29 Des 2026**), `marv` (**disetujui 30 Des 2026**); jangan ubah tampilannya. Tony berwajah hidup: kunci `tony-baru` di `engine/tokoh-baru.js` (**disetujui 30 Des 2026**), cara pakainya di `motion/PANDUAN.md` §7. `rico-baru`, `lou-baru`, `dex-baru`, `marv-baru` **disetujui 31 Des 2026**, cara pakainya sama (pembuatnya `tools/tokoh-baru/`); jangan ubah tampilannya. Video baru dengan tokoh `*-baru` wajib memakai kit `sendi` dan rak gerak kru (`motion/pustaka/gerak-kru.json`, **disetujui 1 Jan 2027**; jangan ubah geraknya). Tokoh baru di luar cetakan butuh kredit Tripo: tanya dulu.
 
 ## 6. Status per episode
 
