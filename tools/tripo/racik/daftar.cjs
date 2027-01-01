@@ -4,6 +4,7 @@ const r = (f, fn, o = {}, bahan = [], info) => [f, '__racik.' + fn, o, bahan, in
 const Pk = (k, f, ok = true) => (nama, catatan) => ({ k, nama, catatan: catatan + ' Racikan tanpa kredit (racik/' + f + '), ' + (ok ? 'disetujui user (' + (ok === true ? '27 Des 2026' : ok) + ').' : 'belum disetujui user.') });   // ok: kelompok 1–7 disetujui 27 Des 2026
 const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sosial', 'dua.js'), PB = Pk('benda', 'benda.js'), PK = Pk('kendaraan', 'kendaraan.js'), PN = Pk('ngobrol', 'ngobrol.js'), PJ = Pk('kerja', 'kerja.js'), P8 = Pk('naskah', 'tolong.js');
 const PM = Pk('naskah', 'hidup.js', false);
+const PW = Pk('naskah', 'wajar.js', false);
 const PH = Pk('naskah', 'hidup.js', '31 Des 2026');
 const PG = Pk('naskah', 'bengkel.js', '30 Des 2026'), G9 = (fn, nama, c, o = {}, b = []) => r('bengkel.js', fn, o, b, PG(nama, c));   // kelompok 9: bengkel (Bolt by Midnight 014), disetujui user 30 Des 2026
 module.exports = {
@@ -116,12 +117,24 @@ module.exports = {
   bengong: G9('bengong', 'bengong', 'Bahu jatuh, lengan menggantung, kepala miring pelan. Berulang 4 dtk.'),
   // kelompok 10: gerak badan penuh Lou dan Dex (014), diracik langsung di badan tokohnya; disetujui user 31 Des 2026
   // reaksi Lou (31 Des 2026): MENUNGGU penilaian user
+  dex_baut: r('wajar.js', 'dexBaut', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('mengencangkan baut setengah berlutut (Dex)', 'Satu lutut di lantai, menarik kunci momen ke atas dengan punggung ikut, tangan kiri di lutut depan. Satu tarikan 0,6 dtk.')),
+  dex_gerinda: r('wajar.js', 'dexGerinda', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('menggerinda atap dari bangku (Dex)', 'Kaki lebar dan diam, berat badan pindah mengikuti garis potong. Tangan kanan di badan gerinda, tangan kiri di gagang samping.')),
+  dex_las: r('wajar.js', 'dexLas', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('mengelas lantai sambil berlutut (Dex)', 'Duduk di tumit belakang, condong ke titik las. Stang di tangan kanan, topeng di depan muka (jejak topeng ada di benda klip).')),
+  dex_ganti_per: r('wajar.js', 'dexGantiPer', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('mengganti per roda (Dex)', 'Menarik per lama, memasukkan per baru, lalu menekan naf. Detik klip = detik adegan − 36,9.')),
+  dex_selang: r('wajar.js', 'dexSelang', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('memasang selang gas (Dex)', 'Tangan kiri menahan selang, tangan kanan memutar mur. Detik klip = detik adegan − 65,9.')),
+  dex_kenop: r('wajar.js', 'dexKenop', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('memutar kenop lewat jendela (Dex)', 'Condong dari pinggul, bahu kanan maju, tangan kiri di bingkai. Kenop diputar di 0,82–1,03 dtk.')),
+  dex_aba: r('wajar.js', 'dexAba', { badan: 'dex-baru', pakai: ['hidup.js'] }, [], PW('memberi aba-aba turun lalu kaget (Dex)', 'Dua telapak menekan udara, tersentak di 1,95 dtk, lalu lega. Kaki diam.')),
+  dex_tutup_atap: r('wajar.js', 'tutupAtap', { badan: 'dex-baru', pakai: ['hidup.js'], siapa: 'dex' }, [], PW('menaruh lembar atap (Dex)', 'Memegang tepi lembar dari bangku, menurunkan, menekan dua kali.')),
+  lou_sabun: r('wajar.js', 'louSabun', { badan: 'lou-baru', pakai: ['hidup.js'] }, [], PW('menyemprot air sabun (Lou)', 'Berlutut, menyemprot di 0,12 dan 0,40 dtk, mengamati dekat, lalu menoleh puas dan mengangguk.')),
+  lou_tutup_atap: r('wajar.js', 'tutupAtap', { badan: 'lou-baru', pakai: ['hidup.js'], siapa: 'lou' }, [], PW('menaruh lembar atap (Lou)', 'Pasangan dex_tutup_atap di sisi seberang.')),
+  lou_terperosok: r('wajar.js', 'louTerperosok', { badan: 'lou-baru', pakai: ['hidup.js'] }, [], PW('terperosok ke lantai van (Lou)', 'Kaki kanan menembus lantai di 0,08–0,20 dtk, pinggul jatuh dan memantul, tangan terlempar, menangkap lutut, lalu dua telapak terbuka.')),
   lou_kaget: r('hidup.js', 'louReaksi', { badan: 'lou-baru', jenis: 'kaget' }, [], PM('kaget sampai mundur (Lou)', 'Badan tersentak ke belakang, bahu naik, tangan terlempar ke depan perut, lalu membuka: tiga ratus?!')),
   lou_tepuk: r('hidup.js', 'louReaksi', { badan: 'lou-baru', jenis: 'tepuk' }, [], PM('bertepuk tangan mantap (Lou)', 'Telapak bertemu di depan dada tiap 0,42 dtk mulai 0,30; berat badan berpindah kiri dan kanan.')),
   lou_geleng: r('hidup.js', 'louReaksi', { badan: 'lou-baru', jenis: 'geleng' }, [], PM('menghela napas lalu menggeleng (Lou)', 'Menarik napas, bahu jatuh, lalu menggeleng berat dengan badan ikut.')),
-  lou_duduk_ringan: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru', sag: .0045, r: 7, f: 15, paha: .012, dur: 5.2 }, [], PM('duduk di tepi van yang sudah kuat (Lou)', 'Sama dengan lou_duduk_tepi, tetapi van nyaris tidak turun. Menyentuh tepi di 2,55 dtk.')),
+  lou_duduk_ringan: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru', sag: .0045, r: 7, f: 15, paha: .012, dur: 5.2, lembut: .06 }, [], PM('duduk di tepi van yang sudah kuat (Lou)', 'Sama dengan lou_duduk_tepi, tetapi van nyaris tidak turun. Menyentuh tepi di 2,55 dtk.')),
   // tahap 2: disetujui user 31 Des 2026
   tony_setir: r('hidup.js', 'tonySetir', { badan: 'tony-baru', k: 1.012 }, [], PH('di belakang setir van (Tony)', 'Duduk di jok sempit, menoleh ke oven, memutar kunci dua kali, melirik ke samping, lalu lunglai. Kunci diputar di 2,85 dan 3,55 dtk.')),
   dex_lompat_uji: r('hidup.js', 'dexLompatUji', { badan: 'dex-baru' }, [], PH('dua lompatan menguji lantai (Dex)', 'Ancang-ancang, dua lompatan di tempat (melayang 0,46 dtk, titik berat mengikuti gravitasi), lutut meredam, lalu berdiri puas berkacak pinggang. Mendarat di 1,41 dan 2,11 dtk.')),
+  lou_duduk_tepi_halus: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru', lembut: .06 }, [], PW('duduk di tepi lantai van, siku halus (Lou)', 'Sama persis dengan lou_duduk_tepi, hanya siku kirinya tidak menyentak 6 derajat di 2,3 dan 2,8 dtk.')),
   lou_duduk_tepi: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru' }, [], PH('duduk di tepi lantai van (Lou)', 'Berdiri membelakangi tepi, melirik, mencari tepi dengan tangan, ambles berat, van turun 15 cm dan memantul, lalu duduk santai. Menyentuh tepi di 2,55 dtk.')),
 };

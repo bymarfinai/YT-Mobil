@@ -53,7 +53,7 @@ window.__racik = window.__racik || {};
       const fT = V(g * .12, K.mix(-1, -.62, tekan), K.mix(-.15, .75, tekan)), nT = V(g * .15, K.mix(.25, 1, tekan), K.mix(1, .7, tekan)), dp = lt.clone().sub(up).normalize();
       const fB = s === 'Left' ? V(g * .12, -1, K.mix(.12, -.30, K.sst(.6, 1.2, t))) : V(g * .1, K.mix(-1, -.45, K.sst(.7, 1.3, t) * (1 - K.sst(1.7, 2.05, t))), K.mix(.12, 1, K.sst(.7, 1.3, t) * (1 - K.sst(1.7, 2.05, t)))), nB = V(g * 1, .1, .35), fP = dp.clone().add(V(-g * .38, -.22, 0)), nP = V(g * .25, 0, 0).addScaledVector(V(0, 1, .0).addScaledVector(dp, -dp.y).normalize(), 1);
       const w = wp > 0 ? 1 : wt, f = wp > 0 ? arah(K, s === 'Right' ? fB : fT, fP, wp) : arah(K, fB, fT, wt), n = wp > 0 ? arah(K, s === 'Right' ? nB : nT, nP, wp) : arah(K, nB, nT, wt), sk = V(g * (s === 'Left' ? K.mix(.75, .45, w) : K.mix(.75, .7, w)), -.35, K.mix(-.55, s === 'Left' ? -.25 : -.9, w * (1 - wp)));
-      (K.pg = K.pg || {})[s] = w; const d = K.tangan(s, P, { siku: sk, q: K.arahTangan(s, f, n) }); if (d > kr[0] && (wt > .98 || wp > .98)) kr = [d, t, s]; gulung(K, s); jari(K, s, K.mix(K.mix(.28, .34, wt), .26, wp), .15); } };
+      (K.pg = K.pg || {})[s] = w; const d = K.tangan(s, P, { siku: sk, q: K.arahTangan(s, f, n), lembut: o.lembut }); if (d > kr[0] && (wt > .98 || wp > .98)) kr = [d, t, s]; gulung(K, s); jari(K, s, K.mix(K.mix(.28, .34, wt), .26, wp), .15); } };
     const rk = K.rekam(DUR, (t, turun) => { let y = t < KENA ? HY(t)[0] : bibir(t) + (y0 - LIP), s = 0; const nap = .004 * Math.sin(t * 1.9);
       s = pasang(t, y); if (t >= KENA - .12) for (let u = 0; u < 4; u++) { const lo = K.terendah(reP, P => P.z < van(V(0, LIP, ZL), t).z + .004 && P.z > ZL - .14 && Math.abs(P.x) < .3), hd = bibir(t) + .002; if (t < KENA ? lo >= hd : Math.abs(lo - hd) < .0015) break; y += hd - lo; s = pasang(t, y); }
       K.putar('Spine2', [1, 0, 0], -nap * 3); tangan(t); if (t < 2.05 && Math.round(t * 30) % 6 === 0) { const c = berat(K, 1.35); cb.push([+t.toFixed(1), +(c.z * 100).toFixed(1)]); }
@@ -158,4 +158,5 @@ window.__racik = window.__racik || {};
         const e = K.tangan(s, P, { siku: sk, q: K.arahTangan(s, f, n) }); if (w) (K.pg = K.pg || {})[s] = w; if (e > kr[0]) kr = [e, t, s]; gulung(K, s); jari(K, s, cr, ib); }
       return si; }, J === 'tepuk' ? { tepuk: Array.from({ length: 8 }, (_, i) => +(P0 + PR * i).toFixed(2)) } : {});
     rk.catat = 'lengan ' + lt.toFixed(3) + ' · kurang ' + (kr[0] * 100).toFixed(1) + ' cm @' + kr[1].toFixed(2) + kr[2]; return rk; };
+  window.__hidup = { siap, sg, S2, jari, gulung, berat, dada, kepala, arah };   // dipakai resep lain (wajar.js)
 })();
