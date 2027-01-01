@@ -51,4 +51,4 @@
 - Yang berubah: klip di `tentara.json`, letak orang, sembilan kamera bergeser sedikit, pijakan rendah di jendela (kenop), lembar atap mulai dari 2,42, kit `sendi` dinyalakan di `scene.ed`. Dialog, efek suara, dan aset tidak diubah. Daftar klip: `docs/GERAK-3D.md` Kelompok 10 dan 11.
 - Cek: gerbang GAGAL 0, LEMAH 2 (24 mirip adegan sebelumnya; 31 cuma lampu dasbor yang berubah). 2.539 frame identik dengan salinan uji yang disetujui. Batas sendi: bersih kecuali Tony (sorak, bahu kanan +24°; pergelangan sekejap di 76,3 dan 81,3; kaki di bawah setir, tidak terlihat).
 - Pratinjau privat baru: https://claude.ai/artifact/Ue6Uj2rFCBVP3gsf6usiAY, **menunggu penilaian user**. Versi sebelumnya tetap di tautan lama untuk dibandingkan.
-- Belum digabung ke `claude/video-011-pizza-p1`.
+- Digabung ke `main` 1 Jan 2027 atas permintaan user, bersama isi `claude/video-011-pizza-p1`. Lanjutkan dari `main`.
