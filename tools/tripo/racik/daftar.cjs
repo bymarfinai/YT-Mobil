@@ -6,6 +6,7 @@ const P = Pk('lokomosi', 'pindah.js'), PD = Pk('diam', 'duduk.js'), PS = Pk('sos
 const PM = Pk('naskah', 'hidup.js', '1 Jan 2027');
 const PW = Pk('naskah', 'wajar.js', '1 Jan 2027');
 const PH = Pk('naskah', 'hidup.js', '31 Des 2026');
+const PK21 = Pk('naskah', 'sunken.js', false);
 const PG = Pk('naskah', 'bengkel.js', '30 Des 2026'), G9 = (fn, nama, c, o = {}, b = []) => r('bengkel.js', fn, o, b, PG(nama, c));   // kelompok 9: bengkel (Bolt by Midnight 014), disetujui user 30 Des 2026
 module.exports = {
   jalan_mundur: r('pindah.js', 'mundur', {}, [], P('jalan mundur', 'Melangkah mundur 32 cm per langkah, bola kaki mendarat dulu, lengan berayun kecil. Berulang di tempat, laju di `laju`.')),
@@ -137,4 +138,13 @@ module.exports = {
   dex_lompat_uji: r('hidup.js', 'dexLompatUji', { badan: 'dex-baru' }, [], PH('dua lompatan menguji lantai (Dex)', 'Ancang-ancang, dua lompatan di tempat (melayang 0,46 dtk, titik berat mengikuti gravitasi), lutut meredam, lalu berdiri puas berkacak pinggang. Mendarat di 1,41 dan 2,11 dtk.')),
   lou_duduk_tepi_halus: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru', lembut: .06 }, [], PW('duduk di tepi lantai van, siku halus (Lou)', 'Sama persis dengan lou_duduk_tepi, hanya siku kirinya tidak menyentak 6 derajat di 2,3 dan 2,8 dtk.')),
   lou_duduk_tepi: r('hidup.js', 'louDudukTepi', { badan: 'lou-baru' }, [], PH('duduk di tepi lantai van (Lou)', 'Berdiri membelakangi tepi, melirik, mencari tepi dengan tangan, ambles berat, van turun 15 cm dan memantul, lalu duduk santai. Menyentuh tepi di 2,55 dtk.')),
+  // 021 The Sunken Car Part 1
+  dex_semprot: r('sunken.js', 'dexSemprot', { badan: 'dex-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('menyemprot dengan tongkat tekanan tinggi (Dex)', 'Berulang 4 dtk. Kuda-kuda lebar, sapuan dari pinggang. Jejak = tongkat.')),
+  lou_lap_pelat: r('sunken.js', 'louLapPelat', { badan: 'lou-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('berlutut mengelap pelat (Lou)', 'Telapak menyapu pelat 0,35-2,0 dtk, berhenti, kepala mundur pelan.')),
+  lou_tarik_kunci: r('sunken.js', 'louTarikKunci', { badan: 'lou-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('menarik kunci kalung dari balik kerah (Lou)', 'Masih berlutut; meraih kerah 0,75, menarik 1,0-1,7 dtk, lalu memandanginya. Jejak = titik gantungan kunci.')),
+  lou_memalu: r('sunken.js', 'louMemalu', { badan: 'lou-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('memalu spatbor lalu rangka (Lou)', 'Kena 1 di 0,90 (tembus), kena 2 di 2,70 dtk (TING), lalu mengangkat kepala. Jejak = palu.')),
+  marv_foto: r('sunken.js', 'marvFoto', { badan: 'marv-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('mengeluarkan foto dari balik jas (Marv)', 'Foto keluar 0,74-1,28, menunjuk 2,15-3,35, telapak terbuka 4,0-5,2 dtk. Jejak = foto.')),
+  dex_kapur: r('sunken.js', 'dexKapur', { badan: 'dex-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('menggaris kapur di rangka (Dex)', 'Garis 1,0-1,75 dan 2,2-3,0 dtk, lalu menoleh ke kiri. Jejak = kapur.')),
+  lou_tangan_rangka: r('sunken.js', 'louTanganRangka', { badan: 'lou-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('menaruh tangan di atas garis kapur (Lou)', 'Tangan mendarat di 1,0, menepuk pelan di 1,87 dtk.')),
+  lou_pandang_kunci: r('sunken.js', 'louPandangKunci', { badan: 'lou-baru', pakai: ['hidup.js', 'wajar.js'] }, [], PK21('memandang kunci di telapak tangan (Lou)', 'Menatap penonton, turun ke kunci 2,4-3,3 dtk, lalu diam. Jejak = kunci.')),
 };

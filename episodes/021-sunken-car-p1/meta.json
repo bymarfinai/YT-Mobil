@@ -1,0 +1,13 @@
+{
+  "no": 21,
+  "slug": "021-sunken-car-p1",
+  "episode": 2,
+  "part": 1,
+  "title": "The Sunken Car · Part 1",
+  "lang": "en",
+  "status": "production",
+  "voice": "ElevenLabs, satu suara per tokoh (motion/suara-tokoh.json)",
+  "vo_pending": false,
+  "note": "Naskah: episodes/002-sunken-car/naskah.md. Aset: qa/eps002/ASET-002.md.",
+  "fix": {}
+}

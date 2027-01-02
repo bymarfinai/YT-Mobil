@@ -406,6 +406,20 @@ Resep `tools/tripo/racik/wajar.js`. Lengan dicari komputer supaya semua sendinya
 
 Hasil uji di salinan, 2.539 frame: `tools/tripo/cek-sendi/` (sendi, puntiran) 0 pelanggaran untuk Rico, Lou, Dex, dan Marv. Tony tersisa di dua tempat: sorak (putaran bahu kanan +24°, lengannya hampir tegak lurus ke atas; di gambar wajar) dan `tony_setir` yang sudah disetujui (kaki di bawah setir +7…+19°, tidak terlihat; pergelangan 0,1 dtk waktu meraih setir). uji-racik 13/13; uji-gerak lulus kecuali `lou_terperosok` (kakinya memang menembus lubang lantai); cek-tembus NEMBUS 0. Belum dibetulkan: lengan baju Lou yang menggantung waktu lengannya terangkat (bawaan model).
 
+### Kelompok 12: gerak The Sunken Car (021), **menunggu penilaian user**
+Resep `tools/tripo/racik/sunken.js`, tanpa kredit. Semua lengan di dalam batas `BT`; `uji-racik` dan `uji-gerak` lulus 8/8 (2 Jan 2027). Letak ditulis dalam sumbu mobil (+z = hidung mobil); Lou berskala 1,0455.
+
+| Klip | Panjang | Letak terhadap mobil (x · z · ry) | Kejadian |
+|---|---|---|---|
+| `dex_semprot` | 4 dtk, berulang | bebas | sapuan dari pinggang; jejak = tongkat |
+| `lou_lap_pelat` | 4 | −0,10 · −2,58 · 0 | usapan 0,35–2,0 |
+| `lou_tarik_kunci` | 4,2 | −0,10 · −2,58 · 0 | kerah 0,75, menarik 1,0–1,7; jejak = gantungan |
+| `lou_memalu` | 4,4 | −1,24 · 0,15 · 0,95 | kena 0,90 (tembus) dan 2,70 (TING); jejak = palu |
+| `marv_foto` | 7,6 | bebas | foto keluar 0,74–1,28, menunjuk 2,15–3,35; jejak = foto |
+| `dex_kapur` | 5,2 | −1,05 · 0,30 · 1,2 | garis 1,0–1,75 dan 2,2–3,0; jejak = kapur |
+| `lou_tangan_rangka` | 4 | −1,05 · 0,85 · 2,4 | mendarat 1,0, menepuk 1,87 |
+| `lou_pandang_kunci` | 7 | bebas | mata turun 2,4–3,3; jejak = kunci |
+
 ## Urutan per frame
 ```js
 const GL = YTGerakLapis, R = GL.rig(THREE, model);

@@ -65,7 +65,7 @@ window.__racik = window.__racik || {};
     let lo = zk - l2 - .25, hi = zk - .02; const Q = z0 => { const f = K.tapak(s, x + sg(s) * (o.lebar ?? 0), z0, yaw); return K.putarBola(s, f.p, yaw, a, f.a); }; const KN = K.V(x, yk, zk); for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (Q(m).distanceTo(KN) > l2) lo = m; else hi = m; } const p = Q((lo + hi) / 2); return { p, yaw, a, j: 0, KN, l1 }; };
   /* tinggi pinggul supaya lutut belakang tetap di lantai: paha s dari soket ke KN */
   const pinggulLutut = (K, s, KN, z, yaw, pitch, roll) => { let lo = .2, hi = .9; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; K.pinggul([K._px || 0, m, z], yaw, pitch, roll); if (K.P(s + 'UpLeg').distanceTo(KN) > K.panjang[s][0]) hi = m; else lo = m; } return (lo + hi) / 2; };
-  window.__wajar = { ruang, rakit, cari, ukur, harga, jariGagang, rongga, lututLantai, pinggulLutut, tuju };
+  window.__wajar = { ruang, rakit, cari, ukur, harga, jariGagang, rongga, lututLantai, pinggulLutut, tuju, bantu: () => ({ tegak, alatDunia, LUTUT, mix3 }) };
 
   /* 1. Dex mengencangkan baut (014, detik 59,75). Berlutut satu kaki, badan condong ke gagang, menarik kunci momen ke atas dengan pinggul dan punggung ikut; tangan kiri bertumpu di lutut depan. */
   RK.dexBaut = o => { const K = siap(), V = K.V, DUR = .7, L = { x: o.x ?? -2.20, y: .4937, z: o.z ?? .165, ry: o.ry ?? 2.6 }, k = ruang(K, L);
