@@ -1,0 +1,158 @@
+[
+ {
+  "siapa": "rico",
+  "mulai": 1.2,
+  "selesai": 4.726,
+  "teks": "Twenty years. At the bottom of a lake."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 6.4,
+  "selesai": 8.125,
+  "teks": "You want us to fix THAT?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 8.6,
+  "selesai": 10.393,
+  "teks": "I want it out of my shop."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 11.6,
+  "selesai": 12.704,
+  "teks": "What IS it?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 13.2,
+  "selesai": 14.119,
+  "teks": "Scrap."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 17.0,
+  "selesai": 18.249,
+  "teks": "...RED scrap!"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 19.4,
+  "selesai": 20.212,
+  "teks": "...Wait."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 21.8,
+  "selesai": 24.809,
+  "teks": "Lou. Why does it say BIG LOU?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 26.4,
+  "selesai": 29.174,
+  "teks": "It's mine. Somebody stole it."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 29.6,
+  "selesai": 31.267,
+  "teks": "You had a SPORTS CAR?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 31.617,
+  "selesai": 32.7,
+  "teks": "For one day."
+ },
+ {
+  "siapa": "rico",
+  "mulai": 35.4,
+  "selesai": 36.998,
+  "teks": "So what can we save?"
+ },
+ {
+  "siapa": "dex",
+  "mulai": 37.4,
+  "selesai": 38.05,
+  "teks": "Engine?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 39.4,
+  "selesai": 40.381,
+  "teks": "Soup."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 40.8,
+  "selesai": 41.649,
+  "teks": "Gearbox?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 42.6,
+  "selesai": 43.611,
+  "teks": "Stuck."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 44.2,
+  "selesai": 45.29,
+  "teks": "Wires?"
+ },
+ {
+  "siapa": "dex",
+  "mulai": 46.6,
+  "selesai": 48.211,
+  "teks": "...Seats?"
+ },
+ {
+  "siapa": "lou",
+  "mulai": 48.561,
+  "selesai": 49.787,
+  "teks": "That's a plant."
+ },
+ {
+  "siapa": "marv",
+  "mulai": 50.6,
+  "selesai": 53.093,
+  "teks": "Two hundred bucks. As scrap."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 57.0,
+  "selesai": 59.339,
+  "teks": "Frame's good. Not for sale."
+ },
+ {
+  "siapa": "marv",
+  "mulai": 60.2,
+  "selesai": 67.507,
+  "teks": "Then you need the original engine. There's one left. It's dead. And it's sold at midnight."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 67.857,
+  "selesai": 72.88,
+  "teks": "Or a new engine. Starts every time. But we cut the frame."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 73.23,
+  "selesai": 75.064,
+  "teks": "Then it's not my car anymore."
+ },
+ {
+  "siapa": "dex",
+  "mulai": 75.414,
+  "selesai": 78.539,
+  "teks": "Lou... it's been dead for twenty years."
+ },
+ {
+  "siapa": "lou",
+  "mulai": 80.0,
+  "selesai": 81.101,
+  "teks": "...What would you do?"
+ }
+]

@@ -1,6 +1,6 @@
 # 021 · Suara
 
-Rencana rekam ElevenLabs `eleven_v4`, satu kali per kalimat: 26 rekaman, 1001 huruf termasuk arahan nada. **Belum direkam: menunggu izin kredit dari user.** Kata harus sama dengan `dialog.txt`; yang di dalam [ ] = arahan nada, tidak diucapkan.
+2 Jan 2027. ElevenLabs `eleven_v4`, izin user 2 Jan 2027 (maks 1.300 huruf). Terpakai 1.001 huruf termasuk arahan nada, 26 rekaman, satu kali per kalimat, tanpa ulangan. `voice.mp3` 81,4 detik, 117 kata; kata dicek dengan Whisper: lengkap. **Menunggu penilaian user.** Rakit ulang: `~/kokoro/v/bin/python motion/tools/dialog-gratis.py 021-sunken-car-p1 --fonem "frame's=F R EY M Z"`. Kata harus sama dengan `dialog.txt`; yang di dalam [ ] = arahan nada, tidak diucapkan.
 
 | No | Siapa | Teks rekam |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Aset 021: The Sunken Car, Part 1 (2 Jan 2027)
 
-Status: **menunggu penilaian pemilik repo**. Lembar: `lembar.jpg` (susunan `lembar.json`). Generator: `tools/forma/kit-sunken.mjs`.
+Status: **disetujui pemilik repo (2 Jan 2027)**; jangan ubah tampilannya. Lembar: `lembar.jpg` (susunan `lembar.json`). Generator: `tools/forma/kit-sunken.mjs`.
 
 | Adegan | Kunci | Bagian bergerak / catatan |
 |---|---|---|

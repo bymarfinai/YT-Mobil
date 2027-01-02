@@ -1,27 +1,27 @@
 # 021 "The Sunken Car", Part 1. Disalin dari episodes/002-sunken-car/naskah.md (disetujui 2 Jan 2027). Detik = rencana, boleh bergeser.
 1.2 RICO: Twenty years. At the bottom of a lake.
-6.6 DEX: You want us to fix THAT?
-9.0 LOU: I want it out of my shop.
-12.2 RICO: What IS it?
-14.0 LOU: Scrap.
-17.2 DEX: ...RED scrap!
-20.4 LOU: ...Wait.
-22.4 RICO: Lou. Why does it say BIG LOU?
-27.0 LOU: It's mine. Somebody stole it.
-30.2 DEX: You had a SPORTS CAR?
-32.4 LOU: For one day.
-34.2 RICO: So what can we save?
-36.0 DEX: Engine?
-36.9 LOU: Soup.
-38.0 DEX: Gearbox?
-38.9 LOU: Stuck.
-39.8 DEX: Wires?
-41.6 DEX: ...Seats?
-42.6 LOU: That's a plant.
-44.4 MARV: Two hundred bucks. As scrap.
-50.0 LOU: Frame's good. Not for sale.
-53.4 MARV: Then you need the original engine. There's one left. It's dead. And it's sold at midnight.
-60.4 DEX: Or a new engine. Starts every time. But we cut the frame.
-64.4 LOU: Then it's not my car anymore.
-66.4 DEX: Lou... it's been dead for twenty years.
-70.5 LOU: ...What would you do?
+6.4 DEX: You want us to fix THAT?
+8.6 LOU: I want it out of my shop.
+11.6 RICO: What IS it?
+13.2 LOU: Scrap.
+17.0 DEX: ...RED scrap!
+19.4 LOU: ...Wait.
+21.8 RICO: Lou. Why does it say BIG LOU?
+26.4 LOU: It's mine. Somebody stole it.
+29.6 DEX: You had a SPORTS CAR?
+31.6 LOU: For one day.
+35.4 RICO: So what can we save?
+37.4 DEX: Engine?
+39.4 LOU: Soup.
+40.8 DEX: Gearbox?
+42.6 LOU: Stuck.
+44.2 DEX: Wires?
+46.6 DEX: ...Seats?
+48.4 LOU: That's a plant.
+50.6 MARV: Two hundred bucks. As scrap.
+57.0 LOU: Frame's good. Not for sale.
+60.2 MARV: Then you need the original engine. There's one left. It's dead. And it's sold at midnight.
+67.6 DEX: Or a new engine. Starts every time. But we cut the frame.
+72.8 LOU: Then it's not my car anymore.
+75.0 DEX: Lou... it's been dead for twenty years.
+80.0 LOU: ...What would you do?
