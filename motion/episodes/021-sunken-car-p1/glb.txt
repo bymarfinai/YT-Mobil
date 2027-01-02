@@ -1,0 +1,14 @@
+studio-bolt-2
+panggung-roda @512
+gerai-marv @512
+ruang-cat @512
+mobil-sport-karatan
+mobil-sport-lumpur
+derek-danau
+kait-danau @1024
+mesin-semprot @512
+genggam-tongkat-semprot
+genggam-kunci-mobil-tua
+genggam-foto-mesin
+genggam-kapur
+genggam-palu

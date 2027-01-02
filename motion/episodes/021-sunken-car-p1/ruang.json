@@ -1,0 +1,356 @@
+{
+ "orang": {
+  "rico": {
+   "tinggi": 1.76
+  },
+  "lou": {
+   "tinggi": 1.84
+  },
+  "dex": {
+   "tinggi": 1.76
+  },
+  "marv": {
+   "tinggi": 1.8
+  }
+ },
+ "adegan": [
+  {
+   "ad": "3 bruk",
+   "orang": "dex",
+   "gerak": "bengong",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-lumpur",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    1.35,
+    2.35
+   ],
+   "hadap": 206,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "4 usir",
+   "orang": "lou",
+   "gerak": "lipat",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-lumpur",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    -0.25,
+    2.55
+   ],
+   "hadap": 6,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "5 intip",
+   "orang": "rico",
+   "gerak": "rico_pikir",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-lumpur",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    -0.2,
+    1.62
+   ],
+   "hadap": 180,
+   "tetap": true,
+   "lantai": 0,
+   "turun": 0.22,
+   "tekuk": 0.62
+  },
+  {
+   "ad": "6 rongsok",
+   "orang": "lou",
+   "gerak": "jalan",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-lumpur",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    0.2,
+    2.3
+   ],
+   "hadap": 35.5,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "11 usap",
+   "orang": "lou",
+   "gerak": "lou_lap_pelat",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    -2.58,
+    0.1
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "13 kunci",
+   "orang": "lou",
+   "gerak": "lou_tarik_kunci",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    -2.84,
+    0.1
+   ],
+   "hadap": 90,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "15 mesin",
+   "orang": "rico",
+   "gerak": "rico_pikir",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    2.98,
+    -0.52
+   ],
+   "hadap": -81,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "15 mesin",
+   "orang": "lou",
+   "gerak": "lipat",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    3.2,
+    0.14
+   ],
+   "hadap": -90,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "15 mesin",
+   "orang": "dex",
+   "gerak": "santai",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    2.98,
+    0.76
+   ],
+   "hadap": -101,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "20 dompet",
+   "orang": "marv",
+   "gerak": "diam",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    1.45,
+    2.7
+   ],
+   "hadap": 18,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "21 palu",
+   "orang": "lou",
+   "gerak": "lou_memalu",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    0.15,
+    1.24
+   ],
+   "hadap": 144.4,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "23 foto",
+   "orang": "marv",
+   "gerak": "marv_foto",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    1.45,
+    2.7
+   ],
+   "hadap": 18,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "25 kapur",
+   "orang": "dex",
+   "gerak": "dex_kapur",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    0.3,
+    1.05
+   ],
+   "hadap": 158.8,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "26 tutup",
+   "orang": "lou",
+   "gerak": "lou_tangan_rangka",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    0.85,
+    1.05
+   ],
+   "hadap": 227.5,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "28 sepi",
+   "orang": "lou",
+   "gerak": "lou_pandang_kunci",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    2.75,
+    1.75
+   ],
+   "hadap": 71.6,
+   "tetap": true,
+   "lantai": 0
+  },
+  {
+   "ad": "29 pilih",
+   "orang": "lou",
+   "gerak": "lou_pandang_kunci",
+   "tempat": [
+    {
+     "kunci": "mobil-sport-karatan",
+     "x": 0,
+     "y": 0.012,
+     "z": 0,
+     "ry": 90
+    }
+   ],
+   "dekat": [
+    2.9,
+    1.95
+   ],
+   "hadap": -134,
+   "tetap": true,
+   "lantai": 0
+  }
+ ]
+}

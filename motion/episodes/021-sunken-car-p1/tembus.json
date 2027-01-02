@@ -1,0 +1,110 @@
+[
+ {
+  "kunci": "girboks|perut|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 17,
+  "adegan": "girboks",
+  "bagian": "perut+betis+lengan bawah",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ },
+ {
+  "kunci": "kabel|perut|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 18,
+  "adegan": "kabel",
+  "bagian": "perut",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ },
+ {
+  "kunci": "pilih|lengan bawah|aset < genggam-kunci-mobil-tua|tripo:lou_pandang_kunci",
+  "no": 29,
+  "adegan": "pilih",
+  "bagian": "lengan bawah",
+  "benda": "aset < genggam-kunci-mobil-tua",
+  "gerak": "tripo:lou_pandang_kunci",
+  "besar": true
+ },
+ {
+  "kunci": "mati|lengan atas|aset < mobil-sport-karatan|tripo:lou_tangan_rangka",
+  "no": 27,
+  "adegan": "mati",
+  "bagian": "lengan atas",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:lou_tangan_rangka",
+  "besar": true
+ },
+ {
+  "kunci": "tutup|lengan atas|aset < mobil-sport-karatan|tripo:lou_tangan_rangka",
+  "no": 26,
+  "adegan": "tutup",
+  "bagian": "lengan atas",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:lou_tangan_rangka",
+  "besar": true
+ },
+ {
+  "kunci": "usap|barang di tangan (Head)|aset < mobil-sport-lumpur|tripo:lou_lap_pelat",
+  "no": 11,
+  "adegan": "usap",
+  "bagian": "barang di tangan (Head)",
+  "benda": "aset < mobil-sport-lumpur",
+  "gerak": "tripo:lou_lap_pelat",
+  "besar": false
+ },
+ {
+  "kunci": "usap|batok kepala|aset < mobil-sport-lumpur|tripo:lou_lap_pelat",
+  "no": 11,
+  "adegan": "usap",
+  "bagian": "batok kepala",
+  "benda": "aset < mobil-sport-lumpur",
+  "gerak": "tripo:lou_lap_pelat",
+  "besar": true
+ },
+ {
+  "kunci": "girboks|betis|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 17,
+  "adegan": "girboks",
+  "bagian": "betis",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ },
+ {
+  "kunci": "jok|betis|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 19,
+  "adegan": "jok",
+  "bagian": "betis",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ },
+ {
+  "kunci": "girboks|paha|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 17,
+  "adegan": "girboks",
+  "bagian": "paha+betis",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ },
+ {
+  "kunci": "jok|paha|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 19,
+  "adegan": "jok",
+  "bagian": "paha",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ },
+ {
+  "kunci": "kabel|paha|aset < mobil-sport-karatan|tripo:tony_setir",
+  "no": 18,
+  "adegan": "kabel",
+  "bagian": "paha",
+  "benda": "aset < mobil-sport-karatan",
+  "gerak": "tripo:tony_setir",
+  "besar": true
+ }
+]

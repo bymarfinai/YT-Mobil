@@ -25,13 +25,13 @@ Draf 1, 2 Jan 2027. Waktu dari `giliran.json` (+0,4 dtk di layar). Naskah, aset 
 | 13 | ✓ Lou: For one day. | dekat | kunci tua keluar dari balik baju Lou | tangan masuk kerah, kunci terangkat berkilau | 1,7 | setinggi kunci, muka Lou di belakangnya | kunci di tangan kanan | rahasia → kunci terlihat | kunci menggantung | wawancara | - |
 | 14 | ✓ — | luas | mobil sport merah terlihat utuh | lumpur terakhir luruh, kamera naik memutar | 2,1 | melayang dari hidung mobil ke atas serong | tidak ada | gumpalan → mobil sport merah | seluruh mobil merah | drone | - |
 | 15 | ✓ Rico: So what can we save? Dex: Engine? | dari dalam | kap terbuka, tiga muka menengok ke mesin | gelap, kap naik, cahaya masuk, tiga muka | 2,9 | di ruang mesin, menengadah | Dex menahan kap | kap tertutup → mesin terlihat | tiga muka di bingkai kap | baru: dari dalam ruang mesin waktu kap naik | - |
-| 16 | ✓ Lou: Soup. | benda ke lensa | lumpur meluap dari lubang oli | tutup dibuka, gelembung, lumpur mengalir ke lensa | 2,4 | di samping tutup oli | tutup oli di tangan Dex | ENGINE dicoret | lumpur mengalir di blok mesin | bendaKeLensa | - |
-| 17 | ✓ Dex: Gearbox? Lou: Stuck. | dari mata | tuas gigi tidak mau bergerak | tangan menarik tuas, mobil ikut goyang, tuas diam | 3,2 | dari mata Dex di jok | tangan di tuas gigi | GEARBOX dicoret | tangan di tuas | mataPelaku | - |
-| 18 | ✓ Dex: Wires? (KREK) | gerak alat | kabel patah di tangan Dex | ditarik, menegang, patah, tersisa sepotong | 2,5 | menempel di kabel | seikat kabel | WIRES dicoret | kabel putus | aksiMenempel | - |
-| 19 | ✓ Dex: ...Seats? Lou: That's a plant. | lewat daun | muka Dex dan Lou di balik tanaman air di jok | daun memenuhi lensa, tersibak, dua muka | 3,9 | rebah di jok, di balik tanaman | tangan Dex menyibak daun | SEATS dicoret, tinggal FRAME | tanaman di jok, dua muka | lewatCelah | - |
-| 20 | ✓ Marv: Two hundred bucks. As scrap. | benda ke lensa | dua lembar uang disodorkan ke lensa | dompet terbuka, uang maju memenuhi layar | 3,0 | di depan uang, muka Marv di belakangnya | uang di tangan kanan | mobil Lou → ditawar sebagai rongsok | uang hijau di depan muka Marv | bendaKeLensa | - |
+| 16 | ✓ Lou: Soup. | benda ke lensa | lumpur meluap dari lubang oli | tutup dibuka, gelembung, lumpur mengalir ke lensa | 2,4 | di samping tutup oli | tutup oli di tangan Dex | ENGINE ada harapan → dicoret | lumpur mengalir di blok mesin | bendaKeLensa | - |
+| 17 | ✓ Dex: Gearbox? Lou: Stuck. | dari mata | tuas gigi tidak mau bergerak | tangan menarik tuas, mobil ikut goyang, tuas diam | 3,2 | dari mata Dex di jok | tangan di tuas gigi | GEARBOX ada harapan → dicoret | tangan di tuas | mataPelaku | - |
+| 18 | ✓ Dex: Wires? (KREK) | gerak alat | kabel patah di tangan Dex | ditarik, menegang, patah, tersisa sepotong | 2,5 | menempel di kabel | seikat kabel | WIRES ada harapan → dicoret | kabel putus | aksiMenempel | - |
+| 19 | ✓ Dex: ...Seats? Lou: That's a plant. | lewat daun | muka Dex dan Lou di balik tanaman air di jok | daun memenuhi lensa, tersibak, dua muka | 3,9 | rebah di jok, di balik tanaman | tangan Dex menyibak daun | SEATS ada harapan → dicoret, tinggal FRAME | tanaman di jok, dua muka | lewatCelah | - |
+| 20 | ✓ Marv: Two hundred bucks. As scrap. | benda ke lensa | dua lembar uang disodorkan ke lensa | dompet terbuka, uang maju memenuhi layar | 3,0 | di depan uang, muka Marv di belakangnya | uang di tangan kanan | mobil Lou → ditawar sebagai rongsok | uang hijau di depan muka Marv | baru: uang disodorkan ke lensa, mukanya di belakang uang | - |
 | 21 | ✓ (KRES) (TING) | dari dalam bodi | kepala palu menembus spatbor ke arah lensa, lalu rangka berdenting | gelap, KRES, palu dan cahaya masuk; kru menahan napas; TING dalam gerak lambat | 3,7 | di balik spatbor, menghadap keluar | palu di tangan kanan Lou | spatbor utuh → bolong; rangka belum tahu → padat | palu menembus, percik di rangka | baru: dari balik spatbor, palu menembus ke lensa | - |
-| 22 | ✓ Lou: Frame's good. Not for sale. | muka | senyum pertama Lou | kepala terangkat, tersenyum ke Marv | 3,1 | lensa di lantai, di samping rangka | palu | FRAME dicentang | Lou tersenyum | lensaTanah | - |
+| 22 | ✓ Lou: Frame's good. Not for sale. | muka | senyum pertama Lou | kepala terangkat, tersenyum ke Marv | 3,1 | lensa di lantai, di samping rangka | palu | FRAME belum pasti → dicentang | Lou tersenyum | lensaTanah | - |
 | 23 | ✓ Marv: Then you need the original engine. There's one left. | benda tunggal | foto mesin tua | foto memenuhi layar, mundur sampai muka Marv | 4,7 | di depan foto, lalu mundur | foto di tangan kanan | tidak ada harapan → satu mesin tersisa | gambar mesin | mundurUngkap | - |
 | 24 | ✓ Marv: It's dead. And it's sold at midnight. | jam | Lou memandang jam besar 23:00 | mata Lou naik, kamera naik ke jam | 3,1 | naik lurus dari kepala Lou ke jam | tidak ada | ada waktu → sisa satu jam | jam dinding 23:00 | naikLurus | - |
 | 25 | ✓ Dex: Or a new engine. Starts every time. But we cut the frame. | dekat | kapur menggaris rangka | ujung kapur turun, garis putih memanjang | 5,2 | sejajar rangka, kapur di depan lensa | kapur di tangan kanan Dex | rangka polos → ada garis potong | garis kapur putih | baru: sejajar rangka, kapur datang ke lensa | - |
@@ -44,32 +44,32 @@ Draf 1, 2 Jan 2027. Waktu dari `giliran.json` (+0,4 dtk di layar). Naskah, aset 
 
 | Orang | Adegan | Gerak | Tempat | Yang dipegang / di dekatnya |
 |---|---|---|---|---|
-| rico | 1 | - | - | - |
+| - | 1 | - | - | - |
 | rico | 2 | rico_tunjuk | luas: tepi danau | - |
-| dex | 3 | dex_kaget | luas: studio-bolt-2 | bercak lumpur |
-| lou | 4 | tripo:fold_arms | luas: studio-bolt-2 | - |
+| dex | 3 | bengong | luas: studio-bolt-2 | bercak lumpur |
+| lou | 4 | lipat | luas: studio-bolt-2 | - |
 | rico | 5 | rico_pikir | luas: samping mobil | lubang jendela |
-| lou | 6 | tripo:walk | luas: studio-bolt-2 | - |
-| dex | 7 | tripo:dex_semprot | luas: samping mobil | tongkat semprot |
-| dex | 8 | tripo:dex_semprot | luas: samping mobil | tongkat semprot |
-| lou | 9 | tripo:standing_relax | luas: studio-bolt-2 | - |
+| lou | 6 | jalan | luas: studio-bolt-2 | - |
+| dex | 7 | dex_semprot | luas: samping mobil | tongkat semprot |
+| dex | 8 | dex_semprot | luas: samping mobil | tongkat semprot |
+| lou | 9 | santai | luas: studio-bolt-2 | - |
 | rico | 10 | rico_tunjuk | luas: belakang mobil | - |
-| lou | 11 | tripo:lou_lap_pelat | luas: belakang mobil | pelat |
-| dex | 12 | dex_kaget | luas: studio-bolt-2 | - |
-| lou | 13 | tripo:lou_tarik_kunci | luas: belakang mobil | kunci |
-| lou | 14 | tripo:standing_relax | luas: studio-bolt-2 | - |
-| dex | 15 | dex_atas | luas: depan mobil | kap |
-| dex | 16 | raih | luas: depan mobil | tutup oli |
-| dex | 17 | raih | luas: samping pintu | tuas gigi |
-| dex | 18 | raih | luas: depan mobil | kabel |
-| dex | 19 | raih | luas: samping pintu | tanaman |
-| marv | 20 | tripo:idle + pegang | luas: studio-bolt-2 | dompet, uang |
-| lou | 21 | tripo:lou_memalu | luas: samping mobil | palu |
-| lou | 22 | tripo:lou_memalu | luas: samping mobil | palu |
-| marv | 23 | tripo:marv_foto | luas: studio-bolt-2 | foto |
-| lou | 24 | lou_atas | luas: studio-bolt-2 | - |
-| dex | 25 | tripo:dex_kapur | luas: samping mobil | kapur |
-| lou | 26 | tripo:lou_tangan_rangka | luas: samping mobil | rangka |
-| dex | 27 | tripo:dex_kapur | luas: samping mobil | kapur |
-| lou | 28 | tripo:lou_pandang_kunci | luas: depan mobil | kunci |
-| lou | 29 | tripo:lou_pandang_kunci | luas: depan mobil | kunci |
+| lou | 11 | lou_lap_pelat | luas: belakang mobil | pelat |
+| dex | 12 | bengong | luas: studio-bolt-2 | - |
+| lou | 13 | lou_tarik_kunci | luas: belakang mobil | kunci |
+| lou | 14 | santai | luas: studio-bolt-2 | - |
+| dex | 15 | santai | luas: depan mobil | kap |
+| dex | 16 | santai | luas: depan mobil | tutup oli |
+| dex | 17 | duduk | luas: samping pintu | tuas gigi |
+| dex | 18 | duduk | luas: depan mobil | kabel |
+| dex | 19 | duduk | luas: samping pintu | tanaman |
+| marv | 20 | diam | luas: studio-bolt-2 | dompet, uang |
+| lou | 21 | lou_memalu | luas: samping mobil | palu |
+| lou | 22 | lou_memalu | luas: samping mobil | palu |
+| marv | 23 | marv_foto | luas: studio-bolt-2 | foto |
+| lou | 24 | santai | luas: studio-bolt-2 | - |
+| dex | 25 | dex_kapur | luas: samping mobil | kapur |
+| lou | 26 | lou_tangan_rangka | luas: samping mobil | rangka |
+| dex | 27 | dex_kapur | luas: samping mobil | kapur |
+| lou | 28 | lou_pandang_kunci | luas: depan mobil | kunci |
+| lou | 29 | lou_pandang_kunci | luas: depan mobil | kunci |

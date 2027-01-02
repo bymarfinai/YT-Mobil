@@ -1,0 +1,357 @@
+{
+ "_": "021: empat tokoh baru, rak gerak kru, dan delapan gerak baru Kelompok 12. Tanpa kredit.",
+ "raut": [
+  "neutral",
+  "happy",
+  "stern",
+  "grin",
+  "worried",
+  "shock",
+  "sad",
+  "smirk",
+  "tegang",
+  "takut"
+ ],
+ "klip": {
+  "diam": [
+   "tripo:idle",
+   0,
+   6,
+   "neutral"
+  ],
+  "lipat": [
+   "tripo:fold_arms",
+   0,
+   0,
+   "neutral"
+  ],
+  "santai": [
+   "tripo:standing_relax",
+   0,
+   0,
+   "neutral"
+  ],
+  "kaget": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "neutral"
+  ],
+  "bengong": [
+   "tripo:bengong",
+   0,
+   0,
+   "shock"
+  ],
+  "jalan": [
+   "tripo:walk",
+   0,
+   0,
+   "neutral"
+  ],
+  "duduk": [
+   "tripo:tony_setir",
+   0,
+   0,
+   "stern",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_semprot": [
+   "tripo:dex_semprot",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_lap_pelat": [
+   "tripo:lou_lap_pelat",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_tarik_kunci": [
+   "tripo:lou_tarik_kunci",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_memalu": [
+   "tripo:lou_memalu",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "marv_foto": [
+   "tripo:marv_foto",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "dex_kapur": [
+   "tripo:dex_kapur",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_tangan_rangka": [
+   "tripo:lou_tangan_rangka",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "lou_pandang_kunci": [
+   "tripo:lou_pandang_kunci",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "tahan": true
+   }
+  ],
+  "rico_tunjuk": [
+   "tripo:menunjuk_arah",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "sambung": [
+      [
+       2.42,
+       0.4
+      ]
+     ]
+    }
+   }
+  ],
+  "rico_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_tawa": [
+   "tripo:laugh_01",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_bicara": [
+   "tripo:bicara_tangan",
+   0,
+   4,
+   "happy",
+   0,
+   {
+    "puntir": {
+     "bawah": 30
+    }
+   }
+  ],
+  "rico_takut": [
+   "tripo:scared_01",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "rico_pinggang": [
+   "tripo:wait",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "siku": 1.6,
+     "ayun": 70,
+     "sisa": 34
+    }
+   }
+  ],
+  "lou_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "lou_geleng_lurus": [
+   "tripo:menggeleng",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "lou_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "dex_kaget": [
+   "tripo:kaget_semburan",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "dex_atas": [
+   "tripo:lihat_atas",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ],
+  "dex_pinggang": [
+   "tripo:wait",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": {
+     "siku": 1.6,
+     "ayun": 70,
+     "sisa": 34
+    }
+   }
+  ],
+  "marv_pikir": [
+   "tripo:berpikir",
+   0,
+   0,
+   "neutral",
+   0,
+   {
+    "puntir": 1
+   }
+  ]
+ },
+ "orang": {
+  "rico": {
+   "resep": "rico-baru",
+   "klip": [
+    "diam",
+    "santai",
+    "bengong",
+    "rico_tunjuk",
+    "rico_pikir",
+    "rico_tawa",
+    "rico_atas",
+    "rico_bicara",
+    "rico_takut",
+    "rico_pinggang"
+   ]
+  },
+  "lou": {
+   "resep": "lou-baru",
+   "klip": [
+    "diam",
+    "santai",
+    "lipat",
+    "jalan",
+    "lou_atas",
+    "lou_lap_pelat",
+    "lou_tarik_kunci",
+    "lou_memalu",
+    "lou_tangan_rangka",
+    "lou_pandang_kunci",
+    "lou_geleng_lurus",
+    "lou_pikir"
+   ]
+  },
+  "dex": {
+   "resep": "dex-baru",
+   "klip": [
+    "diam",
+    "santai",
+    "bengong",
+    "duduk",
+    "dex_kaget",
+    "dex_atas",
+    "dex_pinggang",
+    "dex_semprot",
+    "dex_kapur"
+   ]
+  },
+  "marv": {
+   "resep": "marv-baru",
+   "klip": [
+    "diam",
+    "santai",
+    "marv_foto",
+    "marv_pikir"
+   ]
+  }
+ }
+}
