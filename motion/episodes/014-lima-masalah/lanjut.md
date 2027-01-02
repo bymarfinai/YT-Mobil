@@ -50,5 +50,10 @@
 - User menyetujui semua gerak baru Rico, Lou, Dex, Tony, Marv, dan sendi puntir ("Setuju semua"), lalu: "ini nnti akan jd pustaka sih tp srg terapkan dl ke eps ini". Dipasang di sini dulu, lalu masuk pustaka di hari yang sama ("semua assetnya masukin pustaka"): `docs/PUSTAKA.md`. Adegan ini sekarang memakai kit `kru` untuk `panggul()` dan `pudar()`; 10 potret sama persis dengan sebelumnya.
 - Yang berubah: klip di `tentara.json`, letak orang, sembilan kamera bergeser sedikit, pijakan rendah di jendela (kenop), lembar atap mulai dari 2,42, kit `sendi` dinyalakan di `scene.ed`. Dialog, efek suara, dan aset tidak diubah. Daftar klip: `docs/GERAK-3D.md` Kelompok 10 dan 11.
 - Cek: gerbang GAGAL 0, LEMAH 2 (24 mirip adegan sebelumnya; 31 cuma lampu dasbor yang berubah). 2.539 frame identik dengan salinan uji yang disetujui. Batas sendi: bersih kecuali Tony (sorak, bahu kanan +24°; pergelangan sekejap di 76,3 dan 81,3; kaki di bawah setir, tidak terlihat).
-- Pratinjau privat baru: https://claude.ai/artifact/Ue6Uj2rFCBVP3gsf6usiAY, **menunggu penilaian user**. Versi sebelumnya tetap di tautan lama untuk dibandingkan.
+- Pratinjau privat baru: https://claude.ai/artifact/Ue6Uj2rFCBVP3gsf6usiAY. Versi sebelumnya tetap di tautan lama untuk dibandingkan.
 - Digabung ke `main` 1 Jan 2027 atas permintaan user, bersama isi `claude/video-011-pizza-p1`. Lanjutkan dari `main`.
+
+## Penilaian user (2 Jan 2027): video oke, disimpan dulu
+- "yaa menurut gua video nya udh okk sih tapi tuh yaa masih perlu di revine lagi naskahnya. tapi yauda simpen dulu aja"
+- Jadi gerak, kamera, dan gambarnya dikunci. Yang terbuka cuma naskah; user belum menyebut bagian mana. Tanya dulu sebelum mengubah apa pun.
+- Naskah berubah = dialog direkam ulang (kredit ElevenLabs, izin user dulu) dan waktu adegan yang kena bergeser, jadi adegan itu dipotret dan diperiksa ulang.
