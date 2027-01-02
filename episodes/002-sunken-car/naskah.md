@@ -1,6 +1,6 @@
 # Bolt by Midnight · Episode 002: "The Sunken Car" · Part 1
 
-2 Jan 2027. **Status: draf 2, menunggu penilaian user.** Dasarnya naskah user hasil diskusi dengan ChatGPT, lalu diperbaiki dari masukan ChatGPT atas draf 1 yang dikirim user. Draf 1 ada di riwayat git. Dialog bahasa Inggris. Tokoh, mobil, dan harga karangan.
+2 Jan 2027. **Status: draf 2 disetujui user 2 Jan 2027 ("Setuju draf 2").** Bagian "Lanjutannya" masih usulan. Dasarnya naskah user hasil diskusi dengan ChatGPT, lalu diperbaiki dari masukan ChatGPT atas draf 1 yang dikirim user. Draf 1 ada di riwayat git. Dialog bahasa Inggris. Tokoh, mobil, dan harga karangan.
 
 **Tujuan Part 1:** cari tahu apa yang masih bisa diselamatkan dari mobil ini.
 **Taruhan:** mobil itu milik Lou. Dicuri 20 tahun lalu, sesudah ia pakai satu hari saja.
