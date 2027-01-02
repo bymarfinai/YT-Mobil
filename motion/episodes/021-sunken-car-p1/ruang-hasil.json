@@ -1,6 +1,6 @@
 {
  "skala": 1,
- "sidik": "4523bad303f8dd85a8fb7563c5abe70c4b00289b7c2947ae12b85008f3f60966",
+ "sidik": "686dc31c5fc6d44b89e1e78fee39bb8e160c4a7c717b40385ab0dda20a1a6408",
  "adegan": [
   {
    "ad": "3 bruk",
@@ -35,7 +35,7 @@
   {
    "ad": "5 intip",
    "orang": "rico",
-   "gerak": "rico_pikir",
+   "gerak": "bengong",
    "ok": true,
    "tetap": true,
    "x": -0.2,
@@ -95,7 +95,7 @@
   {
    "ad": "15 mesin",
    "orang": "rico",
-   "gerak": "rico_pikir",
+   "gerak": "rico_pinggang",
    "ok": true,
    "tetap": true,
    "x": 2.98,

@@ -35,7 +35,7 @@ Draf 1, 2 Jan 2027. Waktu dari `giliran.json` (+0,4 dtk di layar). Naskah, aset 
 | 23 | ✓ Marv: Then you need the original engine. There's one left. | benda tunggal | foto mesin tua | foto memenuhi layar, mundur sampai muka Marv | 4,7 | di depan foto, lalu mundur | foto di tangan kanan | tidak ada harapan → satu mesin tersisa | gambar mesin | mundurUngkap | - |
 | 24 | ✓ Marv: It's dead. And it's sold at midnight. | jam | Lou memandang jam besar 23:00 | mata Lou naik, kamera naik ke jam | 3,1 | naik lurus dari kepala Lou ke jam | tidak ada | ada waktu → sisa satu jam | jam dinding 23:00 | naikLurus | - |
 | 25 | ✓ Dex: Or a new engine. Starts every time. But we cut the frame. | dekat | kapur menggaris rangka | ujung kapur turun, garis putih memanjang | 5,2 | sejajar rangka, kapur di depan lensa | kapur di tangan kanan Dex | rangka polos → ada garis potong | garis kapur putih | baru: sejajar rangka, kapur datang ke lensa | - |
-| 26 | ✓ Lou: Then it's not my car anymore. | tangan | tangan Lou menutup garis kapur | tangan turun, garis hilang di bawah telapak, kamera menyusur lengan ke mukanya | 2,2 | dari telapak menyusur ke muka | telapak kiri di rangka | garis terlihat → garis tertutup tangan | telapak di atas garis | susurLaras | - |
+| 26 | ✓ Lou: Then it's not my car anymore. | tangan | tangan Lou menutup garis kapur | tangan turun, garis hilang di bawah telapak, kamera menyusur lengan ke mukanya | 2,2 | dari telapak menyusur ke muka | telapak kiri di rangka | garis terlihat → garis tertutup tangan | telapak di atas garis | baru: dari garis kapur naik ke muka Lou | - |
 | 27 | ✓ Dex: Lou... it's been dead for twenty years. | muka | Dex bicara pelan | Dex menunduk, menatap Lou | 3,7 | dipanggul, pelan | kapur di tangan | Dex ragu → Dex jujur | muka Dex dan bahu Lou | panggulIkut | - |
 | 28 | ✓ Lou: ...What would you do? | luas lalu muka | Lou sendirian di depan mobilnya | lampu meredup, Lou menatap penonton | 2,6 | turun dari atas ke depan Lou | kunci di telapak | ramai → tinggal Lou dan mobil | Lou menatap lensa | drone | - |
 | 29 | ✓ — 1 KEEP IT ORIGINAL / 2 GIVE IT A NEW LIFE | benda tunggal | kunci tua di telapak tangan | mata turun ke kunci, mobil kabur di belakang, dua pilihan muncul | 4,6 | tepat di atas telapak | kunci di telapak kiri | pertanyaan → dua pilihan | kunci dan dua pilihan | baru: di atas telapak, mobil kabur di belakang | - |
@@ -48,7 +48,7 @@ Draf 1, 2 Jan 2027. Waktu dari `giliran.json` (+0,4 dtk di layar). Naskah, aset 
 | rico | 2 | rico_tunjuk | luas: tepi danau | - |
 | dex | 3 | bengong | luas: studio-bolt-2 | bercak lumpur |
 | lou | 4 | lipat | luas: studio-bolt-2 | - |
-| rico | 5 | rico_pikir | luas: samping mobil | lubang jendela |
+| rico | 5 | bengong | luas: samping mobil | lubang jendela |
 | lou | 6 | jalan | luas: studio-bolt-2 | - |
 | dex | 7 | dex_semprot | luas: samping mobil | tongkat semprot |
 | dex | 8 | dex_semprot | luas: samping mobil | tongkat semprot |

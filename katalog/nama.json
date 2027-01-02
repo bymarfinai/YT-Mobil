@@ -127,7 +127,14 @@
     "014:lou_terperosok": ["Lou terperosok, kaki menembus lantai", "jatuh jebol lantai bolong kejeblos"],
     "014:duduk": ["Duduk di jok memegang setir", "menyetir sopir duduk"],
     "014:tepi": ["Duduk di tepi lantai van, pose tetap", "duduk tepi van"],
-    "014:mengelas": ["Berlutut mengelas", "las besi bengkel percikan"]
+    "014:mengelas": ["Berlutut mengelas", "las besi bengkel percikan"],
+    "021:dex_semprot": ["Menyemprot air bertekanan, dua tangan", "cuci mobil semprot bengkel"],
+    "021:lou_lap_pelat": ["Jongkok mengelap pelat mobil", "usap lap bersihkan jongkok"],
+    "021:lou_tarik_kunci": ["Menarik kunci berantai dari balik baju", "kunci kalung kenangan"],
+    "021:lou_memalu": ["Mengayun palu ke rangka", "palu pukul besi bengkel"],
+    "021:marv_foto": ["Mengeluarkan foto dari jas dan memperlihatkannya", "foto jas tunjuk tawar"],
+    "021:dex_kapur": ["Jongkok menggaris dengan kapur", "kapur garis tandai potong"],
+    "021:lou_tangan_rangka": ["Meletakkan telapak di rangka mobil", "tangan rangka sayang mobil"]
   },
   "gerakKata": {
     "tripo:fire": "menembak tembak",
