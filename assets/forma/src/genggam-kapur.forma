@@ -1,0 +1,3 @@
+# Kit EP002 The Sunken Car — "genggam-kapur" (dibuat oleh tools/forma/kit-sunken.mjs; edit generatornya, bukan file ini)
+# lukis: {"px":512}
+batang = cyl(0.007,0.09,segs=6,axis=z) | move(0,0,-0.02) | bevel(sharp,0.0015) | mat("paper", color=(0.9529,0.9451,0.9176), roughness=0.95, metallic=0)

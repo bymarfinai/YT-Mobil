@@ -9,6 +9,7 @@
 //   --langit '#hex'    warna langit/latar            --tanah 0   tanpa bidang tanah pembanding (medan, laut, benda di bawah lantai)
 //   --laut <y>        bidang air biru setinggi y (pantai, kapal)
 //   --susun berkas.json   benda lain di sekitar benda utama (uji pasangan): [{"kunci":…,"di":[[x,y,z,putar°,skala],…],"pose":"id:sumbu:nilai,…","buka":1,"tanpa":["awalan simpul yang dilepas"]}];:[x,y,z,putar°] di baris berisi kunci utama memindahkan benda utama
+//   --hias 1         lukis juga tulisan/gambar hias (FORMA_HIAS) di benda utama
 //   --buka 1         sembunyikan part `buka` (tampilan potong)     --isi 0  tanpa berkas -dalam     --orang 0  tanpa tentara
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,7 +63,7 @@ const MIME = { '.js': 'text/javascript', '.json': 'application/json' };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   if (u === '/') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(HAL); }
-  if (u === '/kit.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(kit.slice(0, kit.indexOf('/* ============ [kit] HIAS FORMA'))); }
+  if (u === '/kit.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(+O.hias ? `var kanvasTexF=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};\n${kit}` : kit.slice(0, kit.indexOf('/* ============ [kit] HIAS FORMA'))); }
   const tp = O.timpa && u.startsWith('/assets/forma/') ? path.join(path.resolve(O.timpa), path.basename(u)) : '', p = tp && fs.existsSync(tp) ? tp : u === '/orang.json' ? ROOT + '/dist/gudang-aset/orang.json' : path.join(ROOT, u);
   if (!(p === tp || p.startsWith(ROOT)) || !fs.existsSync(p)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r);

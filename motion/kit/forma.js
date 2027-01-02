@@ -928,3 +928,24 @@ function hiasSuratPeringatan(isi, o) { const H0 = o.hias || {}, T = '#26282c', M
     hiasTeks(x, H0.cap || 'FINAL\nWARNING', 0, 4, 530, 104, p => `800 ${p}px '${F.s}', Arial, sans-serif`, {lh: .92}); x.restore(); ausKertas(x, W, H, 91, 2600); });
   hiasTempel(isi, {...O, eps: .0008, tex: cap}); }
 Object.assign(FORMA_HIAS, {'genggam-struk-kuning': hiasStrukSals, 'genggam-surat-peringatan': hiasSuratPeringatan});
+/* ===== 002 THE SUNKEN CAR: pelat BIG LOU dan foto mesin asli (dilukis, tanpa merek) ===== */
+function hiasPelatBigLou(isi, o) { const tex = HIAS_TEX(990, 360, (x, W, H) => { const F = HIAS_FONT(); x.clearRect(0, 0, W, H);
+    x.strokeStyle = '#1f3f6b'; x.lineWidth = 12; x.strokeRect(24, 24, W - 48, H - 48); x.fillStyle = '#1f3f6b';
+    hiasTeks(x, 'BIG LOU', W / 2, H / 2 + 8, W * .84, 230, p => `800 ${p}px '${F.s}', Arial, sans-serif`);
+    for (const sx of [110, W - 110]) { x.fillStyle = '#4a3a2c'; x.beginPath(); x.arc(sx, 56, 13, 0, 7); x.fill(); } ausKertas(x, W, H, 23, 1500); });
+  hiasTempel(isi, {kotak: [[-.2, .48, -2.25], [.2, .65, -2.12]], c: [0, .565, -2.156], arah: [0, 0, 1], jauh: 1, w: .315, h: .112, seg: [6, 4], eps: .0012, tex, kasar: .7}); }
+function hiasFotoMesin(isi, o) { const tex = HIAS_TEX(900, 675, (x, W, H) => { const r = rng(19); const kotak = (w, a, b, c, d) => { x.fillStyle = w; x.fillRect(a, b, c, d); };
+    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a2f24'); g.addColorStop(.7, '#6b5740'); g.addColorStop(1, '#4a3a2a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9; i++) kotak('rgba(20,14,10,.25)', i * 105, 0, 5, H * .72);   // dinding papan
+    kotak('#8a6a44', 0, 486, W, 52); kotak('#4d3823', 0, 538, W, 20); kotak('#5d4529', 90, 558, 46, 117); kotak('#5d4529', 764, 558, 46, 117);   // rak
+    for (const [a, b, w, h, c] of [[40, 400, 90, 86, '#7a3b2c'], [770, 372, 96, 114, '#55604e'], [60, 352, 60, 48, '#8b7a55']]) kotak(c, a, b, w, h);
+    x.fillStyle = 'rgba(0,0,0,.4)'; x.beginPath(); x.ellipse(450, 490, 300, 18, 0, 0, 7); x.fill();
+    kotak('#6e6a62', 220, 300, 430, 186); kotak('#57534c', 220, 420, 430, 66); kotak('#a04a2c', 236, 226, 398, 78);   // blok dan tutup klep oranye tua
+    for (let i = 0; i < 6; i++) { kotak('#c9bfa8', 262 + i * 62, 206, 26, 24); kotak('#4b4741', 256 + i * 62, 330, 36, 70); x.strokeStyle = '#2b2622'; x.lineWidth = 7; x.beginPath(); x.moveTo(275 + i * 62, 206); x.quadraticCurveTo(300 + i * 40, 130, 450, 168); x.stroke(); }
+    for (const [cx, cy, R] of [[690, 400, 74], [690, 268, 42]]) { x.fillStyle = '#4a463f'; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); x.fillStyle = '#8f8878'; x.beginPath(); x.arc(cx, cy, R * .45, 0, 7); x.fill(); } x.strokeStyle = '#231f1c'; x.lineWidth = 9; x.beginPath(); x.moveTo(764, 400); x.lineTo(732, 268); x.moveTo(616, 400); x.lineTo(648, 268); x.stroke();
+    x.fillStyle = 'rgba(214,196,160,.32)'; x.fillRect(220, 222, 430, 22);   // debu
+    x.strokeStyle = 'rgba(235,230,215,.35)'; x.lineWidth = 2; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(650, 250); x.lineTo(650 + 130 * Math.cos(-1.5 + i * .17), 250 + 130 * Math.sin(-1.5 + i * .17)); x.stroke(); }
+    for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(230,214,180,${r() * .16})`; x.fillRect(r() * W, r() * H, 2 + r() * 3, 2 + r() * 3); }
+    x.fillStyle = 'rgba(190,140,70,.16)'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(240,232,212,.75)'; x.lineWidth = 5; x.beginPath(); x.moveTo(600, 0); x.lineTo(560, 300); x.lineTo(590, H); x.stroke(); ausKertas(x, W, H, 5, 700); });
+  hiasTempel(isi, {kotak: [[-.12, -.04, -.05], [.12, .16, .05]], c: [0, .06, 0], arah: [0, 0, -1], jauh: 1, w: .18, h: .135, seg: [20, 16], eps: .0005, tex, kasar: .6}); }
+Object.assign(FORMA_HIAS, {'mobil-sport-karatan': hiasPelatBigLou, 'genggam-foto-mesin': hiasFotoMesin});

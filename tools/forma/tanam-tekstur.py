@@ -159,6 +159,11 @@ def p_rongsok(k):   # cat mobil tua (Bolt by Midnight): kusam terbakar matahari 
     for x0, y0, z0, rx, ry, rz, d in k.o.get('penyok', []):
         e = ((P[:, 0] - x0) / rx) ** 2 + ((P[:, 1] - y0) / ry) ** 2 + ((P[:, 2] - z0) / rz) ** 2; g = np.exp(-2.2 * e) * (1 + .35 * (n2 - .5)); pk = pk + d * g
         bar = halus(derau(np.stack([P[:, 0] * 8, P[:, 1] * 8, P[:, 2] * 140], 1), 509), .8, .9) * halus(g, .25, .6); w = campur(w, dp, bar * .8)
+    dn = k.o.get('danau', 0)   # bangkai dari dasar danau: endapan coklat-hijau di muka atas, lelehan lumpur, karat berbintik di mana-mana
+    if dn:
+        bt = halus(n2 * .5 + n3 * .3 + nd * .35, .60, .68) * dn; w = campur(w, kc, bt * .85); m = m * (1 - bt)
+        en = np.clip(atas * halus(nd * .55 + n2 * .45, .36, .58) * .75 + halus(n2, .5, .72) * .35 + (1 - atas) * halus(ll, .5, .75) * .5, 0, 1) * dn
+        w = campur(w, campur(hexa('#5c4a30') + 0 * P, hexa('#4d5230') + 0 * P, halus(nd, .45, .6)), en * .72); w = w * (1 - .12 * dn); r = np.clip(r + .3 * dn, 0, 1)
     return w, np.clip(r + .25 * kt, 0, 1), m * (1 - kt) * (1 - kel), h + kt * .0005 * n3 - kel * .00012 - pk
 def p_kulit(k):
     s = max(k.o.get('butir', .0022 * max(1, k.uk / .35)), 3.6 * k.tx); d1, d2, idn = sel(k.P / s, 51); gar = halus(d2 - d1, .02, .22)

@@ -1,0 +1,140 @@
+{
+ "judul": "Aset 021: The Sunken Car, Part 1",
+ "lajur": 3,
+ "isi": [
+  {
+   "nama": "Mobil Lou (karatan)",
+   "tag": "BARU",
+   "kunci": "mobil-sport-karatan",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ]
+  },
+  {
+   "nama": "Belakang: pelat BIG LOU",
+   "tag": "BARU",
+   "kunci": "mobil-sport-karatan",
+   "opsi": [
+    "--hias",
+    "1",
+    "--kamera",
+    "1.1,1.15,-4.1,0,.62,-2.0"
+   ]
+  },
+  {
+   "nama": "Kap, pintu, panel dibuka",
+   "tag": "BARU",
+   "kunci": "mobil-sport-karatan",
+   "opsi": [
+    "--pose",
+    "kap:x:-1.05,panell:py:-3,pintual:y:-1.1",
+    "--kamera",
+    "-2.6,1.6,2.6,-.2,.5,.6"
+   ]
+  },
+  {
+   "nama": "Masih dibungkus lumpur",
+   "tag": "BARU",
+   "kunci": "mobil-sport-lumpur",
+   "opsi": [
+    "--susun",
+    "qa/eps002/susun-lumpur.json",
+    "--lihat",
+    "d34"
+   ]
+  },
+  {
+   "nama": "Rangka di balik panel (TING!)",
+   "tag": "BARU",
+   "kunci": "mobil-sport-karatan",
+   "opsi": [
+    "--pose",
+    "panell:py:-3",
+    "--kamera",
+    "-1.9,.75,1.2,-.6,.42,.55"
+   ]
+  },
+  {
+   "nama": "Jok: \"That's a plant.\"",
+   "tag": "BARU",
+   "kunci": "mobil-sport-karatan",
+   "opsi": [
+    "--pose",
+    "pintual:y:-1.1",
+    "--kamera",
+    "-1.5,1.3,.5,.1,.6,-.3"
+   ]
+  },
+  {
+   "nama": "Derek mengangkat mobil",
+   "tag": "BARU",
+   "kunci": "derek-danau",
+   "opsi": [
+    "--susun",
+    "qa/eps002/susun-angkat.json",
+    "--kamera",
+    "-15,5,16,0,4.6,5"
+   ]
+  },
+  {
+   "nama": "Mesin semprot air",
+   "tag": "BARU",
+   "kunci": "mesin-semprot",
+   "opsi": [
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Tongkat semprot",
+   "tag": "BARU",
+   "kunci": "genggam-tongkat-semprot",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ]
+  },
+  {
+   "nama": "Kunci mobil lama Lou",
+   "tag": "BARU",
+   "kunci": "genggam-kunci-mobil-tua",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Foto mesin asli (Marv)",
+   "tag": "BARU",
+   "kunci": "genggam-foto-mesin",
+   "opsi": [
+    "--hias",
+    "1",
+    "--tanah",
+    "0",
+    "--lihat",
+    "depan"
+   ],
+   "utuh": 1
+  },
+  {
+   "nama": "Palu (stok), kapur ikut dipakai",
+   "tag": "STOK",
+   "kunci": "genggam-palu",
+   "opsi": [
+    "--tanah",
+    "0",
+    "--lihat",
+    "d34"
+   ],
+   "utuh": 1
+  }
+ ]
+}
